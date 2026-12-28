@@ -33,5 +33,9 @@ public interface ISystemTypeUpdateHook
     /// Polus, Airship, Fungleのドア開け
     /// </summary>
     public bool UpdateDoorsSystem(DoorsSystemType doorsSystem, byte amount) => true;
+    /// <summary>
+    /// ベントの出入り(ホストのみ)
+    /// </summary>
+    public void UpdateVentilationSystem(PlayerControl player, VentilationSystem.Operation operation) { }
 }
 

@@ -1,0 +1,34 @@
+using AmongUs.GameOptions;
+
+using TownOfHost.Roles.Core;
+
+namespace TownOfHost.Roles.Madmate;
+
+/// <summary>
+/// マッドスター(Town Of Host-P-P から移植)
+/// スター(<see cref="Crewmate.Star"/>)のインポスター陣営版。能力なし。
+/// ゲーム開始時から全員視点で名前が黄色く見え、インポスター陣営が勝つと一緒に勝利する(マッドメイト扱い)。
+/// </summary>
+public sealed class MadStar : RoleBase
+{
+    public static readonly SimpleRoleInfo RoleInfo =
+        SimpleRoleInfo.Create(
+            typeof(MadStar),
+            player => new MadStar(player),
+            CustomRoles.MadStar,
+            () => RoleTypes.Crewmate,
+            CustomRoleTypes.Madmate,
+            21800,
+            null,
+            "mdst",
+            "#ffff00",
+            introSound: () => GetIntroSound(RoleTypes.Impostor)
+        );
+    public MadStar(PlayerControl player)
+    : base(
+        RoleInfo,
+        player,
+        () => HasTask.False
+    )
+    { }
+}

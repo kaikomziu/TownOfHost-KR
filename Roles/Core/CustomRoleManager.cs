@@ -390,11 +390,13 @@ public enum CustomRoles
     NekoKabocha,
     EvilHacker,
     Insider,
+    Lurker,
     //Madmate
     MadGuardian,
     Madmate,
     MadSnitch,
     SKMadmate,
+    MadStar,
     //Crewmate(Vanilla)
     Engineer,
     GuardianAngel,
@@ -415,6 +417,7 @@ public enum CustomRoles
     Doctor,
     Seer,
     TimeManager,
+    Star,
     //Neutral
     Arsonist,
     Egoist,
@@ -425,6 +428,7 @@ public enum CustomRoles
     Terrorist,
     Executioner,
     Jackal,
+    JackalStar,
     //HideAndSeek
     HASFox,
     HASTroll,

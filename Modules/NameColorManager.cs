@@ -31,7 +31,8 @@ namespace TownOfHost
             return seer == target
                 || target.Is(CustomRoles.GM)
                 || (seer.Is(CustomRoleTypes.Impostor) && target.Is(CustomRoleTypes.Impostor))
-                || Mare.KnowTargetRoleColor(target, isMeeting);
+                || Mare.KnowTargetRoleColor(target, isMeeting)
+                || Roles.Crewmate.Star.KnowTargetRoleColor(target); // スター系は全員視点で黄色
         }
         public static bool TryGetData(PlayerControl seer, PlayerControl target, out string colorCode)
         {
