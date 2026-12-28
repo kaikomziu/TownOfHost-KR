@@ -204,6 +204,11 @@ public abstract class RoleBase : IDisposable
     { }
 
     /// <summary>
+    /// 会議の最初に全員へ知らせる文。無ければ空文字(ホストだけが呼ぶ)
+    /// </summary>
+    public virtual string MeetingAddMessage() => "";
+
+    /// <summary>
     /// 自分が投票した瞬間，票がカウントされる前に呼ばれる<br/>
     /// falseを返すと投票行動自体をなかったことにし，再度投票できるようになる<br/>
     /// 投票行動自体は取り消さず，票だけカウントさせない場合は<see cref="ModifyVote"/>を使用し，doVoteをfalseにする

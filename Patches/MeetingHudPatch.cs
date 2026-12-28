@@ -54,6 +54,7 @@ public static class MeetingHudPatch
         public static void Prefix()
         {
             Logger.Info("------------会議開始------------", "Phase");
+            MeetingMessages.Clear();
             ChatUpdatePatch.DoBlockChat = true;
             GameStates.AlreadyDied |= !Utils.IsAllAlive;
             Main.AllPlayerControls.Do(x => ReportDeadBodyPatch.WaitReport[x.PlayerId].Clear());
@@ -102,6 +103,7 @@ public static class MeetingHudPatch
             {
                 Utils.SendMessage(GetString("Warning.OverrideExiledPlayer"));
             }
+            if (AmongUsClient.Instance.AmHost) MeetingMessages.Send(); // 役職からの会議メッセージ
             if (MeetingStates.FirstMeeting) TemplateManager.SendTemplate("OnFirstMeeting", noErr: true);
             TemplateManager.SendTemplate("OnMeeting", noErr: true);
 

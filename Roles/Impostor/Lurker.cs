@@ -75,9 +75,10 @@ public sealed class Lurker : RoleBase, IImpostor, ISystemTypeUpdateHook
     }
     float TrackedRemaining => cooldownStartTime < 0f ? 0f : Mathf.Max(0f, cooldownLength - (Time.time - cooldownStartTime));
 
+    // 「最初のキルクールを調整する」設定が有効なら、最初から通常のキルクールになる
     public override void OnSpawn(bool initialState = false)
     {
-        if (initialState) StartTracking(FirstKillCooldown);
+        if (initialState) StartTracking(Options.FixFirstKillCooldown.GetBool() ? KillCooldown : FirstKillCooldown);
     }
     public override void AfterMeetingTasks()
     {

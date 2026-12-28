@@ -391,6 +391,9 @@ public enum CustomRoles
     EvilHacker,
     Insider,
     Lurker,
+    Hyena,
+    LoneWolf,
+    Binder,
     //Madmate
     MadGuardian,
     Madmate,
@@ -418,6 +421,7 @@ public enum CustomRoles
     Seer,
     TimeManager,
     Star,
+    Witness,
     //Neutral
     Arsonist,
     Egoist,
