@@ -121,6 +121,10 @@ namespace TownOfHost
             }
             RpcSetRoleReplacer.StartReplace(senders);
 
+            // Judge と SpiritGuide(v19 で追加)は未対応。保存済みの設定が残っていても出ないように 0 にする
+            Main.NormalOptions.roleOptions.SetRoleRate(RoleTypes.Judge, 0, 0);
+            Main.NormalOptions.roleOptions.SetRoleRate(RoleTypes.SpiritGuide, 0, 0);
+
             RoleAssignManager.SelectAssignRoles();
 
             if (Options.CurrentGameMode != CustomGameMode.HideAndSeek)
