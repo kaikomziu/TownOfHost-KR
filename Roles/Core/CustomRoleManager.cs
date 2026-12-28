@@ -428,6 +428,8 @@ public enum CustomRoles
     Pedometer,
     ReverseTracer,
     NiceButtoner,
+    Photographer,
+    Lighthouse,
     //Neutral
     Arsonist,
     Egoist,
@@ -439,6 +441,7 @@ public enum CustomRoles
     Executioner,
     Jackal,
     JackalStar,
+    Bookmaker,
     //HideAndSeek
     HASFox,
     HASTroll,

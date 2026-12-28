@@ -142,6 +142,7 @@ namespace TownOfHost.Modules
                 }
             }
             MeetingTimeManager.ApplyGameOptions(opt);
+            Roles.Crewmate.Lighthouse.ApplyVisionBoost(player, opt); // 灯台守の視界ブースト
 
             AURoleOptions.ShapeshifterCooldown = Mathf.Max(1f, AURoleOptions.ShapeshifterCooldown);
             AURoleOptions.ProtectionDurationSeconds = 0f;
