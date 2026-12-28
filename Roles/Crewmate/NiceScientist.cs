@@ -33,7 +33,9 @@ public sealed class NiceScientist : RoleBase, IKiller, IUsePhantomButton
     public NiceScientist(PlayerControl player)
     : base(
         RoleInfo,
-        player
+        player,
+        // 本人の画面ではファントム(インポスター側)になりタスクができないので、タスクなしにする
+        () => HasTask.False
     )
     {
         Cooldown = OptionCooldown.GetFloat();
