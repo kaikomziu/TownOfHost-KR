@@ -1,0 +1,56 @@
+using System.Text;
+
+namespace TownOfHost
+{
+    // [TOH-J] 「/cmd」で表示するコマンド一覧(TownOfHost-Pko 非公式フォークの方式を移植)
+    // ※ChatCommandPatch.cs のコマンドを追加・変更・削除したら、ここも直すこと
+    public static class CommandList
+    {
+        public const string Title = "<b><color=#ff8c00>【コマンド一覧】</color></b>";
+
+        // 見出しと中身の色(明るい吹き出しでも読める濃さ)
+        private const string EveryoneColor = "#1a8cff";
+        private const string HostColor = "#d96a00";
+
+        private static void Header(StringBuilder sb, string color, string text)
+            => sb.Append($"<b><color={color}>--{text}--</color></b>\n");
+        private static void Line(StringBuilder sb, string color, string command, string desc)
+            => sb.Append($"<color={color}>{command}</color> {desc}\n");
+
+        public static string ForEveryone()
+        {
+            var sb = new StringBuilder("<size=70%>");
+            Header(sb, EveryoneColor, "誰でも");
+            Line(sb, EveryoneColor, "/n", "今の設定");
+            Line(sb, EveryoneColor, "/n r", "役職一覧");
+            Line(sb, EveryoneColor, "/h n", "設定の説明");
+            Line(sb, EveryoneColor, "/m", "自分の役職(試合中)");
+            Line(sb, EveryoneColor, "/l", "前回の試合結果");
+            Line(sb, EveryoneColor, "/kl", "キルログ");
+            Line(sb, EveryoneColor, "/t 名前", "テンプレート表示");
+            Line(sb, EveryoneColor, "/cmd", "この一覧");
+            return sb.ToString();
+        }
+
+        public static string ForHost()
+        {
+            var sb = new StringBuilder("<size=70%>");
+            Header(sb, HostColor, "部屋主専用");
+            Line(sb, HostColor, "/h", "ヘルプ");
+            Line(sb, HostColor, "/h r 役職名", "役職の説明");
+            Line(sb, HostColor, "/h a limp", "属性の説明");
+            Line(sb, HostColor, "/h m モード名", "モードの説明");
+            Line(sb, HostColor, "/say 文", "全員に伝言");
+            Line(sb, HostColor, "/win", "前回の勝者");
+            Line(sb, HostColor, "/dis crewmate・impostor", "切断扱いで終了");
+            Line(sb, HostColor, "/exile ID", "追放");
+            Line(sb, HostColor, "/kill ID", "キル");
+            Line(sb, HostColor, "/r 名前", "名前変更");
+            Line(sb, HostColor, "/hn 名前", "配信用の伏せ名");
+            Line(sb, HostColor, "/mw 秒", "メッセージの間隔");
+            Line(sb, HostColor, "/v", "全員のMODバージョン");
+            Line(sb, HostColor, "/dump", "ログを書き出す");
+            return sb.ToString();
+        }
+    }
+}

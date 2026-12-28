@@ -64,6 +64,12 @@ namespace TownOfHost
                 Main.isChatCommand = true;
                 switch (args[0])
                 {
+                    case "/cmd" when args.Length == 1:
+                        canceled = true;
+                        __instance.AddChat(PlayerControl.LocalPlayer, CommandList.Title + "\n" + CommandList.ForEveryone());
+                        __instance.AddChat(PlayerControl.LocalPlayer, CommandList.ForHost());
+                        break;
+
                     case "/win":
                     case "/winner":
                         canceled = true;
@@ -366,6 +372,10 @@ namespace TownOfHost
             string subArgs = "";
             switch (args[0])
             {
+                case "/cmd" when args.Length == 1:
+                    Utils.SendMessage(CommandList.ForEveryone(), player.PlayerId, CommandList.Title, removeTags: false);
+                    break;
+
                 case "/l":
                 case "/lastresult":
                     Utils.ShowLastResult(player.PlayerId);

@@ -655,7 +655,8 @@ namespace TownOfHost
         }
         public static void ShowChildrenSettings(OptionItem option, ref StringBuilder sb, int deep = 0)
         {
-            foreach (var opt in option.Children.Select((v, i) => new { Value = v, Index = i + 1 }))
+            var children = option.Children.Where(x => x.IsVisibleByCondition).ToList();
+            foreach (var opt in children.Select((v, i) => new { Value = v, Index = i + 1 }))
             {
                 if (opt.Value.Name == "Maximum") continue; //Maximumの項目は飛ばす
                 if (opt.Value.Name == "DisableSkeldDevices" && !Options.IsActiveSkeld) continue;
@@ -667,7 +668,7 @@ namespace TownOfHost
                 if (deep > 0)
                 {
                     sb.Append(string.Concat(Enumerable.Repeat("┃", Mathf.Max(deep - 1, 0))));
-                    sb.Append(opt.Index == option.Children.Count ? "┗ " : "┣ ");
+                    sb.Append(opt.Index == children.Count ? "┗ " : "┣ ");
                 }
                 sb.Append($"{opt.Value.GetName(true).RemoveHtmlTags()}: {opt.Value.GetString()}\n");
                 if (opt.Value.GetBool()) ShowChildrenSettings(opt.Value, ref sb, deep + 1);

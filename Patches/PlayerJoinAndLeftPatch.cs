@@ -16,6 +16,8 @@ namespace TownOfHost
     [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameJoined))]
     class OnGameJoinedPatch
     {
+        // 部屋に入った直後は全員あてのお知らせを待っているので、個別には送らない
+        public static bool IsSendWait;
         public static void Postfix(AmongUsClient __instance)
         {
             while (!Options.IsLoaded) System.Threading.Tasks.Task.Delay(1);
@@ -29,6 +31,13 @@ namespace TownOfHost
             ErrorText.Instance.Clear();
             if (AmongUsClient.Instance.AmHost) //以下、ホストのみ実行
             {
+                IsSendWait = true;
+                _ = new LateTask(() =>
+                {
+                    ForkIntro.Send();
+                    IsSendWait = false;
+                }, 8f, "Fork Intro");
+
                 if (Main.NormalOptions.KillCooldown == 0f)
                     Main.NormalOptions.KillCooldown = Main.LastKillCooldown.Value;
 
@@ -152,6 +161,7 @@ namespace TownOfHost
                 {
                     if (client.Character == null) return;
                     TemplateManager.SendTemplate("welcome", client.Character.PlayerId, true);
+                    if (!OnGameJoinedPatch.IsSendWait) ForkIntro.Send(client.Character.PlayerId);
                 }, 3f, "Welcome Message");
                 if (Options.AutoDisplayLastResult.GetBool() && PlayerState.AllPlayerStates.Count != 0 && Main.clientIdList.Contains(client.Id))
                 {
