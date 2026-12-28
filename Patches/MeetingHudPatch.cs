@@ -54,7 +54,6 @@ public static class MeetingHudPatch
         public static void Prefix()
         {
             Logger.Info("------------会議開始------------", "Phase");
-            MeetingMessages.Clear();
             ChatUpdatePatch.DoBlockChat = true;
             GameStates.AlreadyDied |= !Utils.IsAllAlive;
             Main.AllPlayerControls.Do(x => ReportDeadBodyPatch.WaitReport[x.PlayerId].Clear());

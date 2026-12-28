@@ -394,6 +394,7 @@ public enum CustomRoles
     Hyena,
     LoneWolf,
     Binder,
+    Silencer,
     //Madmate
     MadGuardian,
     Madmate,
@@ -422,6 +423,11 @@ public enum CustomRoles
     TimeManager,
     Star,
     Witness,
+    Paramedic,
+    Recorder,
+    Pedometer,
+    ReverseTracer,
+    NiceButtoner,
     //Neutral
     Arsonist,
     Egoist,

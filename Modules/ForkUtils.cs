@@ -14,6 +14,22 @@ public static class ForkUtils
         return Utils.ColorString(Main.PlayerColors[playerId], name);
     }
 
+    /// <summary>いまいる部屋の名前。部屋の外なら空文字</summary>
+    public static string GetRoomName(PlayerControl player)
+    {
+        var room = player.GetPlainShipRoom();
+        return room == null ? "" : DestroyableSingleton<TranslationController>.Instance.GetString(room.RoomId);
+    }
+
+    /// <summary>リアクター・停電など、緊急ボタンが押せないサボタージュ中か</summary>
+    public static bool IsCriticalSabotageActive()
+        => Utils.IsActive(SystemTypes.Reactor)
+        || Utils.IsActive(SystemTypes.Electrical)
+        || Utils.IsActive(SystemTypes.Laboratory)
+        || Utils.IsActive(SystemTypes.Comms)
+        || Utils.IsActive(SystemTypes.LifeSupp)
+        || Utils.IsActive(SystemTypes.HeliSabotage);
+
     /// <summary>同じ陣営の味方かどうか</summary>
     public static bool IsTeammate(PlayerControl player, PlayerControl target)
     {

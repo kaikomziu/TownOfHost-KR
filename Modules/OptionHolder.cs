@@ -308,6 +308,7 @@ namespace TownOfHost
 
         // その他
         public static OptionItem FixFirstKillCooldown;
+        public static OptionItem AutoGrantPet;
         public static OptionItem DisableTaskWin;
         public static OptionItem GhostCanSeeOtherRoles;
         public static OptionItem GhostCanSeeOtherTasks;
@@ -650,6 +651,9 @@ namespace TownOfHost
             FixFirstKillCooldown = BooleanOptionItem.Create(900_000, "FixFirstKillCooldown", false, TabGroup.MainSettings, false)
                 .SetHeader(true)
                 .SetGameMode(CustomGameMode.All);
+            // ペットで能力を使う役職用(Town Of Host-P-P から移植)
+            AutoGrantPet = BooleanOptionItem.Create(900_500, "AutoGrantPet", true, TabGroup.MainSettings, false)
+                .SetGameMode(CustomGameMode.Standard);
             DisableTaskWin = BooleanOptionItem.Create(900_001, "DisableTaskWin", false, TabGroup.MainSettings, false)
                 .SetGameMode(CustomGameMode.All);
             NoGameEnd = BooleanOptionItem.Create(900_002, "NoGameEnd", false, TabGroup.MainSettings, false)
