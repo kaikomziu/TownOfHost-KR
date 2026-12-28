@@ -76,6 +76,16 @@ namespace TownOfHost
             get => Opt.GetFloat(FloatOptionNames.DetectiveSuspectLimit);
             set => Opt.SetFloat(FloatOptionNames.DetectiveSuspectLimit, value);
         }
+        public static float PhantomCooldown
+        {
+            get => Opt.GetFloat(FloatOptionNames.PhantomCooldown);
+            set => Opt.SetFloat(FloatOptionNames.PhantomCooldown, value);
+        }
+        public static float PhantomDuration
+        {
+            get => Opt.GetFloat(FloatOptionNames.PhantomDuration);
+            set => Opt.SetFloat(FloatOptionNames.PhantomDuration, value);
+        }
         public static float ViperDissolveTime
         {
             get => Opt.GetFloat(FloatOptionNames.ViperDissolveTime);

@@ -289,6 +289,7 @@ namespace TownOfHost
         PlagueDoctor = CustomRoles.PlagueDoctor,
         HASTroll = CustomRoles.HASTroll,
         Bookmaker = CustomRoles.Bookmaker,
+        DarkUdon = CustomRoles.DarkUdon,
     }
     /*public enum CustomRoles : byte
     {

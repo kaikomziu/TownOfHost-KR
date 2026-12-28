@@ -54,6 +54,10 @@ namespace TownOfHost
                     Logger.Info($"{__instance.GetNameWithRole()}:{text}", "SendChat");
                     ChatCommands.OnReceiveChat(__instance, text);
                     break;
+                case RpcCalls.CheckVanish:
+                    // ファントムボタンを能力として使う役職は、透明化させずに能力を出す
+                    if (AmongUsClient.Instance.AmHost && Modules.PhantomButton.OnCheckVanish(__instance)) return false;
+                    break;
                 case RpcCalls.StartMeeting:
                     var p = Utils.GetPlayerById(subReader.ReadByte());
                     Logger.Info($"{__instance.GetNameWithRole()} => {p?.GetNameWithRole() ?? "null"}", "StartMeeting");

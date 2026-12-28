@@ -101,6 +101,7 @@ public static class CustomRoleManager
     /// <param name="appearanceTarget">見た目上でキルされるプレイヤー 可変</param>
     public static void OnMurderPlayer(PlayerControl appearanceKiller, PlayerControl appearanceTarget)
     {
+        TownOfHost.Modules.PhantomButton.OnKill(appearanceKiller);
         //MurderInfoの取得
         if (CheckMurderInfos.TryGetValue(appearanceKiller.PlayerId, out var info))
         {
@@ -395,6 +396,8 @@ public enum CustomRoles
     LoneWolf,
     Binder,
     Silencer,
+    EvilButtoner,
+    EvilScientist,
     //Madmate
     MadGuardian,
     Madmate,
@@ -430,6 +433,7 @@ public enum CustomRoles
     NiceButtoner,
     Photographer,
     Lighthouse,
+    NiceScientist,
     //Neutral
     Arsonist,
     Egoist,
@@ -442,6 +446,7 @@ public enum CustomRoles
     Jackal,
     JackalStar,
     Bookmaker,
+    DarkUdon,
     //HideAndSeek
     HASFox,
     HASTroll,
