@@ -87,7 +87,8 @@ namespace TownOfHost
                     {
                         Version version = Version.Parse(reader.ReadString());
                         string tag = reader.ReadString();
-                        string forkId = 3 <= version.Major ? reader.ReadString() : Main.OriginalForkId;
+                        // このフォークは 2.x なので、番号ではなく残りデータの有無で判定する(TownOfHost-Pko 非公式フォーク v1.11.1 と同じ修正)
+                        string forkId = reader.BytesRemaining > 0 ? reader.ReadString() : Main.OriginalForkId;
                         Main.playerVersion[__instance.PlayerId] = new PlayerVersion(version, tag, forkId);
                     }
                     catch

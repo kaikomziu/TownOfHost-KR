@@ -1062,7 +1062,7 @@ namespace TownOfHost
         }
         public static DirectoryInfo GetLogFolder(bool auto = false)
         {
-            var folder = Directory.CreateDirectory($"{Application.persistentDataPath}/TownOfHost/Logs");
+            var folder = Directory.CreateDirectory($"{Application.persistentDataPath}/TownOfHost-J/Logs");
             if (auto)
             {
                 folder = Directory.CreateDirectory($"{folder.FullName}/AutoLogs");
@@ -1087,7 +1087,7 @@ namespace TownOfHost
         public static string CopyLog(string path)
         {
             string t = DateTime.Now.ToString("yyyy-MM-dd_HH.mm.ss");
-            string fileName = $"{path}/TownOfHost-v{Main.PluginVersion}-{t}.log";
+            string fileName = $"{path}/TownOfHost-J-v{Main.PluginVersion}-{t}.log";
             FileInfo file = new(@$"{Environment.CurrentDirectory}/BepInEx/LogOutput.log");
             var logFile = file.CopyTo(fileName);
             return logFile.FullName;

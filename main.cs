@@ -27,13 +27,13 @@ namespace TownOfHost
         // modの名前 / Mod Name (Default: Town Of Host)
         public static readonly string ModName = "TownOfHost-J";
         // modの色 / Mod Color (Default: #00bfff)
-        public static readonly string ModColor = "#00bfff";
+        public static readonly string ModColor = "#ff8c00";
         // 公開ルームを許可する / Allow Public Room (Default: true)
-        public static readonly bool AllowPublicRoom = true;
+        public static readonly bool AllowPublicRoom = false;
         // フォークID / ForkId (Default: OriginalTOH)
-        public static readonly string ForkId = "OriginalTOH";
+        public static readonly string ForkId = "TownOfHost-J";
         // Discordボタンを表示するか / Show Discord Button (Default: true)
-        public static readonly bool ShowDiscordButton = true;
+        public static readonly bool ShowDiscordButton = false;
         // Discordサーバーの招待リンク / Discord Server Invite URL (Default: https://discord.gg/W5ug6hXB9V)
         public static readonly string DiscordInviteUrl = "https://discord.gg/W5ug6hXB9V";
         // ==========
@@ -50,8 +50,10 @@ namespace TownOfHost
 
         // ==========
         //Sorry for many Japanese comments.
-        public const string PluginGuid = "com.emptybottle.townofhost";
-        public const string PluginVersion = "5.1.14";
+        public const string PluginGuid = "com.karuwaka.townofhost-j";
+        public const string PluginVersion = "2.0.0";
+        // 設定・BANリストなどの保存先。本家(TOH_DATA)や旧フォーク(TOHP_DATA)と混ざらないように分ける
+        public const string DataDirectory = "./TOHJ_DATA";
         // サポートされている最低のAmongUsバージョン
         public static readonly string LowestSupportedVersion = "2026.9.29";
         // このバージョンのみで公開ルームを無効にする場合

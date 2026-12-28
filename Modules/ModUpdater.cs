@@ -17,6 +17,8 @@ namespace TownOfHost
         private static readonly string URL = "https://api.github.com/repos/tukasa0001/TownOfHost";
         public static bool hasUpdate = false;
         public static bool isBroken = false;
+        // このフォークでは自動アップデートを使わない
+        public static readonly bool UpdateCheckEnabled = false;
         public static bool isChecked = false;
         public static Version latestVersion = null;
         public static string latestTitle = null;
@@ -39,6 +41,16 @@ namespace TownOfHost
         }
         public static async Task<bool> CheckRelease(bool beta = false)
         {
+            // 本家のリリースで上書きされないように、更新の確認はしない
+            if (!UpdateCheckEnabled)
+            {
+                hasUpdate = false;
+                isBroken = false;
+                isChecked = true;
+                downloadUrl = null;
+                return true;
+            }
+
             string url = beta ? Main.BetaBuildURL.Value : URL + "/releases/latest";
             try
             {
@@ -101,6 +113,7 @@ namespace TownOfHost
         }
         public static void StartUpdate(string url)
         {
+            if (!UpdateCheckEnabled) return;
             ShowPopup(GetString("updatePleaseWait"));
             if (!BackupDLL())
             {
