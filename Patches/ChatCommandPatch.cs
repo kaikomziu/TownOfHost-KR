@@ -65,6 +65,12 @@ namespace TownOfHost
                 Main.isChatCommand = true;
                 switch (args[0])
                 {
+                    case "/bl": // [TOH-KR] 天秤
+                    case "/balance":
+                        canceled = true;
+                        Roles.Crewmate.Balance.OnCommand(PlayerControl.LocalPlayer, args);
+                        break;
+
                     case "/sw": // [TOH-KR] スワッパー
                     case "/swap":
                         canceled = true;
@@ -394,6 +400,11 @@ namespace TownOfHost
             string subArgs = "";
             switch (args[0])
             {
+                case "/bl": // [TOH-KR] 天秤
+                case "/balance":
+                    Roles.Crewmate.Balance.OnCommand(player, args);
+                    break;
+
                 case "/sw": // [TOH-KR] スワッパー
                 case "/swap":
                     Roles.Crewmate.Swapper.OnCommand(player, args);

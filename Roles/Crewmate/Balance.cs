@@ -126,6 +126,54 @@ public sealed class Balance : RoleBase, IVoteSelector
         return true;
     }
 
+    // コマンドでも選べる(MOD を入れていない人が打つと、ほかの人のチャットにも見える)
+    public static void OnCommand(PlayerControl player, string[] args)
+    {
+        if (!AmongUsClient.Instance.AmHost) return;
+        args = System.Array.FindAll(args, a => a != "");
+        if (player.GetRoleClass() is Balance balance) balance.Select(args);
+        else RoleTools.Tell(player, RoleTools.Title(RoleInfo), GetString("BalanceNotBalance"));
+    }
+
+    private void Select(string[] args)
+    {
+        if (!GameStates.IsMeeting || MeetingVoteManager.Instance == null) { Tell("BalanceMeetingOnly"); return; }
+        if (!Player.IsAlive()) { Tell("BalanceDead"); return; }
+        if (Active) { Tell("BalanceAlready"); return; }
+        if (remainingUses <= 0) { Tell("BalanceNoUses"); return; }
+        if (args.Length is < 2 or > 3) { Tell("BalanceUsage", remainingUses); return; }
+
+        // 先に全部確かめてから反映する
+        var targets = new List<byte>(2);
+        for (var i = 1; i < args.Length; i++)
+        {
+            var target = Guesser.FindTarget(args[i], out var error);
+            if (target == null) { RoleTools.Tell(Player, RoleTools.Title(RoleInfo), error); return; }
+            if (target.PlayerId == Player.PlayerId && !OptionCanSelectSelf.GetBool()) { Tell("BalanceNoSelf"); return; }
+            if (!target.IsAlive() || target.Is(CustomRoles.GM)) { Tell("BalanceInvalidTarget"); return; }
+            targets.Add(target.PlayerId);
+        }
+        if (targets.Count == 2)
+        {
+            if (targets[0] == targets[1]) { Tell("BalanceSame"); return; }
+            Activate(targets[0], targets[1]);
+            return;
+        }
+        // 1 人ずつの指定。同じ人をもう一度指定すると外す
+        var id = targets[0];
+        if (first == id)
+        {
+            first = byte.MaxValue;
+            Tell("BalanceRemoved", RoleTools.Name(id));
+        }
+        else if (first == byte.MaxValue || Utils.GetPlayerById(first)?.IsAlive() != true)
+        {
+            first = id;
+            Tell("BalanceFirstCommand", RoleTools.Name(id));
+        }
+        else Activate(first, id);
+    }
+
     private void Activate(byte a, byte b)
     {
         selecting = false;

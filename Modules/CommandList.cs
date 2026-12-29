@@ -29,6 +29,7 @@ namespace TownOfHost
             Line(sb, EveryoneColor, "/kl", "キルログ");
             Line(sb, EveryoneColor, "/t 名前", "テンプレート表示");
             Line(sb, EveryoneColor, "/bt 色かID 役職", "役職を当てる(ゲッサー・会議中)");
+            Line(sb, EveryoneColor, "/bl ID ID", "2 人を天秤にかける(天秤・会議中)");
             Line(sb, EveryoneColor, "/sw ID ID", "票を入れ替える(スワッパー・会議中)");
             Line(sb, EveryoneColor, "/sh 色かID", "撃つ(会議シェリフ・会議中)");
             Line(sb, EveryoneColor, "/discord", "部屋主の Discord");
