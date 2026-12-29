@@ -122,22 +122,37 @@ namespace TownOfHost
                 CredentialsPatch.TohLogo.gameObject.SetActive(true);
             }
         }
+        // 元の位置(ボタンを中央に寄せた後で、戻せるように覚えておく)
+        private static float createX, enterCodeX;
+        private static MainMenuManager remembered;
+
         [HarmonyPatch(nameof(MainMenuManager.OpenOnlineMenu)), HarmonyPostfix]
         public static void FindGameButtonDisable(MainMenuManager __instance)
         {
-            __instance.findGameButton.gameObject.SetActive(false);
-            //中央Lineを消す
+            var parent = __instance.createGameButton.transform.parent;
+            var enterCodeButton = parent.Find("Enter Code Button");
+            if (remembered != __instance)
+            {
+                remembered = __instance;
+                createX = __instance.createGameButton.transform.localPosition.x;
+                if (enterCodeButton != null) enterCodeX = enterCodeButton.localPosition.x;
+            }
+
+            // [TOH-KR] MOD限定公開が ON のときは公開部屋の検索を出す(MOD の部屋だけが並ぶ)
+            ModOnlyRoom.Apply();
+            var search = ModOnlyRoom.Enabled;
+            __instance.findGameButton.gameObject.SetActive(search);
+            //中央Line
             var line = __instance.findGameButton.gameObject.transform.parent.Find("Line");
             if (line != null)
             {
-                line.gameObject.SetActive(false);
+                line.gameObject.SetActive(search);
             }
-            //ロビー作成、コード入力ボタンを中央に移動
-            __instance.createGameButton.transform.SetLocalX(0);
-            var enterCodeButton = __instance.createGameButton.transform.parent.Find("Enter Code Button");
+            //検索を出さないときは、ロビー作成、コード入力ボタンを中央に移動
+            __instance.createGameButton.transform.SetLocalX(search ? createX : 0);
             if (enterCodeButton != null)
             {
-                enterCodeButton.gameObject.transform.SetLocalX(0);
+                enterCodeButton.gameObject.transform.SetLocalX(search ? enterCodeX : 0);
             }
         }
     }

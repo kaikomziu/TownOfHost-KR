@@ -15,17 +15,18 @@ namespace TownOfHost
         public static bool Prefix(GameStartManager __instance)
         {
             // 定数設定による公開ルームブロック
-            if (!Main.AllowPublicRoom)
+            // [TOH-KR] 公開できるのは MOD 限定で作った部屋だけ
+            if (!ModOnlyRoom.CanMakePublic)
             {
-                var message = GetString("DisabledByProgram");
+                var message = GetString("ModOnlyRequired");
                 Logger.Info(message, "MakePublicPatch");
                 Logger.SendInGame(message);
                 return false;
             }
-            if (ModUpdater.isBroken || ModUpdater.hasUpdate || !VersionChecker.IsSupported || !Main.IsPublicAvailableOnThisVersion)
+            if (ModUpdater.isBroken || ModUpdater.hasUpdate || !VersionChecker.IsSupported || (!Main.IsPublicAvailableOnThisVersion && !ModOnlyRoom.IsCurrentRoom))
             {
                 var message = "";
-                if (!Main.IsPublicAvailableOnThisVersion) message = GetString("PublicNotAvailableOnThisVersion");
+                if (!Main.IsPublicAvailableOnThisVersion && !ModOnlyRoom.IsCurrentRoom) message = GetString("PublicNotAvailableOnThisVersion");
                 if (!VersionChecker.IsSupported) message = GetString("UnsupportedVersion");
                 if (ModUpdater.isBroken) message = GetString("ModBrokenMessage");
                 if (ModUpdater.hasUpdate) message = GetString("CanNotJoinPublicRoomNoLatest");
@@ -41,7 +42,8 @@ namespace TownOfHost
     {
         public static void Postfix(MMOnlineManager __instance)
         {
-            if (!(ModUpdater.hasUpdate || ModUpdater.isBroken || !VersionChecker.IsSupported || !Main.IsPublicAvailableOnThisVersion)) return;
+            // [TOH-KR] MOD限定公開が ON なら検索に出るのは MOD の部屋だけなので、版による停止はしない
+            if (!(ModUpdater.hasUpdate || ModUpdater.isBroken || !VersionChecker.IsSupported || (!Main.IsPublicAvailableOnThisVersion && !ModOnlyRoom.Enabled))) return;
             var obj = GameObject.Find("FindGameButton");
             if (obj)
             {

@@ -22,14 +22,14 @@
 
 ## 守ってほしいこと
 
-- 公開ルームは建てられません。
+- 公開ルームは「MOD限定公開」で作った部屋だけです。**この MOD を公開するまでは、公開ルームを建てないでください**(本家のフォークガイドラインが、非公開フォークの公開ルームを禁じています)。
 - ゲームを始める前に、参加者へ「TownOfHost の非公式フォークを使っている」ことを伝えてください(入室時のお知らせにも出ます)。
 - [Among Us Mod Policy](https://www.innersloth.com/among-us-mod-policy/) に従ってください。
 
 ## 本家 TOH と違うところ
 
 - 名前は TownOfHost-KR、色は `#ff8c00`
-- 公開ルーム不可、Discord ボタンなし、自動アップデート無効
+- 公開ルームは MOD 限定のみ、Discord ボタンなし、自動アップデート無効
 - ForkId は `TownOfHost-KR`、GUID は `com.karuwaka.townofhost-kr`
 - 設定などの保存先は `TOHKR_DATA` フォルダ(本家の `TOH_DATA` とは別)
 - v19 の新役職 Judge / SpiritGuide は未対応のため無効
@@ -48,6 +48,17 @@
 - ロビーの設定メニューで「TOH 設定」を押すと専用の画面が開きます。左で分類、中央で役職を選び、右の「<」「>」で値を変えます(Shift を押しながらで 5 ずつ)。一覧はマウスホイールで送ります
 - タイトル画面は TownOfHost-KR のロゴにしています
 - 画面の構成は SuperNewRoles を参考にしました。画像とコードは新しく作ったものです
+
+## MOD限定公開
+
+ゲーム内の動作は未確認です。
+
+- 設定 → 全般 → MOD の設定ボタンの中の「MOD限定公開」を ON にしてから部屋を作ります(初期値は OFF)
+- ON で作った部屋は、TownOfHost-KR で ON にしている人の検索にだけ出ます。MOD の無い人は、部屋コードでも入れません。参加する人も全員この MOD を入れて ON にします
+- ON の間は、MOD の無い部屋には入れない可能性があります。ふだんの部屋で遊ぶときは OFF にします
+- OFF のときは今まで通りです(非公開ルームのみ。MOD の無い人もコードで入れます)
+- 切り替えは部屋を作る前に行います。作った後に切り替えても、その部屋は変わりません
+- Among Us 公式の MOD 登録([AmongUsModdingInformation](https://github.com/Innersloth-LLC/AmongUsModdingInformation))を使っています
 
 ## 追加役職
 

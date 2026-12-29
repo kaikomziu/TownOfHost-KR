@@ -9,6 +9,7 @@ namespace TownOfHost
     {
         private static ClientActionItem ForceJapanese;
         private static ClientActionItem JapaneseRoleName;
+        private static ClientActionItem ModOnlyPublic;
         private static ClientActionItem UnloadMod;
         private static ClientActionItem DumpLog;
         private static ClientActionItem OpenLogFolder;
@@ -27,6 +28,10 @@ namespace TownOfHost
             if (JapaneseRoleName == null || JapaneseRoleName.ToggleButton == null)
             {
                 JapaneseRoleName = ClientOptionItem.Create("JapaneseRoleName", Main.JapaneseRoleName, __instance);
+            }
+            if (ModOnlyPublic == null || ModOnlyPublic.ToggleButton == null)
+            {
+                ModOnlyPublic = ClientOptionItem.Create("ModOnlyPublic", Main.ModOnlyPublic, __instance, ModOnlyRoom.Apply);
             }
             if (UnloadMod == null || UnloadMod.ToggleButton == null)
             {
