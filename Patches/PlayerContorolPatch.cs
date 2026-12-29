@@ -378,6 +378,9 @@ namespace TownOfHost
             //通報者が死んでいる場合、本処理で会議がキャンセルされるのでここで止める
             if (__instance.Data.IsDead) return false;
 
+            // [TOH-KR] コンソートに妨害されている間は通報もボタンも使えない
+            if (Roles.Impostor.Consort.IsBlocked(__instance.PlayerId)) return false;
+
             // [TOH-KR] 飲み込まれている人は通報もボタンも使えない
             if (Roles.Neutral.Pelican.IsSwallowed(__instance.PlayerId)) return false;
 
@@ -693,7 +696,8 @@ namespace TownOfHost
                 if (Options.CurrentGameMode == CustomGameMode.HideAndSeek && Options.IgnoreVent.GetBool())
                     __instance.RpcBootFromVent(id);
 
-                if ((!user.GetRoleClass()?.OnEnterVent(__instance, id) ?? false) ||
+                if (Roles.Impostor.Consort.IsBlocked(user.PlayerId) || // [TOH-KR] 妨害中はベントに入れない
+                    (!user.GetRoleClass()?.OnEnterVent(__instance, id) ?? false) ||
                     (user.Data.Role.Role != RoleTypes.Engineer && //エンジニアでなく
                 !user.CanUseImpostorVentButton()) //インポスターベントも使えない
                 )

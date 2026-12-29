@@ -297,6 +297,7 @@ namespace TownOfHost
         Vulture = CustomRoles.Vulture,
         Gambler = CustomRoles.Gambler,
         Pelican = CustomRoles.Pelican,
+        Juggernaut = CustomRoles.Juggernaut, // [TOH-KR]
         God = CustomRoles.God,
         Tuna = CustomRoles.Tuna,
         Hitman = CustomRoles.Hitman,

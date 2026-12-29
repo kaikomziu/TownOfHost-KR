@@ -151,5 +151,6 @@ namespace TownOfHost
         Impostor,
         Jackal,
         Pelican,
+        Juggernaut, // [TOH-KR]
     }
 }

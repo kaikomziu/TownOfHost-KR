@@ -194,6 +194,16 @@ MOD を入れていない人がチャットに打つと全員に見えるので�
 | 傭兵 | インポスター。キルクールは短いが、時間内に次のキルをしないと死ぬ | クール 20 秒、制限 60 秒 | Endless Host Roles |
 | 弁護士 | 第三陣営。守る相手が勝つと一緒に勝つ。相手が死んだ時は生き残れば追加勝利 | - | Endless Host Roles |
 | スペクター | 第三陣営。生きているうちにタスクを終え、そのあとキルされると勝者に加わる | - | Endless Host Roles |
+| 神託者 | クルー。会議で投票した相手の陣営がわかる | 2 回 | Endless Host Roles |
+| エクスプレス | クルー。タスクを終えるたびに、少しの間足が速くなる | 1.5 倍、5 秒 | Endless Host Roles |
+| ナイトメア | クルー。停電中はキルされない | - | Endless Host Roles |
+| 召喚士 | クルー。ベントに入ると、全員を自分の場所へ呼び寄せる | 2 回、クール 30 秒 | Endless Host Roles |
+| スイフトクロー | インポスター。能力ボタンで、短い時間だけ一気に速く走る | 3 倍、1.5 秒、クール 20 秒 | Endless Host Roles |
+| ツイスター | インポスター。能力ボタンで、自分以外の全員の位置を入れ替える | クール 30 秒 | Endless Host Roles |
+| 誘拐犯 | インポスター。変身の相手に選んだ人を、自分の場所へ引き寄せる | クール 25 秒 | Endless Host Roles |
+| コンソート | インポスター。キルボタン 1 回で妨害(キル・ベント・通報不可)、2 回でキル | 3 回、20 秒 | Endless Host Roles |
+| ジャガーノート | 第三陣営。キルするたびにキルクールが縮む。全員を倒すと勝利 | 30 秒から 5 秒ずつ、下限 10 秒 | Endless Host Roles |
+| 追跡者 | 第三陣営。印を付けた相手の次のキルを空振りにする。生き残ると追加勝利 | 3 回 | Endless Host Roles |
 | カモフラージャー | インポスター。シェイプシフトで誰かを選ぶと、全員の見た目が分からなくなる | 10 秒、クールダウン 30 秒 | The Other Roles |
 | 灯台守 | ペットを撫でると、近くにいた全員の視界が一時的に広がる | 5 秒、2 倍、距離 3、クールダウン 20 秒 | P-P |
 | 万歩計 | 会議の最初に、前のターンで一番歩いた人と一番動かなかった人が分かる | 両方分かる | P-P |
@@ -246,7 +256,7 @@ dotnet build -c Release -p:AmongUs="Among Us のフォルダ"
   - [Nebula on the Ship](https://github.com/Dolly1016/Nebula-Public)(GPL-3.0)— クリーナー、アベンジャー、背徳者(画像などの素材は使っていません)
   - [TownOfHost_L](https://github.com/haru03741-glitch/TownOfHost_L)(GPL-3.0、元は Town Of Host-K・TOH-Y)— 妖狐、ハンター、おばかシェリフ、見送り人、会長、呪狼、時限爆弾魔、スカベンジャー、ワーカホリック、決闘者、トトカルチョ(仕様を参考に作り直し)
   - [TownOfHost-Fun](https://github.com/ToritenKabosu/TownOfHost-Fun)(GPL-3.0)— ウォーカー、雪だるま、君臨者、観察者、クイックキラー、リミッター、ノーティファー、バルーナー(仕様を参考に作り直し)
-  - [Endless Host Roles](https://github.com/Gurge44/EndlessHostRoles)(GPL-3.0)— ボディガード、メディック、モナーク、爆破解体者、マイナー、エスケーピスト、神風、傭兵、弁護士、スペクター(仕様を参考に作り直し)
+  - [Endless Host Roles](https://github.com/Gurge44/EndlessHostRoles)(GPL-3.0)— ボディガード、メディック、モナーク、爆破解体者、マイナー、エスケーピスト、神風、傭兵、弁護士、スペクター、神託者、エクスプレス、ナイトメア、召喚士、スイフトクロー、ツイスター、誘拐犯、コンソート、ジャガーノート、追跡者(仕様を参考に作り直し)
   - Town of Us(ベテラン、霊媒師、トランスポーター、アムネジアック)、The Other Roles(霊媒師、ボマー、カモフラージャー)、Goose Goose Duck(ペリカン)の役職を参考にした(コードは新しく作ったもの)
   - [Endless Host Roles](https://github.com/Gurge44/EndlessHostRoles) — ペットの自動付与は、TownOfHost-Pko がこちらを参考にしたものを移植しています
 - **機能の提案**: TOHL — 開始直後に全員を止めて役職を大きく表示する機能

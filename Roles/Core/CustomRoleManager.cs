@@ -54,6 +54,14 @@ public static class CustomRoleManager
             return false;
         }
 
+        // [TOH-KR] コンソートの妨害と、追跡者の空振り
+        if (!info.IsSuicide && (TownOfHost.Roles.Impostor.Consort.IsBlocked(attemptKiller.PlayerId)
+            || (attemptKiller.GetRoleClass() is IKiller { IsKiller: true } && TownOfHost.Roles.Neutral.Pursuer.TryMisfire(attemptKiller))))
+        {
+            attemptKiller.SetKillCooldown();
+            return false;
+        }
+
         var killerRole = attemptKiller.GetRoleClass();
         var targetRole = attemptTarget.GetRoleClass();
 
@@ -429,6 +437,10 @@ public enum CustomRoles
     Escapist, // [TOH-KR]
     Kamikaze, // [TOH-KR]
     Mercenary, // [TOH-KR]
+    Swiftclaw, // [TOH-KR]
+    Twister, // [TOH-KR]
+    Kidnapper, // [TOH-KR]
+    Consort, // [TOH-KR]
     //Madmate
     MadGuardian,
     Madmate,
@@ -495,6 +507,10 @@ public enum CustomRoles
     Medic, // [TOH-KR]
     Monarch, // [TOH-KR]
     Demolitionist, // [TOH-KR]
+    Oracle, // [TOH-KR]
+    Express, // [TOH-KR]
+    Nightmare, // [TOH-KR]
+    Convener, // [TOH-KR]
     //Neutral
     Arsonist,
     Egoist,
@@ -526,6 +542,8 @@ public enum CustomRoles
     Totocalcio, // [TOH-KR]
     Lawyer, // [TOH-KR]
     Specter, // [TOH-KR]
+    Juggernaut, // [TOH-KR]
+    Pursuer, // [TOH-KR]
     //HideAndSeek
     HASFox,
     HASTroll,
