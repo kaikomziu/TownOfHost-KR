@@ -141,19 +141,15 @@ namespace TownOfHost
             {
                 amongUsLogo = GameObject.Find("LOGO-AU");
 
-                var rightpanel = __instance.gameModeButtons.transform.parent;
+                // [TOH-KR] ロゴとその下のボタンは、作り替えたタイトル画面の右側に置く
                 var logoObject = new GameObject("titleLogo_TOH");
                 var logoTransform = logoObject.transform;
                 TohLogo = logoObject.AddComponent<SpriteRenderer>();
-                logoTransform.parent = rightpanel;
-                logoTransform.localPosition = new(0f, 0.15f, 1f);
-                logoTransform.localScale *= 0.8f; // 右の画面の幅に収まる大きさ
+                logoTransform.parent = TitleScreen.Root;
+                logoTransform.localPosition = TitleScreen.LogoPosition;
+                logoTransform.localScale *= 0.85f;
                 TohLogo.sprite = Utils.LoadSprite("TownOfHost.Resources.TownOfHost-Logo.png", 300f);
-
-                // [TOH-KR] ロゴとボタンの後ろに敷く板。ロゴの子なので、ロゴと一緒に表示・非表示になる
-                // 並び順はロゴやボタンと同じ 0 にして、奥行き(z)で後ろに置く
-                UiKit.Box(logoTransform, "TitlePanel", new Vector3(0f, -0.75f, 0.5f), new Vector2(5.4f, 3f), new Color(0.07f, 0.07f, 0.09f, 0.72f), 0);
-                UiKit.Box(logoTransform, "TitlePanelLine", new Vector3(0f, 0.75f, 0.4f), new Vector2(5.1f, 0.07f), new Color(1f, 0.55f, 0f, 1f), 0);
+                UiTween.PopIn(logoObject, 0.85f, 0.45f);
             }
         }
         [HarmonyPatch(typeof(ModManager), nameof(ModManager.LateUpdate))]

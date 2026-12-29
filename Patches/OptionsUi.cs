@@ -15,7 +15,7 @@ namespace TownOfHost;
 /// 役職の設定画面。「左に分類・中央に役職の一覧・右に詳しい設定」の形(SuperNewRoles を参考)に、
 /// 分類ごとの色分けと動き(EndlessHostRoles の見やすさを参考)を付けたもの。コードは独自に書いている
 /// </summary>
-public static class OptionsUi
+public static partial class OptionsUi
 {
     private static GameObject root;
     private static GameSettingMenu owner;
@@ -24,7 +24,21 @@ public static class OptionsUi
     private static Transform indicator;
     private static readonly List<GameObject> hidden = new();
 
-    private static TabGroup tab = TabGroup.MainSettings;
+    /// <summary>左の分類。役職などの中身は TabGroup と対応する</summary>
+    private enum Page { Search, Presets, Game, Main, Impostor, Crewmate, Neutral, Addons }
+
+    private static Page page = Page.Game;
+    private static TabGroup tab => page switch
+    {
+        Page.Impostor => TabGroup.ImpostorRoles,
+        Page.Crewmate => TabGroup.CrewmateRoles,
+        Page.Neutral => TabGroup.NeutralRoles,
+        Page.Addons => TabGroup.Addons,
+        _ => TabGroup.MainSettings,
+    };
+    private static bool IsRolePage => page >= Page.Impostor;
+    private static string query = "";
+    private static string composition = "";
     /// <summary>選択中のカード。null は「共通設定」</summary>
     private static OptionItem selected;
     private static int listScroll;
@@ -36,7 +50,7 @@ public static class OptionsUi
     private static bool animateList;
     private static bool animateDetail;
     private static float listSlide;
-    private static OptionItem changed;
+    private static object changed;
 
     private const int Columns = 3;
     private const int CardRows = 8;
@@ -55,17 +69,20 @@ public static class OptionsUi
     private static readonly Color Muted = new(0.62f, 0.65f, 0.75f, 1f);
     private static readonly Color On = new(0.45f, 0.95f, 0.6f, 1f);
 
-    private static readonly (TabGroup Tab, string Key, Color Color)[] Tabs =
+    private static readonly (Page Page, string Key, Color Color)[] Tabs =
     {
-        (TabGroup.MainSettings, "TabGroup.MainSettings", new(1f, 0.62f, 0.18f, 1f)),
-        (TabGroup.ImpostorRoles, "TabGroup.ImpostorRoles", new(1f, 0.33f, 0.36f, 1f)),
-        (TabGroup.CrewmateRoles, "TabGroup.CrewmateRoles", new(0.45f, 0.85f, 1f, 1f)),
-        (TabGroup.NeutralRoles, "TabGroup.NeutralRoles", new(1f, 0.83f, 0.30f, 1f)),
-        (TabGroup.Addons, "TabGroup.Addons", new(0.45f, 0.95f, 0.55f, 1f)),
+        (Page.Search, "OptionsUi.Search", new(0.75f, 0.6f, 1f, 1f)),
+        (Page.Presets, "OptionsUi.Presets", new(0.55f, 0.72f, 1f, 1f)),
+        (Page.Game, "OptionsUi.Game", new(0.82f, 0.85f, 0.95f, 1f)),
+        (Page.Main, "TabGroup.MainSettings", new(1f, 0.62f, 0.18f, 1f)),
+        (Page.Impostor, "TabGroup.ImpostorRoles", new(1f, 0.33f, 0.36f, 1f)),
+        (Page.Crewmate, "TabGroup.CrewmateRoles", new(0.45f, 0.85f, 1f, 1f)),
+        (Page.Neutral, "TabGroup.NeutralRoles", new(1f, 0.83f, 0.30f, 1f)),
+        (Page.Addons, "TabGroup.Addons", new(0.45f, 0.95f, 0.55f, 1f)),
     };
 
-    private static Color Accent => Tabs.First(t => t.Tab == tab).Color;
-    private static float TabY(int index) => 1.72f - index * 0.56f;
+    private static Color Accent => Tabs.First(t => t.Page == page).Color;
+    private static float TabY(int index) => 1.93f - index * 0.43f;
 
     public static bool IsOpen => root != null;
 
@@ -96,8 +113,8 @@ public static class OptionsUi
         sidebar = UiKit.Node(root.transform, "Sidebar", Vector3.zero).transform;
         content = UiKit.Node(root.transform, "Content", Vector3.zero).transform;
 
-        var index = Array.FindIndex(Tabs, t => t.Tab == tab);
-        indicator = UiKit.Box(root.transform, "Indicator", new Vector3(-4.98f, TabY(index), -0.3f), new Vector2(0.09f, 0.4f), Accent, OrderItem + 6).transform;
+        var index = Array.FindIndex(Tabs, t => t.Page == page);
+        indicator = UiKit.Box(root.transform, "Indicator", new Vector3(-4.98f, TabY(index), -0.3f), new Vector2(0.09f, 0.32f), Accent, OrderItem + 6).transform;
 
         listScroll = detailScroll = 0;
         closing = false;
@@ -107,11 +124,13 @@ public static class OptionsUi
         UiTween.PopIn(root, 0.92f);
         DrawSidebar();
         Draw();
+        composition = "";
+        if (page == Page.Search) Input.imeCompositionMode = IMECompositionMode.On;
     }
 
     public static void Close()
     {
-        UiTween.Clear();
+        Input.imeCompositionMode = IMECompositionMode.Auto;
         if (root != null) Object.Destroy(root);
         root = null;
         closing = false;
@@ -124,7 +143,13 @@ public static class OptionsUi
     {
         if (closing || root == null) return;
         closing = true;
-        UiTween.PopOut(root, Close);
+        UiTween.PopOut(root, () =>
+        {
+            var menu = owner;
+            Close();
+            // 「戻る」はゲーム設定そのものを閉じる
+            if (menu != null) menu.Close();
+        });
     }
 
     public static void Update()
@@ -141,7 +166,7 @@ public static class OptionsUi
         {
             var mouse = root.transform.InverseTransformPoint(Camera.main.ScreenToWorldPoint(Input.mousePosition));
             var step = wheel > 0f ? -1 : 1;
-            if (tab != TabGroup.MainSettings && mouse.x > 1.1f) detailScroll = Mathf.Max(0, detailScroll + step);
+            if (IsRolePage && mouse.x > 1.1f) detailScroll = Mathf.Max(0, detailScroll + step);
             else
             {
                 listScroll = Mathf.Max(0, listScroll + step);
@@ -150,8 +175,8 @@ public static class OptionsUi
             dirty = true;
         }
 
+        if (page == Page.Search && !closing) ReadKeyboard();
         if (dirty && !closing) Draw();
-        UiTween.Update();
     }
 
     private static bool IsShown(OptionItem option)
@@ -186,38 +211,53 @@ public static class OptionsUi
 
         for (var i = 0; i < Tabs.Length; i++)
         {
-            var (group, key, color) = Tabs[i];
-            var current = group == tab;
+            var (target, key, color) = Tabs[i];
+            var current = target == page;
             var fill = current ? Color.Lerp(Item, color, 0.38f) : Panel;
-            var button = UiKit.Button(sidebar, key, new Vector3(-4.1f, TabY(i), -0.1f), new Vector2(1.72f, 0.5f),
-                fill, current ? fill : Item, null, 1f, OrderItem, (Action)(() => SelectTab(group)));
+            var button = UiKit.Button(sidebar, key, new Vector3(-4.1f, TabY(i), -0.1f), new Vector2(1.72f, 0.39f),
+                fill, current ? fill : Item, null, 1f, OrderItem, (Action)(() => SelectPage(target)));
 
-            var icon = UiKit.Node(button.transform, "Icon", new Vector3(-0.57f, 0f, -0.02f)).AddComponent<SpriteRenderer>();
-            icon.sprite = Utils.LoadSprite($"TownOfHost.Resources.TabIcon_{group}.png", 100f);
-            icon.sortingOrder = OrderItem + 2;
-            if (icon.sprite != null)
-                icon.transform.localScale = Vector3.one * (0.36f / Mathf.Max(0.01f, icon.sprite.bounds.size.x));
+            var iconName = target switch
+            {
+                Page.Main => "MainSettings", Page.Impostor => "ImpostorRoles", Page.Crewmate => "CrewmateRoles",
+                Page.Neutral => "NeutralRoles", Page.Addons => "Addons", _ => null,
+            };
+            if (iconName == null)
+                UiKit.Box(button.transform, "Dot", new Vector3(-0.57f, 0f, -0.02f), new Vector2(0.17f, 0.17f), color, OrderItem + 2);
+            else
+            {
+                var icon = UiKit.Node(button.transform, "Icon", new Vector3(-0.57f, 0f, -0.02f)).AddComponent<SpriteRenderer>();
+                icon.sprite = Utils.LoadSprite($"TownOfHost.Resources.TabIcon_{iconName}.png", 100f);
+                icon.sortingOrder = OrderItem + 2;
+                if (icon.sprite != null)
+                    icon.transform.localScale = Vector3.one * (0.3f / Mathf.Max(0.01f, icon.sprite.bounds.size.x));
+            }
 
             var label = current ? $"<b>{GetString(key)}</b>" : $"<color=#b6bdd4>{GetString(key)}</color>";
-            UiKit.Text(button.transform, label, new Vector3(0.18f, 0f, -0.02f), new Vector2(1.1f, 0.42f), 1.9f, OrderItem + 2,
+            UiKit.Text(button.transform, label, new Vector3(0.18f, 0f, -0.02f), new Vector2(1.1f, 0.34f), 1.75f, OrderItem + 2,
                 TextAlignmentOptions.Left);
         }
 
-        UiKit.Text(sidebar, $"<color=#8a92ab>{GetString("OptionsUi.Help")}</color>", new Vector3(-4.1f, -1.6f, -0.1f), new Vector2(1.75f, 0.5f), 1.2f, OrderItem);
-        UiKit.Button(sidebar, "Close", new Vector3(-4.1f, -2.4f, -0.1f), new Vector2(1.7f, 0.46f), Item, Hover, GetString("OptionsUi.Close"), 1.9f, OrderItem,
+        UiKit.Text(sidebar, $"<color=#8a92ab>{GetString("OptionsUi.Help")}</color>", new Vector3(-4.1f, -1.5f, -0.1f), new Vector2(1.75f, 0.44f), 1.15f, OrderItem);
+        // 念のため、元の画面にも戻れるようにしておく(左の「TOH設定」で、ここへ戻れる)
+        UiKit.Button(sidebar, "Vanilla", new Vector3(-4.1f, -1.99f, -0.1f), new Vector2(1.7f, 0.36f), Pill, Hover,
+            $"<color=#9ea6bf>{GetString("OptionsUi.Vanilla")}</color>", 1.4f, OrderItem, (Action)Close);
+        UiKit.Button(sidebar, "Close", new Vector3(-4.1f, -2.46f, -0.1f), new Vector2(1.7f, 0.44f), Item, Hover, GetString("OptionsUi.Close"), 1.9f, OrderItem,
             (Action)CloseAnimated);
     }
 
-    private static void SelectTab(TabGroup group)
+    private static void SelectPage(Page target)
     {
-        if (tab == group || closing) return;
-        tab = group;
+        if (page == target || closing) return;
+        page = target;
         selected = null;
         listScroll = detailScroll = 0;
         animateList = animateDetail = true;
         dirty = true;
+        composition = "";
+        Input.imeCompositionMode = page == Page.Search ? IMECompositionMode.On : IMECompositionMode.Auto;
 
-        var index = Array.FindIndex(Tabs, t => t.Tab == group);
+        var index = Array.FindIndex(Tabs, t => t.Page == target);
         indicator.GetComponent<SpriteRenderer>().color = Accent;
         UiTween.MoveY(indicator, TabY(index));
         DrawSidebar();
@@ -228,7 +268,10 @@ public static class OptionsUi
         dirty = false;
         UiKit.Clear(content);
 
-        if (tab == TabGroup.MainSettings) DrawMain();
+        if (page == Page.Search) DrawSearch();
+        else if (page == Page.Presets) DrawPresets();
+        else if (page == Page.Game) DrawRowsPage(GameRows());
+        else if (page == Page.Main) DrawRowsPage(OptionsOf(tab).Where(IsShown).Select(o => RowOf(o, false)).ToList());
         else
         {
             DrawCards();
@@ -251,18 +294,28 @@ public static class OptionsUi
                 TextAlignmentOptions.Right);
     }
 
-    private static void DrawMain()
+    /// <summary>右側いっぱいに使うページの土台</summary>
+    private static (Transform Group, Transform Body) WidePage(string title, string note)
     {
-        var group = Group("Main");
+        var group = Group("Wide");
         UiKit.Box(group, "Panel", new Vector3(1.05f, 0f, 0f), new Vector2(8.0f, 5.6f), Panel, OrderPanel);
         var body = UiKit.Node(group, "Body", Vector3.zero).transform;
-        Header(group, GetString("TabGroup.MainSettings"), null, 1.05f, 7.8f);
+        Header(group, title, note, 1.05f, 7.8f);
+        return (group, body);
+    }
 
-        var rows = OptionsOf(tab).Where(IsShown).ToList();
-        DrawRows(body, rows, ref listScroll, WideRows, new Vector3(1.05f, -0.12f, 0f), 7.7f);
-
+    private static void AnimateWide(Transform group, Transform body)
+    {
         if (animateList) UiTween.SlideIn(group.gameObject, new Vector3(0.45f, 0f, 0f));
         else if (listSlide != 0f) UiTween.SlideIn(body.gameObject, new Vector3(0f, -listSlide, 0f), 0.18f);
+    }
+
+    private static void DrawRowsPage(List<Row> rows)
+    {
+        var note = page == Page.Game && rows.Count == 0 ? GetString("OptionsUi.ClassicOnly") : null;
+        var (group, body) = WidePage(GetString(Tabs.First(t => t.Page == page).Key), note);
+        DrawRows(body, rows, ref listScroll, WideRows, new Vector3(1.05f, -0.12f, 0f), 7.7f);
+        AnimateWide(group, body);
     }
 
     private static void DrawCards()
@@ -279,7 +332,7 @@ public static class OptionsUi
         if (cards.Count > 0 && !cards.Contains(selected)) selected = cards[0];
 
         var roles = cards.Where(c => c != null).ToList();
-        Header(group, GetString(Tabs.First(t => t.Tab == tab).Key),
+        Header(group, GetString(Tabs.First(t => t.Page == page).Key),
             string.Format(GetString("OptionsUi.EnabledCount"), roles.Count(r => r.GetBool()), roles.Count), -0.95f, 4.1f);
 
         var rowCount = (cards.Count + Columns - 1) / Columns;
@@ -377,13 +430,43 @@ public static class OptionsUi
         UiKit.Box(body, "DescriptionBack", new Vector3(3.1f, 1.45f, -0.04f), new Vector2(3.65f, 1.22f), Pill, OrderItem - 1);
         UiKit.Text(body, description, new Vector3(3.1f, 1.45f, -0.1f), new Vector2(3.45f, 1.08f), 1.5f, OrderItem,
             TextAlignmentOptions.TopLeft, true);
-        DrawRows(body, rows, ref detailScroll, DetailRows, new Vector3(3.1f, -0.8f, 0f), 3.65f);
+        DrawRows(body, rows.Select(o => RowOf(o, true)).ToList(), ref detailScroll, DetailRows, new Vector3(3.1f, -0.8f, 0f), 3.65f);
 
         if (animateDetail) UiTween.SlideIn(body.gameObject, new Vector3(0.35f, 0f, 0f), 0.24f);
     }
 
+    /// <summary>一覧の 1 行。MOD の設定もバニラの設定も、この形にして並べる</summary>
+    private sealed class Row
+    {
+        public object Key;
+        public string Name;
+        public string Path;
+        public Func<string> Value;
+        public Action<int> Change;
+        public Action Jump;
+        public Func<Color> ValueColor;
+        public int Depth;
+    }
+
+    private static Row RowOf(OptionItem option, bool inDetail)
+    {
+        var depth = 0;
+        for (var p = option.Parent; p != null; p = p.Parent) depth++;
+        return new Row
+        {
+            Key = option,
+            Name = inDetail && option is IRoleOptionItem ? GetString("OptionsUi.Chance") : option.GetName(),
+            Value = option.GetString,
+            Change = step => option.SetValue(option.CurrentValue + step),
+            // 0(オフ・0%)は赤、オンは緑にして、ひと目で分かるようにする
+            ValueColor = () => option.CurrentValue == 0 && option is BooleanOptionItem or IRoleOptionItem ? Muted
+                : option is BooleanOptionItem ? On : Color.white,
+            Depth = depth,
+        };
+    }
+
     /// <summary>「名前 ◀ 値 ▶」の行を並べる。center は表示する範囲の中心</summary>
-    private static void DrawRows(Transform parent, List<OptionItem> rows, ref int scroll, int visible, Vector3 center, float width)
+    private static void DrawRows(Transform parent, List<Row> rows, ref int scroll, int visible, Vector3 center, float width)
     {
         scroll = Mathf.Clamp(scroll, 0, Mathf.Max(0, rows.Count - visible));
         var wide = width > 5f;
@@ -395,41 +478,39 @@ public static class OptionsUi
 
         for (var i = 0; i < visible && scroll + i < rows.Count; i++)
         {
-            var option = rows[scroll + i];
+            var row = rows[scroll + i];
             var y = top - i * spacing;
-            var depth = 0;
-            for (var p = option.Parent; p != null; p = p.Parent) depth++;
 
             var x = center.x - 0.04f;
             var back = (scroll + i) % 2 == 0 ? Item : ItemAlt;
             UiKit.Box(parent, "Row", new Vector3(x, y, -0.05f), new Vector2(rowWidth, spacing - 0.05f), back, OrderItem);
             // 見出しになる項目は左に分類の色、下の階層は線で示す
-            if (depth == 0)
+            if (row.Depth == 0)
                 UiKit.Box(parent, "Mark", new Vector3(x - rowWidth / 2f + 0.07f, y, -0.06f), new Vector2(0.07f, spacing - 0.17f), Accent, OrderItem + 1);
             else
-                UiKit.Box(parent, "Branch", new Vector3(x - rowWidth / 2f + depth * 0.14f - 0.02f, y, -0.06f), new Vector2(0.035f, spacing - 0.17f), Hover, OrderItem + 1);
+                UiKit.Box(parent, "Branch", new Vector3(x - rowWidth / 2f + row.Depth * 0.14f - 0.02f, y, -0.06f), new Vector2(0.035f, spacing - 0.17f), Hover, OrderItem + 1);
 
             var right = x + rowWidth / 2f;
             var nextX = right - arrow / 2f - 0.05f;
             var valueX = nextX - arrow / 2f - valueWidth / 2f;
             var prevX = valueX - valueWidth / 2f - arrow / 2f;
-            var left = x - rowWidth / 2f + 0.17f + depth * 0.14f;
+            var left = x - rowWidth / 2f + 0.17f + row.Depth * 0.14f;
             var nameWidth = prevX - arrow / 2f - left - 0.06f;
 
-            var name = selected != null && tab != TabGroup.MainSettings && option is IRoleOptionItem
-                ? GetString("OptionsUi.Chance")
-                : option.GetName(option is IRoleOptionItem && !wide);
-            UiKit.Text(parent, name, new Vector3(left + nameWidth / 2f, y, -0.1f), new Vector2(nameWidth, spacing - 0.06f), 1.65f,
+            var label = row.Path == null ? row.Name : $"<size=68%><color=#8a92ab>{row.Path}</color></size>\n{row.Name}";
+            // 検索結果は、名前を押すとその設定のある場所へ移る
+            if (row.Jump != null)
+                UiKit.Button(parent, "Jump", new Vector3(left + nameWidth / 2f, y, -0.08f), new Vector2(nameWidth + 0.08f, spacing - 0.09f), back, Hover,
+                    null, 1f, OrderItem + 1, row.Jump, 0f);
+            UiKit.Text(parent, label, new Vector3(left + nameWidth / 2f, y, -0.1f), new Vector2(nameWidth, spacing - 0.06f), 1.65f,
                 OrderItem + 2, TextAlignmentOptions.Left, true);
 
             UiKit.Box(parent, "ValueBack", new Vector3(valueX, y, -0.07f), new Vector2(valueWidth - 0.04f, spacing - 0.11f), Pill, OrderItem + 1);
-            var value = UiKit.Text(parent, option.GetString(), new Vector3(valueX, y, -0.1f), new Vector2(valueWidth - 0.06f, spacing - 0.08f), 1.7f, OrderItem + 2);
-            // 0(オフ・0%)は灰色、オンは緑にして、ひと目で分かるようにする
-            value.color = option.CurrentValue == 0 && option is BooleanOptionItem or IRoleOptionItem ? Muted
-                : option is BooleanOptionItem ? On : Color.white;
-            if (ReferenceEquals(option, changed)) UiTween.PopIn(value.gameObject, 1.35f, 0.22f);
+            var value = UiKit.Text(parent, row.Value(), new Vector3(valueX, y, -0.1f), new Vector2(valueWidth - 0.06f, spacing - 0.08f), 1.7f, OrderItem + 2);
+            value.color = row.ValueColor?.Invoke() ?? Color.white;
+            if (row.Key.Equals(changed)) UiTween.PopIn(value.gameObject, 1.35f, 0.22f);
 
-            var target = option;
+            var target = row;
             UiKit.Button(parent, "Prev", new Vector3(prevX, y, -0.1f), new Vector2(arrow, spacing - 0.11f), Hover, Accent, "<", 2f,
                 OrderItem + 3, (Action)(() => Change(target, -1)), 0.14f);
             UiKit.Button(parent, "Next", new Vector3(nextX, y, -0.1f), new Vector2(arrow, spacing - 0.11f), Hover, Accent, ">", 2f,
@@ -449,12 +530,12 @@ public static class OptionsUi
         UiKit.Box(parent, "ScrollThumb", new Vector3(x, y, -0.09f), new Vector2(0.07f, size), Accent, OrderItem + 2);
     }
 
-    private static void Change(OptionItem option, int direction)
+    private static void Change(Row row, int direction)
     {
         if (closing) return;
         var shift = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
-        option.SetValue(option.CurrentValue + direction * (shift ? 5 : 1));
-        changed = option;
+        row.Change(direction * (shift ? 5 : 1));
+        changed = row.Key;
         dirty = true;
     }
 }
@@ -462,5 +543,10 @@ public static class OptionsUi
 [HarmonyPatch(typeof(ModManager), nameof(ModManager.LateUpdate))]
 internal static class OptionsUiUpdatePatch
 {
-    public static void Postfix() => OptionsUi.Update();
+    public static void Postfix()
+    {
+        OptionsUi.Update();
+        // 動き(イージング)は、タイトル画面でも使うので、ここでまとめて進める
+        UiTween.Update();
+    }
 }

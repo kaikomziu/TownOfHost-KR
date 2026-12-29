@@ -36,6 +36,9 @@ namespace TownOfHost
             activeSprite.color = selectedSprite.color = Main.UnityModColor;
             tohSettingsButton.OnClick = new();
             tohSettingsButton.OnClick.AddListener((Action)(() => OptionsUi.Open(__instance)));
+
+            // [TOH-KR] 設定はまとめて専用の画面で行うので、開いたらすぐに出す
+            OptionsUi.Open(__instance);
         }
 
         // 初めてロール設定を表示したときに発生する例外(バニラバグ)の影響を回避するためPrefix
