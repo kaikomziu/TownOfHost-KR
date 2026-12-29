@@ -12,7 +12,7 @@ namespace TownOfHost.Roles.Crewmate;
 /// <summary>
 /// [TOH-KR] スワッパー。会議中に「/sw」で 2 人を選ぶと、開票のときに 2 人の得票を入れ替える。
 /// </summary>
-public sealed class Swapper : RoleBase
+public sealed class Swapper : RoleBase, IVoteSelector
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
@@ -54,7 +54,37 @@ public sealed class Swapper : RoleBase
 
     private static string Title => Utils.ColorString(RoleInfo.RoleColor, $"<b>【{GetString("Swapper")}】</b>");
 
-    public override void OnStartMeeting() => selected.Clear();
+    private bool selecting;
+
+    public override void OnStartMeeting()
+    {
+        selected.Clear();
+        selecting = false;
+    }
+
+    // 自分に投票してから 2 人に順に投票する
+    public bool OnSelectVote(PlayerControl votedFor)
+    {
+        if (!Player.IsAlive()) return false;
+        if (!selecting)
+        {
+            if (votedFor == null || votedFor.PlayerId != Player.PlayerId || remainingUses <= 0) return false;
+            selecting = true;
+            selected.Clear();
+            Reply(GetString("SwapperVoteStart"));
+            return true;
+        }
+        if (votedFor == null)
+        {
+            selecting = false;
+            selected.Clear();
+            Reply(GetString("SwapperVoteCancel"));
+            return true;
+        }
+        Select(new[] { "/sw", votedFor.PlayerId.ToString() });
+        if (selected.Count == 2) selecting = false;
+        return true;
+    }
     public override string GetMark(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false)
         => Guesser.IdMark(Player, seer, seen ?? seer, isForMeeting);
     public override string GetProgressText(bool comms = false)

@@ -16,7 +16,7 @@ namespace TownOfHost.Roles.Crewmate;
 /// [TOH-KR] 天秤。会議中に自分へ投票してから 2 人に投票すると、その 2 人だけを投票先にして必ずどちらかを追放する。
 /// 役職の案は SuperNewRoles の天秤から(コードは新しく作ったもの)。
 /// </summary>
-public sealed class Balance : RoleBase
+public sealed class Balance : RoleBase, IVoteSelector
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
@@ -81,49 +81,49 @@ public sealed class Balance : RoleBase
     private void Tell(string key, params object[] args)
         => RoleTools.Tell(Player, RoleTools.Title(RoleInfo), string.Format(GetString(key), args));
 
-    // false を返した投票は取り消され、もう一度投票できる
-    public override bool CheckVoteAsVoter(PlayerControl votedFor)
+    // true を返した投票は取り消され、もう一度投票できる
+    public bool OnSelectVote(PlayerControl votedFor)
     {
-        if (!Player.IsAlive() || Active || remainingUses <= 0) return true;
+        if (!Player.IsAlive() || Active || remainingUses <= 0) return false;
         if (!selecting)
         {
-            if (votedFor == null || votedFor.PlayerId != Player.PlayerId) return true;
+            if (votedFor == null || votedFor.PlayerId != Player.PlayerId) return false;
             selecting = true;
             first = byte.MaxValue;
             Tell("BalanceStart");
-            return false;
+            return true;
         }
         // 選んでいる間のスキップは、選ぶのをやめる
         if (votedFor == null)
         {
             selecting = false;
             Tell("BalanceCancel");
-            return false;
+            return true;
         }
         var id = votedFor.PlayerId;
-        if (id == Player.PlayerId && !OptionCanSelectSelf.GetBool()) { Tell("BalanceNoSelf"); return false; }
-        if (!votedFor.IsAlive() || votedFor.Is(CustomRoles.GM)) { Tell("BalanceInvalidTarget"); return false; }
+        if (id == Player.PlayerId && !OptionCanSelectSelf.GetBool()) { Tell("BalanceNoSelf"); return true; }
+        if (!votedFor.IsAlive() || votedFor.Is(CustomRoles.GM)) { Tell("BalanceInvalidTarget"); return true; }
         if (first == byte.MaxValue)
         {
             first = id;
             Tell("BalanceFirst", RoleTools.Name(id));
-            return false;
+            return true;
         }
         if (first == id)
         {
             first = byte.MaxValue;
             Tell("BalanceRemoved", RoleTools.Name(id));
-            return false;
+            return true;
         }
         var firstPlayer = Utils.GetPlayerById(first);
         if (firstPlayer == null || !firstPlayer.IsAlive())
         {
             first = id;
             Tell("BalanceFirst", RoleTools.Name(id));
-            return false;
+            return true;
         }
         Activate(first, id);
-        return false;
+        return true;
     }
 
     private void Activate(byte a, byte b)

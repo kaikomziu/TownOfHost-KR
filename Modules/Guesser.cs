@@ -13,6 +13,7 @@ public interface IGuesser
     int RemainingShots { get; set; }
     bool ShotThisMeeting { get; set; }
     bool CanShootAgain { get; }
+    GuessMenu Menu { get; }
 }
 
 /// <summary>[TOH-KR] ゲッサーの「/bt 色かID 役職」の処理(部屋主だけが判定する)</summary>
@@ -69,6 +70,12 @@ public static class Guesser
 
         if (!TryFindRole(string.Join("", args.Skip(2)), out var role)) { Reply(player, "役職名が分かりません。/n r の役職名で書いてください"); return; }
 
+        Shoot(player, guesser, target, role);
+    }
+
+    /// <summary>推理を判定して、当たれば相手が、外れれば自分が死ぬ</summary>
+    public static void Shoot(PlayerControl player, IGuesser guesser, PlayerControl target, CustomRoles role)
+    {
         guesser.RemainingShots--;
         guesser.ShotThisMeeting = true;
         var correct = target.GetCustomRole() == role;
@@ -127,19 +134,106 @@ public static class Guesser
         return false;
     }
 
+    /// <summary>投票で選べる役職(今の設定で出るものと、素のクルー・インポスター)</summary>
+    public static CustomRoles[] GuessableRoles()
+        => Enum.GetValues<CustomRoles>()
+            .Where(r => r < CustomRoles.NotAssigned && r != CustomRoles.GM
+                && (r is CustomRoles.Crewmate or CustomRoles.Impostor || r.IsEnable()))
+            .ToArray();
+
     private static string Usage(IGuesser guesser)
     {
-        var sb = new StringBuilder($"/bt 色かID 役職名(残り{guesser.RemainingShots}回)\n例: /bt 赤 シェリフ\n");
+        var sb = new StringBuilder($"自分に投票すると、投票だけで当てられます(ほかの人に見えません)。\n/bt 色かID 役職名(残り{guesser.RemainingShots}回)\n例: /bt 赤 シェリフ\n");
         foreach (var p in Main.AllAlivePlayerControls.OrderBy(p => p.PlayerId))
             sb.Append($"{p.PlayerId}: {p.Data.PlayerName}\n");
         return sb.ToString();
     }
 
     /// <summary>本人にだけ返事をする</summary>
-    private static void Reply(PlayerControl player, string text)
+    public static void Reply(PlayerControl player, string text)
     {
         // 部屋主宛てはネットに送っても自分に届かないので、画面に直接出す
         if (player.AmOwner) HudManager.Instance.Chat.AddChat(player, $"{Title}\n{text}");
         else Utils.SendMessage(text, player.PlayerId, Title);
+    }
+}
+
+/// <summary>
+/// [TOH-KR] ゲッサーの投票操作。自分に投票 → 相手に投票 → 役職を表す人に投票、の順で当てる。
+/// 役職は番号の代わりに「生きている人」に割り当てて、本人にだけ一覧を出す。
+/// </summary>
+public sealed class GuessMenu
+{
+    private enum Step { None, Target, Role }
+    private Step step;
+    private byte target;
+    private int page;
+    private CustomRoles[] roles;
+    private byte[] keys;
+
+    public void Reset() => step = Step.None;
+
+    public bool OnSelectVote(PlayerControl player, IGuesser guesser, PlayerControl votedFor)
+    {
+        if (!player.IsAlive()) return false;
+        if (step == Step.None)
+        {
+            if (votedFor == null || votedFor.PlayerId != player.PlayerId || guesser.RemainingShots <= 0 || !guesser.CanShootAgain) return false;
+            step = Step.Target;
+            Guesser.Reply(player, "当てたい相手に投票してください(スキップで取りやめ)");
+            return true;
+        }
+        if (step == Step.Target)
+        {
+            if (votedFor == null || votedFor.PlayerId == player.PlayerId) return Cancel(player);
+            if (!votedFor.IsAlive() || votedFor.Is(CustomRoles.GM)) { Guesser.Reply(player, "その人は指定できません"); return true; }
+            target = votedFor.PlayerId;
+            roles = Guesser.GuessableRoles();
+            page = 0;
+            step = Step.Role;
+            Show(player);
+            return true;
+        }
+        // 役職を選ぶ。スキップは次のページ、最後のページでは取りやめ
+        if (votedFor == null)
+        {
+            page++;
+            if (page * keys.Length >= roles.Length) return Cancel(player);
+            Show(player);
+            return true;
+        }
+        var key = System.Array.IndexOf(keys, votedFor.PlayerId);
+        var index = page * keys.Length + key;
+        if (key < 0 || index >= roles.Length) { Guesser.Reply(player, "一覧にある人に投票してください"); return true; }
+        var role = roles[index];
+        var targetId = target;
+        step = Step.None;
+        // 投票の処理が終わってから判定する(自分が死ぬことがあるため)
+        _ = new LateTask(() =>
+        {
+            var victim = Utils.GetPlayerById(targetId);
+            if (!GameStates.IsMeeting || MeetingVoteManager.Instance == null || !player.IsAlive()) return;
+            if (victim == null || !victim.IsAlive()) { Guesser.Reply(player, "相手はもう死んでいます"); return; }
+            Guesser.Shoot(player, guesser, victim, role);
+        }, 0.2f, "GuessByVote");
+        return true;
+    }
+
+    private bool Cancel(PlayerControl player)
+    {
+        step = Step.None;
+        Guesser.Reply(player, "取りやめました。ふつうに投票できます");
+        return true;
+    }
+
+    private void Show(PlayerControl player)
+    {
+        keys = Main.AllAlivePlayerControls.Select(p => p.PlayerId).OrderBy(id => id).ToArray();
+        var pages = (roles.Length + keys.Length - 1) / keys.Length;
+        var sb = new StringBuilder($"{RoleTools.Name(target)} の役職を、横の人に投票して選んでください({page + 1}/{pages})\n");
+        for (var i = 0; i < keys.Length && page * keys.Length + i < roles.Length; i++)
+            sb.Append($"{RoleTools.Name(keys[i])} → {GetString(roles[page * keys.Length + i].ToString())}\n");
+        sb.Append(page + 1 < pages ? "スキップ → 次のページ" : "スキップ → 取りやめ");
+        Guesser.Reply(player, sb.ToString());
     }
 }

@@ -10,7 +10,7 @@ namespace TownOfHost.Roles.Impostor;
 /// [TOH-KR] 会議中に「/bt 色かID 役職」で当てると相手が死に、外すと自分が死ぬ。
 /// 判定は Modules/Guesser.cs にまとめてある。
 /// </summary>
-public sealed class EvilGuesser : RoleBase, IGuesser, IImpostor
+public sealed class EvilGuesser : RoleBase, IGuesser, IImpostor, IVoteSelector
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
@@ -49,7 +49,13 @@ public sealed class EvilGuesser : RoleBase, IGuesser, IImpostor
     public bool ShotThisMeeting { get; set; }
     public bool CanShootAgain => OptionMultiple.GetBool() || !ShotThisMeeting;
 
-    public override void OnStartMeeting() => ShotThisMeeting = false;
+    public GuessMenu Menu { get; } = new();
+    public bool OnSelectVote(PlayerControl votedFor) => Menu.OnSelectVote(Player, this, votedFor);
+    public override void OnStartMeeting()
+    {
+        ShotThisMeeting = false;
+        Menu.Reset();
+    }
     public override string GetMark(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false)
         => Guesser.IdMark(Player, seer, seen ?? seer, isForMeeting);
 }

@@ -37,6 +37,12 @@ public static class MeetingHudPatch
             byte suspectPlayerId = suspectId;
             var voter = Utils.GetPlayerById(srcPlayerId);
             var voted = Utils.GetPlayerById(suspectPlayerId);
+            // [TOH-KR] 能力の操作に使う投票
+            if (voter.GetRoleClass() is IVoteSelector selector && selector.OnSelectVote(voted))
+            {
+                __instance.RpcClearVote(voter.PlayerId);
+                return false;
+            }
             // [TOH-KR] 天秤にかかっている間は、その 2 人にしか投票できない
             if (Roles.Crewmate.Balance.Active && (voted == null || !Roles.Crewmate.Balance.IsTarget(voted.PlayerId)))
             {

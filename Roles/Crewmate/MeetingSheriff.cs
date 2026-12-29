@@ -9,7 +9,7 @@ namespace TownOfHost.Roles.Crewmate;
 /// [TOH-KR] 会議シェリフ。会議中に「/sh 色かID」で撃つ。撃てない相手なら自分が死ぬ。
 /// 役職の案は SuperNewRoles の MeetingSheriff から(コードは新しく作ったもの)。
 /// </summary>
-public sealed class MeetingSheriff : RoleBase
+public sealed class MeetingSheriff : RoleBase, IVoteSelector
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(
@@ -55,7 +55,37 @@ public sealed class MeetingSheriff : RoleBase
     private int remainingShots;
     private bool shotThisMeeting;
 
-    public override void OnStartMeeting() => shotThisMeeting = false;
+    private bool selecting;
+
+    public override void OnStartMeeting()
+    {
+        shotThisMeeting = false;
+        selecting = false;
+    }
+
+    // 自分に投票してから相手に投票すると撃つ
+    public bool OnSelectVote(PlayerControl votedFor)
+    {
+        if (!Player.IsAlive()) return false;
+        if (!selecting)
+        {
+            if (votedFor == null || votedFor.PlayerId != Player.PlayerId) return false;
+            if (remainingShots <= 0 || (shotThisMeeting && !OptionMultiple.GetBool())) return false;
+            selecting = true;
+            Reply("撃つ相手に投票してください(スキップで取りやめ)");
+            return true;
+        }
+        selecting = false;
+        if (votedFor == null || votedFor.PlayerId == Player.PlayerId)
+        {
+            Reply("取りやめました。ふつうに投票できます");
+            return true;
+        }
+        var id = votedFor.PlayerId;
+        // 投票の処理が終わってから撃つ(自分が死ぬことがあるため)
+        _ = new LateTask(() => Shoot(new[] { "/sh", id.ToString() }), 0.2f, "SheriffByVote");
+        return true;
+    }
     public override string GetMark(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false)
         => Guesser.IdMark(Player, seer, seen ?? seer, isForMeeting);
 
@@ -63,7 +93,7 @@ public sealed class MeetingSheriff : RoleBase
     {
         if (!GameStates.IsMeeting || MeetingVoteManager.Instance == null) { Reply("会議中にだけ使えます"); return; }
         if (!Player.IsAlive()) { Reply("死んでいるので使えません"); return; }
-        if (args.Length < 2) { Reply($"/sh 色かID(残り{remainingShots}回)\n例: /sh 赤"); return; }
+        if (args.Length < 2) { Reply($"自分に投票すると、投票だけで撃てます。\n/sh 色かID(残り{remainingShots}回)\n例: /sh 赤"); return; }
         if (remainingShots <= 0) { Reply("もう撃てる回数がありません"); return; }
         if (shotThisMeeting && !OptionMultiple.GetBool()) { Reply("この会議ではもう使いました"); return; }
 
