@@ -14,9 +14,8 @@ namespace TownOfHost;
 /// 移動を止め、各自の名前を役職の大きな文字に置き換える。
 /// 視界を狭くして周りを暗くする(0 にはしない。自分のキャラと文字が隠れないように)。
 /// MOD の無い人の分は部屋主が送り、MOD を入れた人は自分の画面で表示する。
-/// MOD の無い人の画面は、名前に大きな黒いブロックを入れて塗りつぶし、その間だけ本人の画面を幽霊扱いにして影を消す
-/// (幽霊にしないと、暗い所にある名前の文字が影に隠れる)。
-/// この見せ方は TownOfHost_L(haru03741-glitch, GPL-3.0)の Modules/IntroRolePage.cs を参考にした。
+/// MOD の無い人の画面は、名前に大きな黒いブロックを入れて塗りつぶす。影があると名前の文字が隠れるので、表示中は視界を広げる。
+/// 黒いブロックを使う見せ方は TownOfHost_L(haru03741-glitch, GPL-3.0)の Modules/IntroRolePage.cs を参考にした。
 /// </summary>
 public static class StartReveal
 {
@@ -36,10 +35,12 @@ public static class StartReveal
         return Utils.ColorString(Utils.GetRoleColor(role), text).Replace("color=", "");
     }
 
-    /// <summary>部屋主が配る設定を、表示中は「移動停止」にする</summary>
+    /// <summary>部屋主が配る設定を、表示中は「広い視界・移動停止」にする</summary>
     public static void ApplyGameOptions(IGameOptions opt)
     {
         if (!Active) return;
+        opt.SetFloat(FloatOptionNames.CrewLightMod, 5f);
+        opt.SetFloat(FloatOptionNames.ImpostorLightMod, 5f);
         AURoleOptions.PlayerSpeedMod = Main.MinSpeed;
     }
 
@@ -92,32 +93,13 @@ public static class StartReveal
 
         Utils.SyncAllSettings();
         // MOD の無い人の役職の演出が部屋主より少し遅れても出るように、間をおいて送り、名前はもう一度送る
-        _ = new LateTask(ShowVanilla, 0.5f, "StartRevealShow");
+        _ = new LateTask(SendNames, 0.5f, "StartRevealShow");
         _ = new LateTask(SendNames, 1.5f, "StartRevealResend");
         _ = new LateTask(End, seconds, "StartRevealEnd");
     }
 
     private static bool IsTarget(PlayerControl player) =>
         !player.IsModClient() && !player.Data.Disconnected && !player.Data.IsDead && player.GetClientId() >= 0;
-
-    /// <summary>MOD の無い人の影を消してから、黒い画面と役職を送る</summary>
-    private static void ShowVanilla()
-    {
-        if (!Active) return;
-        foreach (var player in Main.AllPlayerControls)
-        {
-            if (!IsTarget(player)) continue;
-            var role = player.GetCustomRole().GetRoleTypes();
-            Send(player, writer =>
-            {
-                // 一度幽霊にして影を消し、生きている状態と元の役職に戻す
-                WriteRole(writer, player, RoleTypes.CrewmateGhost);
-                WriteData(writer, player, false);
-                WriteRole(writer, player, role);
-            });
-        }
-        SendNames();
-    }
 
     private static void SendNames()
     {
@@ -170,16 +152,10 @@ public static class StartReveal
         foreach (var player in Main.AllPlayerControls)
         {
             if (!IsTarget(player)) continue;
-            var role = player.GetCustomRole().GetRoleTypes();
             Send(player, writer =>
             {
                 foreach (var other in Main.AllPlayerControls)
                     if (!other.Data.Disconnected) WriteName(writer, other, Main.AllPlayerNames.TryGetValue(other.PlayerId, out var name) ? name : other.Data.PlayerName);
-                // 影を戻すため、一度死んだ状態にしてから生き返らせる
-                WriteData(writer, player, true);
-                WriteRole(writer, player, role);
-                WriteData(writer, player, false);
-                WriteRole(writer, player, role);
             });
         }
         Utils.SyncAllSettings();
@@ -197,28 +173,6 @@ public static class StartReveal
         writer.EndMessage();
         AmongUsClient.Instance.SendOrDisconnect(writer);
         writer.Recycle();
-    }
-
-    private static void WriteRole(MessageWriter writer, PlayerControl player, RoleTypes role)
-    {
-        writer.StartMessage(2); // RPC
-        writer.WritePacked(player.NetId);
-        writer.Write((byte)RpcCalls.SetRole);
-        writer.Write((ushort)role);
-        writer.Write(true); // 配役済みでも上書きする
-        writer.EndMessage();
-    }
-
-    // 生死の情報を、指定した状態にして送る(部屋主側の値は元に戻す)
-    private static void WriteData(MessageWriter writer, PlayerControl player, bool dead)
-    {
-        var now = player.Data.IsDead;
-        player.Data.IsDead = dead;
-        writer.StartMessage(1); // Data
-        writer.WritePacked(player.Data.NetId);
-        player.Data.Serialize(writer, true);
-        writer.EndMessage();
-        player.Data.IsDead = now;
     }
 
     private static void WriteName(MessageWriter writer, PlayerControl player, string name)
