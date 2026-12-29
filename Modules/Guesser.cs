@@ -159,16 +159,20 @@ public static class Guesser
 }
 
 /// <summary>
-/// [TOH-KR] ゲッサーの投票操作。自分に投票 → 相手に投票 → 役職を表す人に投票、の順で当てる。
-/// 役職は番号の代わりに「生きている人」に割り当てて、本人にだけ一覧を出す。
+/// [TOH-KR] ゲッサーの投票操作。自分に投票 → 相手 → 陣営 → 役職、の順に投票して当てる。
+/// 陣営と役職は「生きている人」に割り当てて、本人にだけ一覧を出す。長くならないように 1 ページは 5 行まで。
 /// </summary>
 public sealed class GuessMenu
 {
-    private enum Step { None, Target, Role }
+    private const int MaxRows = 5;
+
+    private enum Step { None, Target, Team, Role }
     private Step step;
     private byte target;
     private int page;
     private CustomRoles[] roles;
+    private CustomRoleTypes[] teams;
+    private CustomRoleTypes team;
     private byte[] keys;
 
     public void Reset() => step = Step.None;
@@ -189,23 +193,33 @@ public sealed class GuessMenu
             if (!votedFor.IsAlive() || votedFor.Is(CustomRoles.GM)) { Guesser.Reply(player, "その人は指定できません"); return true; }
             target = votedFor.PlayerId;
             roles = Guesser.GuessableRoles();
+            teams = roles.Select(r => r.GetCustomRoleTypes()).Distinct().OrderBy(t => t).ToArray();
             page = 0;
-            step = Step.Role;
+            step = Step.Team;
             Show(player);
             return true;
         }
-        // 役職を選ぶ。スキップは次のページ、最後のページでは取りやめ
+        var count = step == Step.Team ? teams.Length : RolesOfTeam().Length;
+        // スキップは次のページ、最後のページでは取りやめ
         if (votedFor == null)
         {
             page++;
-            if (page * keys.Length >= roles.Length) return Cancel(player);
+            if (page * keys.Length >= count) return Cancel(player);
             Show(player);
             return true;
         }
         var key = System.Array.IndexOf(keys, votedFor.PlayerId);
         var index = page * keys.Length + key;
-        if (key < 0 || index >= roles.Length) { Guesser.Reply(player, "一覧にある人に投票してください"); return true; }
-        var role = roles[index];
+        if (key < 0 || index >= count) { Guesser.Reply(player, "一覧にある人に投票してください"); return true; }
+        if (step == Step.Team)
+        {
+            team = teams[index];
+            page = 0;
+            step = Step.Role;
+            Show(player);
+            return true;
+        }
+        var role = RolesOfTeam()[index];
         var targetId = target;
         step = Step.None;
         // 投票の処理が終わってから判定する(自分が死ぬことがあるため)
@@ -219,6 +233,8 @@ public sealed class GuessMenu
         return true;
     }
 
+    private CustomRoles[] RolesOfTeam() => roles.Where(r => r.GetCustomRoleTypes() == team).ToArray();
+
     private bool Cancel(PlayerControl player)
     {
         step = Step.None;
@@ -226,13 +242,25 @@ public sealed class GuessMenu
         return true;
     }
 
+    private static string TeamName(CustomRoleTypes type) => type switch
+    {
+        CustomRoleTypes.Impostor => "インポスター陣営",
+        CustomRoleTypes.Madmate => "マッドメイト",
+        CustomRoleTypes.Neutral => "第三陣営",
+        _ => "クルー陣営",
+    };
+
     private void Show(PlayerControl player)
     {
-        keys = Main.AllAlivePlayerControls.Select(p => p.PlayerId).OrderBy(id => id).ToArray();
-        var pages = (roles.Length + keys.Length - 1) / keys.Length;
-        var sb = new StringBuilder($"{RoleTools.Name(target)} の役職を、横の人に投票して選んでください({page + 1}/{pages})\n");
-        for (var i = 0; i < keys.Length && page * keys.Length + i < roles.Length; i++)
-            sb.Append($"{RoleTools.Name(keys[i])} → {GetString(roles[page * keys.Length + i].ToString())}\n");
+        keys = Main.AllAlivePlayerControls.Select(p => p.PlayerId).OrderBy(id => id).Take(MaxRows).ToArray();
+        var labels = step == Step.Team
+            ? teams.Select(TeamName).ToArray()
+            : RolesOfTeam().Select(r => GetString(r.ToString())).ToArray();
+        var pages = (labels.Length + keys.Length - 1) / keys.Length;
+        var what = step == Step.Team ? "陣営" : "役職";
+        var sb = new StringBuilder($"{RoleTools.Name(target)} の{what}を投票で選ぶ({page + 1}/{pages})\n");
+        for (var i = 0; i < keys.Length && page * keys.Length + i < labels.Length; i++)
+            sb.Append($"{RoleTools.Name(keys[i])} → {labels[page * keys.Length + i]}\n");
         sb.Append(page + 1 < pages ? "スキップ → 次のページ" : "スキップ → 取りやめ");
         Guesser.Reply(player, sb.ToString());
     }
