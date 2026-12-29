@@ -21,6 +21,7 @@ public static class TitleScreen
     private static Vector3 rightPanelOrigin;
     private static bool panelOpen;
     private static float panelAmount;
+    private static MainMenuManager pending;
 
     public static Transform Root => root == null ? null : root.transform;
 
@@ -41,9 +42,19 @@ public static class TitleScreen
     [HarmonyPatch(nameof(MainMenuManager.Start)), HarmonyPostfix, HarmonyPriority(Priority.Low)]
     public static void StartPostfix(MainMenuManager __instance)
     {
+        pending = __instance;
+        TryBuild();
+    }
+
+    // 起動した直後は文字のひな形がまだ無いので、用意できるまで待ってから組み立てる
+    private static void TryBuild()
+    {
+        if (pending == null || root == null || !TMPTemplate.IsReady) return;
+        var menu = pending;
+        pending = null;
         try
         {
-            Build(__instance);
+            Build(menu);
         }
         catch (Exception ex)
         {
@@ -136,6 +147,7 @@ public static class TitleScreen
     [HarmonyPatch(nameof(MainMenuManager.LateUpdate)), HarmonyPostfix]
     public static void LateUpdatePostfix()
     {
+        TryBuild();
         if (root == null || rightPanel == null) return;
         panelAmount = Mathf.MoveTowards(panelAmount, panelOpen ? 1f : 0f, Time.unscaledDeltaTime * 3.5f);
         var away = panelAmount <= 0f ? 20f : 7f * (1f - UiTween.OutCubic(panelAmount));

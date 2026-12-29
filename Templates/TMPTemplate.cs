@@ -6,6 +6,8 @@ namespace TownOfHost.Templates;
 public sealed class TMPTemplate
 {
     private static TextMeshPro baseTMP;
+    /// <summary>文字のひな形が用意できているか(起動直後のタイトル画面では、まだのことがある)</summary>
+    public static bool IsReady => baseTMP != null;
     public static void SetBase(TextMeshPro tmp)
     {
         if (baseTMP != null) return;
