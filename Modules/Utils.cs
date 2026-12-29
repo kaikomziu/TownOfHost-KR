@@ -906,6 +906,7 @@ namespace TownOfHost
                     || seer.GetCustomRole().IsImpostor() //seerがインポスター
                     || PlayerState.GetByPlayerId(seer.PlayerId).TargetColorData.Count > 0 //seer視点用の名前色データが一つ以上ある
                     || seer.Is(CustomRoles.Arsonist)
+                    || seerRole is IGuesser // [TOH-KR] 会議で ID を出す
                     || seer.Is(CustomRoles.Lovers)
                     || Witch.IsSpelled()
                     || seer.Is(CustomRoles.Executioner)

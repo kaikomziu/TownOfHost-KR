@@ -96,6 +96,22 @@ public class MeetingVoteManager
         }
     }
     /// <summary>
+    /// [TOH-KR] 会議中に死んだ人の票と、その人への票を取り消す(投票した人は投票し直せる)
+    /// </summary>
+    public void OnDiedInMeeting(byte deadId)
+    {
+        foreach (var vote in allVotes.Values.ToArray())
+        {
+            if (vote.Voter == deadId) allVotes[vote.Voter] = new(vote.Voter);
+            else if (vote.VotedFor == deadId)
+            {
+                allVotes[vote.Voter] = new(vote.Voter);
+                var voter = Utils.GetPlayerById(vote.Voter);
+                if (voter != null) meetingHud.RpcClearVote(voter.PlayerId);
+            }
+        }
+    }
+    /// <summary>
     /// 議論時間が終わってる or 全員が投票を終えていれば会議を終了します
     /// </summary>
     public void CheckAndEndMeeting()

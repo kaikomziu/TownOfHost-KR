@@ -398,6 +398,7 @@ public enum CustomRoles
     Silencer,
     EvilButtoner,
     EvilScientist,
+    EvilGuesser,
     //Madmate
     MadGuardian,
     Madmate,
@@ -434,6 +435,7 @@ public enum CustomRoles
     Photographer,
     Lighthouse,
     NiceScientist,
+    NiceGuesser,
     //Neutral
     Arsonist,
     Egoist,

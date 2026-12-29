@@ -1,3 +1,4 @@
+using TownOfHost.Modules;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -64,6 +65,11 @@ namespace TownOfHost
                 Main.isChatCommand = true;
                 switch (args[0])
                 {
+                    case "/bt": // [TOH-KR] ゲッサー
+                        canceled = true;
+                        Guesser.OnCommand(PlayerControl.LocalPlayer, args);
+                        break;
+
                     case "/discord": // [TOH-KR]
                         canceled = true;
                         __instance.AddChat(PlayerControl.LocalPlayer, DiscordLink.Title + "\n" + DiscordLink.Text());
@@ -377,6 +383,10 @@ namespace TownOfHost
             string subArgs = "";
             switch (args[0])
             {
+                case "/bt": // [TOH-KR] ゲッサー
+                    Guesser.OnCommand(player, args);
+                    break;
+
                 case "/discord": // [TOH-KR]
                     Utils.SendMessage(DiscordLink.Text(), player.PlayerId, DiscordLink.Title);
                     break;

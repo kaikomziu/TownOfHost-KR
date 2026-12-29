@@ -1,0 +1,55 @@
+using AmongUs.GameOptions;
+
+using TownOfHost.Modules;
+using TownOfHost.Roles.Core;
+using TownOfHost.Roles.Core.Interfaces;
+
+namespace TownOfHost.Roles.Impostor;
+
+/// <summary>
+/// [TOH-KR] 会議中に「/bt 色かID 役職」で当てると相手が死に、外すと自分が死ぬ。
+/// 判定は Modules/Guesser.cs にまとめてある。
+/// </summary>
+public sealed class EvilGuesser : RoleBase, IGuesser, IImpostor
+{
+    public static readonly SimpleRoleInfo RoleInfo =
+        SimpleRoleInfo.Create(
+            typeof(EvilGuesser),
+            player => new EvilGuesser(player),
+            CustomRoles.EvilGuesser,
+            () => RoleTypes.Impostor,
+            CustomRoleTypes.Impostor,
+            41600,
+            SetupOptionItem,
+            "eg"
+        );
+    public EvilGuesser(PlayerControl player)
+    : base(
+        RoleInfo,
+        player
+    )
+    {
+        RemainingShots = OptionShots.GetInt();
+    }
+    private static OptionItem OptionShots;
+    private static OptionItem OptionMultiple;
+    enum OptionName
+    {
+        GuesserShots,
+        GuesserMultiplePerMeeting
+    }
+    private static void SetupOptionItem()
+    {
+        OptionShots = IntegerOptionItem.Create(RoleInfo, 10, OptionName.GuesserShots, new(1, 15, 1), 3, false)
+            .SetValueFormat(OptionFormat.Times);
+        OptionMultiple = BooleanOptionItem.Create(RoleInfo, 11, OptionName.GuesserMultiplePerMeeting, true, false);
+    }
+
+    public int RemainingShots { get; set; }
+    public bool ShotThisMeeting { get; set; }
+    public bool CanShootAgain => OptionMultiple.GetBool() || !ShotThisMeeting;
+
+    public override void OnStartMeeting() => ShotThisMeeting = false;
+    public override string GetMark(PlayerControl seer, PlayerControl seen = null, bool isForMeeting = false)
+        => Guesser.IdMark(Player, seer, seen ?? seer, isForMeeting);
+}

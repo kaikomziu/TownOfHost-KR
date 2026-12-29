@@ -28,6 +28,7 @@ namespace TownOfHost
             Line(sb, EveryoneColor, "/l", "前回の試合結果");
             Line(sb, EveryoneColor, "/kl", "キルログ");
             Line(sb, EveryoneColor, "/t 名前", "テンプレート表示");
+            Line(sb, EveryoneColor, "/bt 色かID 役職", "役職を当てる(ゲッサー・会議中)");
             Line(sb, EveryoneColor, "/discord", "部屋主の Discord");
             Line(sb, EveryoneColor, "/cmd", "この一覧");
             return sb.ToString();

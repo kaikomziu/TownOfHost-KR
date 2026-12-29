@@ -51,7 +51,7 @@ namespace TownOfHost
         // ==========
         //Sorry for many Japanese comments.
         public const string PluginGuid = "com.karuwaka.townofhost-kr";
-        public const string PluginVersion = "2.0.2";
+        public const string PluginVersion = "2.1.0";
         // 設定・BANリストなどの保存先。本家(TOH_DATA)や旧フォーク(TOHP_DATA)と混ざらないように分ける
         public const string DataDirectory = "./TOHKR_DATA";
         // サポートされている最低のAmongUsバージョン
@@ -271,6 +271,7 @@ namespace TownOfHost
         Infected,
         Disconnected,
         Fall,
+        Guess,
         etc = -1
     }
     //WinData
