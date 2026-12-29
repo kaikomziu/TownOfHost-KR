@@ -24,6 +24,9 @@ namespace TownOfHost
             //ゲーム終了判定済みなら中断
             if (predicate == null) return false;
 
+            // [TOH-KR] 開始直後の役職表示が終わるまでは、試合を終わらせない
+            if (StartReveal.Holding) return false;
+
             //ゲーム終了しないモードで廃村以外の場合は中断
             if (Options.NoGameEnd.GetBool() && CustomWinnerHolder.WinnerTeam != CustomWinner.Draw) return false;
 

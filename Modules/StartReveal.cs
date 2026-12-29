@@ -20,8 +20,15 @@ namespace TownOfHost;
 public static class StartReveal
 {
     private static float endTime;
+    private static float holdUntil;
 
     public static bool Active => Time.time < endTime && GameStates.IsInGame;
+
+    /// <summary>
+    /// 試合の終了判定を待たせる間(部屋主だけ)。表示中に試合が終わると、MOD の無い人の名前が
+    /// 黒い画面の文字のまま戻らず、画面が固まったように見える。名前を戻して届くまで待つ。
+    /// </summary>
+    public static bool Holding => Time.time < holdUntil && GameStates.IsInGame;
 
     /// <summary>表示中の画面に出す文字(名前の位置に表示する)</summary>
     public static string TextFor(PlayerControl player)
@@ -91,6 +98,7 @@ public static class StartReveal
         ShowCurtain(seconds);
         if (!AmongUsClient.Instance.AmHost) return;
 
+        holdUntil = endTime + 1.5f;
         Utils.SyncAllSettings();
         // MOD の無い人の役職の演出が部屋主より少し遅れても出るように、間をおいて送り、名前はもう一度送る
         _ = new LateTask(SendNames, 0.5f, "StartRevealShow");
@@ -148,7 +156,7 @@ public static class StartReveal
     private static void End()
     {
         endTime = 0f;
-        if (!GameStates.IsInGame) return;
+        // 試合が終わっていても、名前は必ず元に戻す
         foreach (var player in Main.AllPlayerControls)
         {
             if (!IsTarget(player)) continue;
@@ -158,6 +166,7 @@ public static class StartReveal
                     if (!other.Data.Disconnected) WriteName(writer, other, Main.AllPlayerNames.TryGetValue(other.PlayerId, out var name) ? name : other.Data.PlayerName);
             });
         }
+        if (!GameStates.IsInGame) return;
         Utils.SyncAllSettings();
         Utils.NotifyRoles(NoCache: true);
     }
