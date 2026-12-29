@@ -103,6 +103,16 @@ namespace TownOfHost
                             foreach (var friend in Main.AllPlayerControls)
                                 if (friend.Is(CustomRoles.Immoralist)) CustomWinnerHolder.WinnerIds.Add(friend.PlayerId);
                         }
+                    // [TOH-KR] 陰陽師・スペランカー・三匹の子豚の横取り
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.OrientalShaman shaman && shaman.CanSteal())
+                            Steal(CustomWinner.OrientalShaman, pc.PlayerId);
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Spelunker spelunker && spelunker.CanSteal())
+                            Steal(CustomWinner.Spelunker, pc.PlayerId);
+                    if (Roles.Neutral.ThreeLittlePigs.CanSteal())
+                        foreach (var pc in Main.AllPlayerControls)
+                            if (pc.Is(CustomRoles.ThreeLittlePigs)) Steal(CustomWinner.ThreeLittlePigs, pc.PlayerId);
                     //追加勝利陣営
                     foreach (var pc in Main.AllPlayerControls)
                     {
@@ -122,6 +132,13 @@ namespace TownOfHost
                         {
                             CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
                             CustomWinnerHolder.AdditionalWinnerRoles.Add(CustomRoles.Lawyer);
+                        }
+                    // [TOH-KR] フリーターは、ほかの勝者が決まってから判定する
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.PartTimer partTimer && partTimer.IsEmployerWon())
+                        {
+                            CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
+                            CustomWinnerHolder.AdditionalWinnerRoles.Add(CustomRoles.PartTimer);
                         }
                     // [TOH-KR] トトカルチョは、ほかの勝者が決まってから判定する
                     foreach (var pc in Main.AllPlayerControls)

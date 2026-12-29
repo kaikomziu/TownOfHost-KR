@@ -94,7 +94,7 @@ public sealed class Cupid : RoleBase, IKiller, IAdditionalWinner
         SendRPC();
         MakeLovers(Utils.GetPlayerById(first), target);
     }
-    private static void MakeLovers(PlayerControl a, PlayerControl b)
+    public static void MakeLovers(PlayerControl a, PlayerControl b)
     {
         Logger.Info($"リア充: {a.GetNameWithRole()} / {b.GetNameWithRole()}", "Cupid");
         Main.LoversPlayers.Clear();

@@ -22,7 +22,7 @@ public sealed class Escapist : RoleBase, IImpostor, IUsePhantomButton
             CustomRoleTypes.Impostor,
             46400,
             SetupOptionItem,
-            "esc"
+            "escp"
         );
     public Escapist(PlayerControl player) : base(RoleInfo, player)
     { }

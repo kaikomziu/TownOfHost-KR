@@ -456,6 +456,12 @@ public enum CustomRoles
     Zombie, // [TOH-KR]
     Consigliere, // [TOH-KR]
     AlphaWolf, // [TOH-KR]
+    DarkKiller, // [TOH-KR]
+    SelfBomber, // [TOH-KR]
+    Slugger, // [TOH-KR]
+    Teleporter, // [TOH-KR]
+    SuicideWisher, // [TOH-KR]
+    Finder, // [TOH-KR]
     //Madmate
     MadGuardian,
     Madmate,
@@ -464,6 +470,8 @@ public enum CustomRoles
     MadStar,
     Fanatic, // [TOH-KR]
     BlackCat, // [TOH-KR]
+    Worshiper, // [TOH-KR]
+    MadJester, // [TOH-KR]
     //Crewmate(Vanilla)
     Engineer,
     GuardianAngel,
@@ -542,6 +550,12 @@ public enum CustomRoles
     Elder, // [TOH-KR]
     Cursed, // [TOH-KR]
     Wolfish, // [TOH-KR]
+    Squid, // [TOH-KR]
+    Technician, // [TOH-KR]
+    WiseMan, // [TOH-KR]
+    ElectionCommissioner, // [TOH-KR]
+    HomeSecurityGuard, // [TOH-KR]
+    Psychometrist, // [TOH-KR]
     Clairvoyant, // [TOH-KR]
     Perceiver, // [TOH-KR]
     Pacifist, // [TOH-KR]
@@ -587,6 +601,13 @@ public enum CustomRoles
     Werewolf, // [TOH-KR]
     Poisoner, // [TOH-KR]
     Vector, // [TOH-KR]
+    Truelover, // [TOH-KR]
+    ThreeLittlePigs, // [TOH-KR]
+    Spelunker, // [TOH-KR]
+    FalseCharges, // [TOH-KR]
+    OrientalShaman, // [TOH-KR]
+    Safecracker, // [TOH-KR]
+    PartTimer, // [TOH-KR]
     //HideAndSeek
     HASFox,
     HASTroll,

@@ -302,6 +302,11 @@ namespace TownOfHost
         Werewolf = CustomRoles.Werewolf, // [TOH-KR]
         Poisoner = CustomRoles.Poisoner, // [TOH-KR]
         Vector = CustomRoles.Vector, // [TOH-KR]
+        ThreeLittlePigs = CustomRoles.ThreeLittlePigs, // [TOH-KR]
+        Spelunker = CustomRoles.Spelunker, // [TOH-KR]
+        FalseCharges = CustomRoles.FalseCharges, // [TOH-KR]
+        OrientalShaman = CustomRoles.OrientalShaman, // [TOH-KR]
+        Safecracker = CustomRoles.Safecracker, // [TOH-KR]
         God = CustomRoles.God,
         Tuna = CustomRoles.Tuna,
         Hitman = CustomRoles.Hitman,

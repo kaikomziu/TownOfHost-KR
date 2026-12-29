@@ -21,7 +21,7 @@ public sealed class EvilGuesser : RoleBase, IGuesser, IImpostor, IVoteSelector
             CustomRoleTypes.Impostor,
             41600,
             SetupOptionItem,
-            "eg"
+            "evg"
         );
     public EvilGuesser(PlayerControl player)
     : base(
