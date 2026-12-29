@@ -49,7 +49,9 @@ public sealed class Oracle : RoleBase
         if (target == null) return result;
         usedThisMeeting = true;
         remaining--;
-        var team = target.GetCustomRole().IsImpostorTeam() ? GetString("Impostor")
+        var team = target.Is(CustomRoles.Wolfish) ? GetString("Impostor")
+            : target.Is(CustomRoles.AlphaWolf) ? GetString("Crewmate")
+            : target.GetCustomRole().IsImpostorTeam() ? GetString("Impostor")
             : target.Is(CustomRoleTypes.Neutral) ? GetString("Neutral") : GetString("Crewmate");
         RoleTools.Tell(Player, RoleTools.Title(RoleInfo), string.Format(GetString("OracleResult"), RoleTools.Name(sourceVotedForId), team));
         return result;

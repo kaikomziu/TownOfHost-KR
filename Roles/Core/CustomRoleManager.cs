@@ -72,7 +72,7 @@ public static class CustomRoleManager
             {
                 // ターゲットのキルチェック処理実行
                 // [TOH-KR] メディックのシールド
-                if (!info.IsSuicide && TownOfHost.Roles.Crewmate.Medic.IsShielded(attemptTarget))
+                if (!info.IsSuicide && (TownOfHost.Roles.Crewmate.Medic.IsShielded(attemptTarget) || TownOfHost.Roles.Crewmate.Huntsman.IsGuarded(attemptTarget)))
                 {
                     attemptKiller.SetKillCooldown();
                     return false;
@@ -455,12 +455,15 @@ public enum CustomRoles
     Vindicator, // [TOH-KR]
     Zombie, // [TOH-KR]
     Consigliere, // [TOH-KR]
+    AlphaWolf, // [TOH-KR]
     //Madmate
     MadGuardian,
     Madmate,
     MadSnitch,
     SKMadmate,
     MadStar,
+    Fanatic, // [TOH-KR]
+    BlackCat, // [TOH-KR]
     //Crewmate(Vanilla)
     Engineer,
     GuardianAngel,
@@ -533,6 +536,12 @@ public enum CustomRoles
     Rabbit, // [TOH-KR]
     Insight, // [TOH-KR]
     Marshall, // [TOH-KR]
+    FortuneTeller, // [TOH-KR]
+    Huntsman, // [TOH-KR]
+    Mason, // [TOH-KR]
+    Elder, // [TOH-KR]
+    Cursed, // [TOH-KR]
+    Wolfish, // [TOH-KR]
     Clairvoyant, // [TOH-KR]
     Perceiver, // [TOH-KR]
     Pacifist, // [TOH-KR]

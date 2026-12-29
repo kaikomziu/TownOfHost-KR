@@ -25,6 +25,9 @@ public static class RoleTools
     }
     public static string Title(SimpleRoleInfo role)
         => Utils.ColorString(role.RoleColor, $"<b>【{GetString(role.RoleName.ToString())}】</b>");
+    /// <summary>占いで人狼に見えるか(大狼は人間に、狼憑きは人狼に見える)</summary>
+    public static bool LooksWolf(PlayerControl p)
+        => p.Is(CustomRoles.Wolfish) || p.Is(CustomRoles.Werewolf) || (p.Is(CustomRoleTypes.Impostor) && !p.Is(CustomRoles.AlphaWolf));
     public static string Name(byte id) => Utils.GetPlayerById(id)?.Data?.PlayerName ?? "?";
     /// <summary>自分から見た方向の矢印</summary>
     public static string Arrow(Vector2 from, Vector2 to)
