@@ -75,7 +75,7 @@ public static class UiKit
     }
 
     public static PassiveButton Button(Transform parent, string name, Vector3 position, Vector2 size, Color color, Color hover,
-        string label, float fontSize, int order, Action onClick)
+        string label, float fontSize, int order, Action onClick, float grow = 0.05f)
     {
         var box = Box(parent, name, position, size, color, order);
         var collider = box.gameObject.AddComponent<BoxCollider2D>();
@@ -86,8 +86,8 @@ public static class UiKit
         button.OnMouseOut = new UnityEngine.Events.UnityEvent();
         button.Colliders = new Collider2D[] { collider };
         button.OnClick.AddListener(onClick);
-        button.OnMouseOver.AddListener((Action)(() => box.color = hover));
-        button.OnMouseOut.AddListener((Action)(() => box.color = color));
+        // 色と大きさは、なめらかに変える
+        UiTween.Hover(button, box, color, hover, grow);
         if (!string.IsNullOrEmpty(label))
             Text(box.transform, label, new Vector3(0f, 0f, -0.01f), size - new Vector2(0.08f, 0.02f), fontSize, order + 1);
         return button;

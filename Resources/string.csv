@@ -753,6 +753,7 @@
 "OptionsUi.CommonInfo","Settings shared by the roles in this group.","この陣営の役職に共通する設定です。","","","","",""
 "OptionsUi.EnableHint","Raise the spawn chance to see detailed settings.","出現確率を上げると、詳しい設定が出ます。","","","","",""
 "OptionsUi.Chance","Spawn chance","出現確率","","","","",""
+"OptionsUi.EnabledCount","Enabled {0} / {1}","有効 {0} / {1}","","","","",""
 "TOHSettingsDescription","Edit mod settings for your game lobby.","Modの設定を編集する。","","","","",""
 
 "## クライアント設定"

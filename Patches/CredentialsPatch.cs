@@ -80,7 +80,7 @@ namespace TownOfHost
                     fontSize: 2f,
                     alignment: TextAlignmentOptions.Right,
                     setActive: true);
-                credentials.transform.position = new Vector3(1f, 2.65f, -2f);
+                credentials.transform.position = new Vector3(0.5f, 2.65f, -2f); // 「友達」ボタンに重ならない位置
 
                 ErrorText.Create(__instance.text);
                 if (Main.hasArgumentException && ErrorText.Instance != null)
@@ -147,7 +147,7 @@ namespace TownOfHost
                 TohLogo = logoObject.AddComponent<SpriteRenderer>();
                 logoTransform.parent = rightpanel;
                 logoTransform.localPosition = new(0f, 0.15f, 1f);
-                logoTransform.localScale *= 1.2f;
+                logoTransform.localScale *= 0.8f; // 右の画面の幅に収まる大きさ
                 TohLogo.sprite = Utils.LoadSprite("TownOfHost.Resources.TownOfHost-Logo.png", 300f);
 
                 // [TOH-KR] ロゴとボタンの後ろに敷く板。ロゴの子なので、ロゴと一緒に表示・非表示になる
