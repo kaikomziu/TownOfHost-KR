@@ -42,13 +42,17 @@ namespace TownOfHost
             IsCamouflage = false;
             PlayerSkins.Clear();
         }
+        // [TOH-KR] カモフラージャーも同じ仕組みで見た目をそろえる
+        private static bool IsUsed => Options.CommsCamouflage.GetBool() || Roles.Impostor.Camouflager.RoleInfo.IsEnable;
+
         public static void CheckCamouflage()
         {
-            if (!(AmongUsClient.Instance.AmHost && Options.CommsCamouflage.GetBool())) return;
+            if (!(AmongUsClient.Instance.AmHost && IsUsed)) return;
 
             var oldIsCamouflage = IsCamouflage;
 
-            IsCamouflage = Utils.IsActive(SystemTypes.Comms);
+            IsCamouflage = (Options.CommsCamouflage.GetBool() && Utils.IsActive(SystemTypes.Comms))
+                || Roles.Impostor.Camouflager.Active;
 
             if (oldIsCamouflage != IsCamouflage)
             {
@@ -67,7 +71,7 @@ namespace TownOfHost
         }
         public static void RpcSetSkin(PlayerControl target, bool ForceRevert = false, bool RevertToDefault = false)
         {
-            if (!(AmongUsClient.Instance.AmHost && Options.CommsCamouflage.GetBool())) return;
+            if (!(AmongUsClient.Instance.AmHost && IsUsed)) return;
             if (target == null) return;
 
             var id = target.PlayerId;

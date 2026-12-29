@@ -37,6 +37,13 @@ public static class MeetingHudPatch
             byte suspectPlayerId = suspectId;
             var voter = Utils.GetPlayerById(srcPlayerId);
             var voted = Utils.GetPlayerById(suspectPlayerId);
+            // [TOH-KR] 天秤にかかっている間は、その 2 人にしか投票できない
+            if (Roles.Crewmate.Balance.Active && (voted == null || !Roles.Crewmate.Balance.IsTarget(voted.PlayerId)))
+            {
+                __instance.RpcClearVote(voter.PlayerId);
+                RoleTools.Tell(voter, RoleTools.Title(Roles.Crewmate.Balance.RoleInfo), GetString("BalanceOnlyTargets"));
+                return false;
+            }
             if (voter.GetRoleClass()?.CheckVoteAsVoter(voted) == false)
             {
                 __instance.RpcClearVote(voter.PlayerId);

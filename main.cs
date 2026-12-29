@@ -51,7 +51,7 @@ namespace TownOfHost
         // ==========
         //Sorry for many Japanese comments.
         public const string PluginGuid = "com.karuwaka.townofhost-kr";
-        public const string PluginVersion = "2.4.0";
+        public const string PluginVersion = "2.5.0";
         // 設定・BANリストなどの保存先。本家(TOH_DATA)や旧フォーク(TOHP_DATA)と混ざらないように分ける
         public const string DataDirectory = "./TOHKR_DATA";
         // サポートされている最低のAmongUsバージョン
@@ -294,6 +294,8 @@ namespace TownOfHost
         Bookmaker = CustomRoles.Bookmaker,
         DarkUdon = CustomRoles.DarkUdon,
         Vulture = CustomRoles.Vulture,
+        Gambler = CustomRoles.Gambler,
+        Pelican = CustomRoles.Pelican,
     }
     /*public enum CustomRoles : byte
     {

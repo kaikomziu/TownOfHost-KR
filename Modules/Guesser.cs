@@ -88,6 +88,7 @@ public static class Guesser
         dead.RpcExileV2();
         state.SetDead();
         MeetingVoteManager.Instance?.OnDiedInMeeting(id);
+        Roles.Crewmate.Balance.OnDiedInMeeting(id);
         MeetingHudPatch.CheckForDeathOnExile(reason, id);
         Utils.SendMessage($"{name} は{ability}の能力で死亡しました", byte.MaxValue, title);
         _ = new LateTask(() => MeetingVoteManager.Instance?.CheckAndEndMeeting(), 1f, "MeetingKillCheckEnd");

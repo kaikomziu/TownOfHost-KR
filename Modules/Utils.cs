@@ -981,7 +981,7 @@ namespace TownOfHost
                             if (seer.KnowDeathReason(target))
                                 TargetDeathReason = $"({ColorString(GetRoleColor(CustomRoles.Doctor), GetVitalText(target.PlayerId))})";
 
-                            if (IsActive(SystemTypes.Comms) && Options.CommsCamouflage.GetBool() && !isForMeeting)
+                            if (((IsActive(SystemTypes.Comms) && Options.CommsCamouflage.GetBool()) || Camouflage.IsCamouflage) && !isForMeeting)
                                 TargetPlayerName = $"<size=0%>{TargetPlayerName}</size>";
 
                             //全てのテキストを合成します。
@@ -1239,7 +1239,7 @@ namespace TownOfHost
         public static int AllAlivePlayersCount => Main.AllAlivePlayerControls.Count(pc => !pc.Is(CountTypes.OutOfGame));
         public static bool IsAllAlive => PlayerState.AllPlayerStates.Values.All(state => state.CountType == CountTypes.OutOfGame || !state.IsDead);
         public static int PlayersCount(CountTypes countTypes) => PlayerState.AllPlayerStates.Values.Count(state => state.CountType == countTypes);
-        public static int AlivePlayersCount(CountTypes countTypes) => Main.AllAlivePlayerControls.Count(pc => pc.Is(countTypes));
+        public static int AlivePlayersCount(CountTypes countTypes) => Main.AllAlivePlayerControls.Count(pc => pc.Is(countTypes) && !Roles.Neutral.Pelican.IsSwallowed(pc.PlayerId));
 
         private const string ActiveSettingsSize = "70%";
         private const string ActiveSettingsLineHeight = "55%";

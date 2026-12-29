@@ -111,6 +111,17 @@ public class MeetingVoteManager
             }
         }
     }
+    /// <summary>[TOH-KR] 指定した相手以外への票を取り消して、投票し直せるようにする(天秤)</summary>
+    public void ClearVotesOutside(byte[] targets)
+    {
+        foreach (var vote in allVotes.Values.ToArray())
+        {
+            if (vote.VotedFor == NoVote || targets.Contains(vote.VotedFor)) continue;
+            allVotes[vote.Voter] = new(vote.Voter);
+            var voter = Utils.GetPlayerById(vote.Voter);
+            if (voter != null) meetingHud.RpcClearVote(voter.PlayerId);
+        }
+    }
     /// <summary>
     /// 議論時間が終わってる or 全員が投票を終えていれば会議を終了します
     /// </summary>
@@ -163,6 +174,7 @@ public class MeetingVoteManager
         {
             MeetingHudPatch.CheckForDeathOnExile(CustomDeathReason.Vote, result.Exiled.PlayerId);
         }
+        Roles.Crewmate.Balance.Clear();
         Destroy();
     }
     /// <summary>
@@ -173,7 +185,7 @@ public class MeetingVoteManager
     public VoteResult CountVotes(bool applyVoteMode)
     {
         // 投票モードに従って投票を変更
-        if (applyVoteMode && Options.VoteMode.GetBool())
+        if (applyVoteMode && Options.VoteMode.GetBool() && !Roles.Crewmate.Balance.Active)
         {
             ApplySkipAndNoVoteMode();
         }
@@ -200,6 +212,11 @@ public class MeetingVoteManager
             votes[vote.VotedFor] += vote.NumVotes;
         }
 
+        // [TOH-KR] 天秤: 2 人のどちらかを必ず追放する(独裁者の強制追放はそのまま)
+        if (applyVoteMode && Roles.Crewmate.Balance.TryDecide(votes, out var exiled))
+        {
+            return new VoteResult(votes, exiled);
+        }
         return new VoteResult(votes);
     }
     /// <summary>
@@ -319,6 +336,14 @@ public class MeetingVoteManager
         /// 同数投票かどうか
         /// </summary>
         public readonly bool IsTie;
+
+        /// <summary>[TOH-KR] 追放する人が決まっている場合(天秤)</summary>
+        public VoteResult(Dictionary<byte, int> votedCounts, byte exiledId)
+        {
+            this.votedCounts = votedCounts;
+            IsTie = false;
+            Exiled = GameData.Instance.GetPlayerById(exiledId);
+        }
 
         public VoteResult(Dictionary<byte, int> votedCounts)
         {

@@ -74,6 +74,9 @@ namespace TownOfHost
         {
             (var killer, var target) = info.AttemptTuple;
 
+            // [TOH-KR] 飲み込まれている人は、キルもされるのもできない
+            if (Roles.Neutral.Pelican.IsSwallowed(killer.PlayerId) || Roles.Neutral.Pelican.IsSwallowed(target.PlayerId)) return false;
+
             // Killerが既に死んでいないかどうか
             if (!killer.IsAlive())
             {
@@ -375,8 +378,13 @@ namespace TownOfHost
             //通報者が死んでいる場合、本処理で会議がキャンセルされるのでここで止める
             if (__instance.Data.IsDead) return false;
 
+            // [TOH-KR] 飲み込まれている人は通報もボタンも使えない
+            if (Roles.Neutral.Pelican.IsSwallowed(__instance.PlayerId)) return false;
+
             // [TOH-KR] ヴァルチャーは通報の代わりに食べる。食べられた死体は通報できない
             if (target != null && Roles.Neutral.Vulture.BlockReport(__instance, target)) return false;
+            // [TOH-KR] アムネジアックは通報の代わりに役職を引き継ぐ
+            if (target != null && Roles.Neutral.Amnesiac.BlockReport(__instance, target)) return false;
 
             if (Options.SyncButtonMode.GetBool() && target == null)
             {
@@ -566,7 +574,7 @@ namespace TownOfHost
                     /*if(main.AmDebugger.Value && main.BlockKilling.TryGetValue(target.PlayerId, out var isBlocked)) {
                         Mark = isBlocked ? "(true)" : "(false)";
                     }*/
-                    if (Utils.IsActive(SystemTypes.Comms) && Options.CommsCamouflage.GetBool())
+                    if ((Utils.IsActive(SystemTypes.Comms) && Options.CommsCamouflage.GetBool()) || Camouflage.IsCamouflage)
                         RealName = $"<size=0>{RealName}</size> ";
 
                     string DeathReason = seer.Data.IsDead && seer.KnowDeathReason(target) ? $"({Utils.ColorString(Utils.GetRoleColor(CustomRoles.Doctor), Utils.GetVitalText(target.PlayerId))})" : "";

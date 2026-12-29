@@ -150,5 +150,6 @@ namespace TownOfHost
         Crew,
         Impostor,
         Jackal,
+        Pelican,
     }
 }
