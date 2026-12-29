@@ -63,6 +63,12 @@ public static class CustomRoleManager
             if (killer.IsKiller)
             {
                 // ターゲットのキルチェック処理実行
+                // [TOH-KR] メディックのシールド
+                if (!info.IsSuicide && TownOfHost.Roles.Crewmate.Medic.IsShielded(attemptTarget))
+                {
+                    attemptKiller.SetKillCooldown();
+                    return false;
+                }
                 if (targetRole != null)
                 {
                     if (!targetRole.OnCheckMurderAsTarget(info))
@@ -82,6 +88,8 @@ public static class CustomRoleManager
         //キル可能だった場合のみMurderPlayerに進む
         if (info.CanKill && info.DoKill)
         {
+            // [TOH-KR] ボディガードの身代わり
+            if (TownOfHost.Roles.Crewmate.Bodyguard.TrySacrifice(info)) return false;
             //MurderPlayer用にinfoを保存
             CheckMurderInfos[appearanceKiller.PlayerId] = info;
             appearanceKiller.RpcMurderPlayer(appearanceTarget);
@@ -417,6 +425,10 @@ public enum CustomRoles
     Limiter, // [TOH-KR]
     Notifier, // [TOH-KR]
     Ballooner, // [TOH-KR]
+    Miner, // [TOH-KR]
+    Escapist, // [TOH-KR]
+    Kamikaze, // [TOH-KR]
+    Mercenary, // [TOH-KR]
     //Madmate
     MadGuardian,
     Madmate,
@@ -479,6 +491,10 @@ public enum CustomRoles
     Snowman, // [TOH-KR]
     King, // [TOH-KR]
     Observer, // [TOH-KR]
+    Bodyguard, // [TOH-KR]
+    Medic, // [TOH-KR]
+    Monarch, // [TOH-KR]
+    Demolitionist, // [TOH-KR]
     //Neutral
     Arsonist,
     Egoist,
@@ -508,6 +524,8 @@ public enum CustomRoles
     Workaholic, // [TOH-KR]
     Duelist, // [TOH-KR]
     Totocalcio, // [TOH-KR]
+    Lawyer, // [TOH-KR]
+    Specter, // [TOH-KR]
     //HideAndSeek
     HASFox,
     HASTroll,

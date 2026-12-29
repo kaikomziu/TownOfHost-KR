@@ -113,6 +113,13 @@ namespace TownOfHost
                             }
                         }
                     }
+                    // [TOH-KR] 弁護士は、ほかの勝者が決まってから判定する
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Lawyer lawyer && lawyer.IsCaseWon())
+                        {
+                            CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
+                            CustomWinnerHolder.AdditionalWinnerRoles.Add(CustomRoles.Lawyer);
+                        }
                     // [TOH-KR] トトカルチョは、ほかの勝者が決まってから判定する
                     foreach (var pc in Main.AllPlayerControls)
                         if (pc.GetRoleClass() is Roles.Neutral.Totocalcio toto && toto.IsBetWon())
