@@ -64,6 +64,11 @@ namespace TownOfHost
                 Main.isChatCommand = true;
                 switch (args[0])
                 {
+                    case "/discord": // [TOH-KR]
+                        canceled = true;
+                        __instance.AddChat(PlayerControl.LocalPlayer, DiscordLink.Title + "\n" + DiscordLink.Text());
+                        break;
+
                     case "/cmd" when args.Length == 1:
                         canceled = true;
                         __instance.AddChat(PlayerControl.LocalPlayer, CommandList.Title + "\n" + CommandList.ForEveryone());
@@ -372,6 +377,10 @@ namespace TownOfHost
             string subArgs = "";
             switch (args[0])
             {
+                case "/discord": // [TOH-KR]
+                    Utils.SendMessage(DiscordLink.Text(), player.PlayerId, DiscordLink.Title);
+                    break;
+
                 case "/cmd" when args.Length == 1:
                     Utils.SendMessage(CommandList.ForEveryone(), player.PlayerId, CommandList.Title, removeTags: false);
                     break;
