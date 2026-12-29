@@ -82,7 +82,7 @@ public sealed class TimeBomber : RoleBase, IImpostor
         var radius = Radius.GetFloat();
         var victims = Main.AllAlivePlayerControls
             .Where(p => p.PlayerId == target.PlayerId
-                || (radius > 0f && p.PlayerId != Player.PlayerId && !p.Is(CustomRoles.GM) && Vector2.Distance(center, p.transform.position) <= radius))
+                || (radius > 0f && p.PlayerId != Player.PlayerId && !p.Is(CustomRoles.GM) && !p.Is(CustomRoles.King) && Vector2.Distance(center, p.transform.position) <= radius))
             .ToArray();
         foreach (var victim in victims)
         {

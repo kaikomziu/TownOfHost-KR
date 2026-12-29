@@ -174,8 +174,22 @@ public class MeetingVoteManager
         {
             MeetingHudPatch.CheckForDeathOnExile(CustomDeathReason.Vote, result.Exiled.PlayerId);
         }
+        CheckKing(result); // [TOH-KR]
         Roles.Crewmate.Balance.Clear();
         Destroy();
+    }
+    /// <summary>[TOH-KR] 君臨者は、決まった票が集まると最多でなくても追放される</summary>
+    private void CheckKing(VoteResult result)
+    {
+        foreach (var pc in Main.AllPlayerControls)
+        {
+            if (pc.GetRoleClass() is not Roles.Crewmate.King king || !pc.IsAlive()) continue;
+            if (result.Exiled != null && result.Exiled.PlayerId == pc.PlayerId) continue;
+            var count = 0;
+            foreach (var vote in AllVotes.Values)
+                if (vote.VotedFor == pc.PlayerId) count += vote.NumVotes;
+            if (count >= king.RequiredVotes) MeetingHudPatch.TryAddAfterMeetingDeathPlayers(CustomDeathReason.Vote, pc.PlayerId);
+        }
     }
     /// <summary>
     /// <see cref="AllVotes"/>から投票をカウントします

@@ -413,6 +413,10 @@ public enum CustomRoles
     CursedWolf, // [TOH-KR]
     TimeBomber, // [TOH-KR]
     Scavenger, // [TOH-KR]
+    QuickKiller, // [TOH-KR]
+    Limiter, // [TOH-KR]
+    Notifier, // [TOH-KR]
+    Ballooner, // [TOH-KR]
     //Madmate
     MadGuardian,
     Madmate,
@@ -471,6 +475,10 @@ public enum CustomRoles
     SillySheriff, // [TOH-KR]
     SeeingOff, // [TOH-KR]
     Chairman, // [TOH-KR]
+    Walker, // [TOH-KR]
+    Snowman, // [TOH-KR]
+    King, // [TOH-KR]
+    Observer, // [TOH-KR]
     //Neutral
     Arsonist,
     Egoist,

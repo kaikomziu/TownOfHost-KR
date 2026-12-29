@@ -1,3 +1,4 @@
+using TownOfHost.Roles.Core;
 using HarmonyLib;
 
 namespace TownOfHost
@@ -26,6 +27,14 @@ namespace TownOfHost
                         if (task.Complete) __instance.CompletedTasks++;
                     }
                 }
+            }
+
+            // [TOH-KR] ウォーカーの「部屋へ行くタスク」も数える
+            foreach (var pc in Main.AllPlayerControls)
+            {
+                if (pc.GetRoleClass() is not Roles.Crewmate.Walker walker || !Utils.HasTasks(pc.Data)) continue;
+                __instance.TotalTasks += walker.TotalRooms;
+                __instance.CompletedTasks += walker.DoneRooms;
             }
 
             return false;
