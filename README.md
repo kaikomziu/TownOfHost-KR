@@ -60,6 +60,10 @@
 - 切り替えは部屋を作る前に行います。作った後に切り替えても、その部屋は変わりません
 - Among Us 公式の MOD 登録([AmongUsModdingInformation](https://github.com/Innersloth-LLC/AmongUsModdingInformation))を使っています
 
+## 役職一覧ページ
+
+`site/index.html` をブラウザで開くと、全役職と効果を検索・陣営ごとに確認できます(まだ公開していません)。役職や説明を変えたら `python site/build.py` で作り直します。
+
 ## 追加役職
 
 秒数などはすべて初期値で、設定で変えられます。キルできる役職のキルクールは、特に書かなければ 30 秒です。出典が「P-P」の役職は、かるわかの前のフォーク Town Of Host-P-P で作ったものです。

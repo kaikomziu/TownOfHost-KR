@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TownOfHost-KR 役職一覧</title>
+<style>
+  :root { --bg:#121217; --panel:#1d1d26; --text:#ececf2; --sub:#a4a4b4; --accent:#ff8c00; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif; line-height:1.7; }
+  header, main, footer { max-width:1040px; margin:0 auto; padding:16px; }
+  h1 { margin:8px 0 0; font-size:1.7rem; }
+  h1 span { color:var(--accent); }
+  .sub { color:var(--sub); font-size:.85rem; margin:0; }
+  .bar { position:sticky; top:0; background:var(--bg); padding:10px 0; z-index:1; }
+  input { width:100%; padding:10px 14px; border-radius:10px; border:1px solid #33333f; background:var(--panel); color:var(--text); font-size:1rem; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  button { padding:6px 14px; border-radius:999px; border:1px solid #33333f; background:var(--panel); color:var(--text); cursor:pointer; font:inherit; font-size:.85rem; }
+  button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#1a1005; font-weight:700; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  article { background:var(--panel); border-radius:12px; border-left:6px solid; padding:12px 16px; }
+  article h2 { margin:0; font-size:1.15rem; }
+  .team { color:var(--sub); font-size:.75rem; }
+  .new { background:var(--accent); color:#1a1005; border-radius:4px; padding:0 6px; margin-left:6px; font-weight:700; }
+  .short { margin:2px 0 6px; font-weight:700; font-size:.9rem; }
+  .info { margin:0; white-space:pre-line; font-size:.9rem; }
+  .values { margin:8px 0 0; color:var(--sub); font-size:.8rem; }
+  footer { color:var(--sub); font-size:.8rem; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>TownOfHost<span>-KR</span> 役職一覧</h1>
+  <p class="sub">v__VERSION__ ・ Among Us の非公式 MOD ・ 制作: かるわか ・ 追加役職のゲーム内の動作は未確認です</p>
+</header>
+<main>
+  <div class="bar">
+    <input id="q" type="search" placeholder="役職名や効果で検索" aria-label="役職名や効果で検索">
+    <div class="tabs" id="tabs"></div>
+    <p class="sub" id="count" aria-live="polite"></p>
+  </div>
+  <div class="grid" id="list"></div>
+</main>
+<footer>
+  <p>このページは AI(Claude Code)で作成しました。TownOfHost-KR は <a href="https://github.com/tukasa0001/TownOfHost" rel="noopener">TownOfHost</a> の非公式フォークです。役職の説明は TownOfHost と各出典をもとにしています。Among Us と Innersloth LLC とは関係ありません。バニラの役職は載せていません。</p>
+</footer>
+<script>
+const roles = __DATA__;
+const teams = { All:'すべて', New:'追加役職', Impostor:'インポスター', Madmate:'マッドメイト', Crewmate:'クルーメイト', Neutral:'第三陣営', Addon:'属性', HideAndSeek:'かくれんぼ' };
+let team = 'All';
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+// ひらがなで打ってもカタカナの役職名に当たるようにする
+const norm = s => s.toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 96));
+function draw() {
+  const q = norm($('q').value.trim());
+  const shown = roles.filter(r => (team === 'All' || (team === 'New' ? r.source : r.team === team))
+    && (!q || norm([r.name, r.id, r.short, r.info].join(' ')).includes(q)));
+  $('list').replaceChildren(...shown.map(r => {
+    const card = el('article'); card.style.borderLeftColor = r.color;
+    const head = el('div', 'team', teams[r.team]);
+    if (r.source) head.append(el('span', 'new', '追加'));
+    const h = el('h2', '', r.name); h.style.color = `color-mix(in srgb, ${r.color} 65%, white)`;
+    card.append(head, h, el('p', 'short', r.short), el('p', 'info', r.info));
+    if (r.source) card.append(el('p', 'values', '初期値: ' + r.values + ' / 出典: ' + r.source));
+    return card;
+  }));
+  $('count').textContent = shown.length + ' 件';
+}
+for (const [key, label] of Object.entries(teams)) {
+  const b = el('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', key === team);
+  b.onclick = () => { team = key; for (const x of $('tabs').children) x.setAttribute('aria-pressed', x === b); draw(); };
+  $('tabs').append(b);
+}
+$('q').oninput = draw;
+draw();
+</script>
+</body>
+</html>
