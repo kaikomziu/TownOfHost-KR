@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
 using Hazel;
@@ -26,6 +26,15 @@ public static class RoleTools
     public static string Title(SimpleRoleInfo role)
         => Utils.ColorString(role.RoleColor, $"<b>【{GetString(role.RoleName.ToString())}】</b>");
     public static string Name(byte id) => Utils.GetPlayerById(id)?.Data?.PlayerName ?? "?";
+    /// <summary>自分から見た方向の矢印</summary>
+    public static string Arrow(Vector2 from, Vector2 to)
+    {
+        var dir = to - from;
+        if (dir.magnitude < 2) return "・";
+        // 上を 0 番にして、時計回りに 45 度ずつ
+        var angle = Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg;
+        return "↑↗→↘↓↙←↖".Substring(Mathf.RoundToInt(angle / 45f + 8) % 8, 1);
+    }
     /// <summary>位置を動かしてよい状態か(ベント・はしご・移動床の上では動かさない)</summary>
     public static bool CanMove(PlayerControl p)
         => p != null && p.IsAlive() && !p.inVent && !p.inMovingPlat && !p.MyPhysics.Animations.IsPlayingAnyLadderAnimation();

@@ -145,6 +145,7 @@ public static class CustomRoleManager
 
         targetState.SetDead();
         attemptTarget.SetRealKiller(attemptKiller, true);
+        TownOfHost.Modules.DeathClock.Record(attemptTarget.PlayerId); // [TOH-KR]
 
         Utils.CountAlivePlayers(true);
 
@@ -406,6 +407,9 @@ public enum CustomRoles
     EvilNekomata, // [TOH-KR]
     EvilGambler, // [TOH-KR]
     DoubleKiller, // [TOH-KR]
+    EvilSpeedBooster, // [TOH-KR]
+    Robber, // [TOH-KR]
+    Cleaner, // [TOH-KR]
     //Madmate
     MadGuardian,
     Madmate,
@@ -456,6 +460,10 @@ public enum CustomRoles
     Chief, // [TOH-KR]
     Bakery, // [TOH-KR]
     NiceTeleporter, // [TOH-KR]
+    Clergy, // [TOH-KR]
+    Stuntman, // [TOH-KR]
+    PoliceSurgeon, // [TOH-KR]
+    DyingMessenger, // [TOH-KR]
     //Neutral
     Arsonist,
     Egoist,
@@ -477,6 +485,11 @@ public enum CustomRoles
     God, // [TOH-KR]
     Tuna, // [TOH-KR]
     Cupid, // [TOH-KR]
+    Hitman, // [TOH-KR]
+    Avenger, // [TOH-KR]
+    Moira, // [TOH-KR]
+    Fox, // [TOH-KR]
+    Immoralist, // [TOH-KR]
     //HideAndSeek
     HASFox,
     HASTroll,

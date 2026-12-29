@@ -386,6 +386,8 @@ namespace TownOfHost
 
             // [TOH-KR] ヴァルチャーは通報の代わりに食べる。食べられた死体は通報できない
             if (target != null && Roles.Neutral.Vulture.BlockReport(__instance, target)) return false;
+            // [TOH-KR] クリーナーは通報の代わりに掃除する
+            if (target != null && Roles.Impostor.Cleaner.BlockReport(__instance, target)) return false;
             // [TOH-KR] アムネジアックは通報の代わりに役職を引き継ぐ
             if (target != null && Roles.Neutral.Amnesiac.BlockReport(__instance, target)) return false;
 

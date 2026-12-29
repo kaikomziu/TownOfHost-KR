@@ -86,6 +86,20 @@ namespace TownOfHost
                             CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
                         }
                     }
+                    // [TOH-KR] アベンジャー・モイラ・妖狐の横取り(後のものほど強い)
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Avenger avenger && avenger.CanSteal())
+                            Steal(CustomWinner.Avenger, pc.PlayerId);
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Moira moira && moira.CanSteal())
+                            Steal(CustomWinner.Moira, pc.PlayerId);
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Fox fox && fox.CanSteal())
+                        {
+                            Steal(CustomWinner.Fox, pc.PlayerId);
+                            foreach (var friend in Main.AllPlayerControls)
+                                if (friend.Is(CustomRoles.Immoralist)) CustomWinnerHolder.WinnerIds.Add(friend.PlayerId);
+                        }
                     //追加勝利陣営
                     foreach (var pc in Main.AllPlayerControls)
                     {
@@ -105,6 +119,11 @@ namespace TownOfHost
                 predicate = null;
             }
             return false;
+        }
+        private static void Steal(CustomWinner team, byte playerId)
+        {
+            if (CustomWinnerHolder.WinnerTeam != team) CustomWinnerHolder.ResetAndSetWinner(team);
+            CustomWinnerHolder.WinnerIds.Add(playerId);
         }
         public static void StartEndGame(GameOverReason reason)
         {

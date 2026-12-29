@@ -143,6 +143,7 @@ namespace TownOfHost.Modules
             }
             MeetingTimeManager.ApplyGameOptions(opt);
             Roles.Crewmate.Lighthouse.ApplyVisionBoost(player, opt); // 灯台守の視界ブースト
+            Roles.Crewmate.Clergy.ApplyVision(player, opt); // [TOH-KR] 聖職者
 
             AURoleOptions.ShapeshifterCooldown = Mathf.Max(1f, AURoleOptions.ShapeshifterCooldown);
             AURoleOptions.ProtectionDurationSeconds = 0f;
