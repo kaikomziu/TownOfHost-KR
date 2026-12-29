@@ -396,7 +396,8 @@ namespace TownOfHost
         public static void OnReceiveChat(PlayerControl player, string text)
         {
             if (!AmongUsClient.Instance.AmHost) return;
-            string[] args = text.Split(' ');
+            CommandHider.HideIfNeeded(player, text); // [TOH-KR] 能力コマンドは押し流して隠す
+            string[] args = text.Split(' ', '　');
             string subArgs = "";
             switch (args[0])
             {

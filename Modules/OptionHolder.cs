@@ -92,6 +92,7 @@ namespace TownOfHost
         public static OptionItem KillFlashDuration;
         public static OptionItem StartRoleReveal;
         public static OptionItem StartRoleRevealTime;
+        public static OptionItem HideAbilityCommands; // [TOH-KR] 能力コマンドを押し流す
 
         // HideAndSeek
         public static OptionItem AllowCloseDoors;
@@ -690,6 +691,7 @@ namespace TownOfHost
             // [TOH-KR] 開始直後の役職表示(提案: TOHL)
             StartRoleReveal = BooleanOptionItem.Create(900_600, "StartRoleReveal", true, TabGroup.MainSettings, false)
                 .SetGameMode(CustomGameMode.Standard);
+            HideAbilityCommands = BooleanOptionItem.Create(900_602, "HideAbilityCommands", true, TabGroup.MainSettings, false);
             StartRoleRevealTime = IntegerOptionItem.Create(900_601, "StartRoleRevealTime", new(3, 30, 1), 8, TabGroup.MainSettings, false)
                 .SetParent(StartRoleReveal)
                 .SetValueFormat(OptionFormat.Seconds)

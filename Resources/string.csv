@@ -635,6 +635,7 @@
 "BalanceUsage","/bl <color or ID> [color or ID] ({0} left)\nExample: /bl 1 3\nYou can also vote for yourself first.","/bl 色かID 色かID(残り{0}回)\n例: /bl 1 3\n自分に投票しても選べます","","","","",""
 "BalanceSame","Choose two different players.","別々の 2 人を指定してください","","","","",""
 "BalanceFirstCommand","First: {0}. Choose one more.","1 人目: {0}。もう 1 人指定してください","","","","",""
+"HideAbilityCommands","Hide ability commands by flooding the chat","能力コマンドを空白の発言で押し流して隠す","","","","",""
 "DeathReason.Kill","Kill","キル","被杀","殺死","Убить","Abatido",""
 "DeathReason.Vote","Ejected","追放","放逐","被丟","Изгнан","Exilado",""
 "DeathReason.Suicide","Suicide","自殺","自杀","自殺","Суицид","Suicídio",""
