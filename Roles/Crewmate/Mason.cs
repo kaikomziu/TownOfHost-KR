@@ -20,7 +20,7 @@ public sealed class Mason : RoleBase
             CustomRoleTypes.Crewmate,
             64400,
             null,
-            "msn",
+            "mason",
             "#f2a65a",
             assignInfo: new RoleAssignInfo(CustomRoles.Mason, CustomRoleTypes.Crewmate)
             {
