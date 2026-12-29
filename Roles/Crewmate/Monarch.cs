@@ -13,7 +13,7 @@ namespace TownOfHost.Roles.Crewmate;
 /// <summary>
 /// [TOH-KR] モナーク。キルボタンで相手を騎士にして、追加の票を与える。EHR の仕様を参考に作り直した。
 /// </summary>
-public sealed class Monarch : RoleBase, IKiller
+public sealed class Monarch : RoleBase, IKiller, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

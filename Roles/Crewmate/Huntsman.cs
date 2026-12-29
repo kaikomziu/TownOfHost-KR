@@ -9,7 +9,7 @@ using static TownOfHost.Translator;
 namespace TownOfHost.Roles.Crewmate;
 
 /// <summary>[TOH-KR] 狩人。キルボタンで 1 人を次の会議まで護衛する。続けて同じ人は守れない。</summary>
-public sealed class Huntsman : RoleBase, IKiller
+public sealed class Huntsman : RoleBase, IKiller, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

@@ -12,7 +12,7 @@ namespace TownOfHost.Roles.Neutral;
 /// [TOH-KR] トトカルチョ。キルボタンで誰かに賭ける。自分が生きていて、賭けた相手が勝てば一緒に勝つ。
 /// TownOfHost_L(元は TOH-Y)の仕様を参考に作り直した。
 /// </summary>
-public sealed class Totocalcio : RoleBase, IKiller
+public sealed class Totocalcio : RoleBase, IKiller, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

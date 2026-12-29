@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 namespace TownOfHost.Roles.Neutral;
 
 /// <summary>[TOH-KR] 陰陽師。殺す力を持つ人がわかる。最後まで生き残ると勝利を横取りする。生存人数には数えない。 SuperNewRoles の仕様を参考に作り直した。</summary>
-public sealed class OrientalShaman : RoleBase
+public sealed class OrientalShaman : RoleBase, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

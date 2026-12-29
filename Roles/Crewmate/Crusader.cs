@@ -11,7 +11,7 @@ namespace TownOfHost.Roles.Crewmate;
 /// <summary>
 /// [TOH-KR] クルセイダー。キルボタンで 1 人を守る。その人を襲った相手は返り討ちになる。 EHR の仕様を参考に作り直した。
 /// </summary>
-public sealed class Crusader : RoleBase, IKiller
+public sealed class Crusader : RoleBase, IKiller, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

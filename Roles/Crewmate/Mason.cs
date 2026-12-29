@@ -9,7 +9,7 @@ using static TownOfHost.Translator;
 namespace TownOfHost.Roles.Crewmate;
 
 /// <summary>[TOH-KR] 共有者。2 人 1 組で、お互いがわかる。</summary>
-public sealed class Mason : RoleBase
+public sealed class Mason : RoleBase, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

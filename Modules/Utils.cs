@@ -910,6 +910,8 @@ namespace TownOfHost
                     || seerRole is IGuesser or Roles.Crewmate.MeetingSheriff or Roles.Crewmate.Swapper // [TOH-KR] 会議で ID を出す
                     || seer.Is(CustomRoles.Lovers)
                     || seerRole is Roles.Neutral.God or Roles.Neutral.Cupid or Roles.Crewmate.Chief or Roles.Neutral.Immoralist // [TOH-KR] 相手の名前に役職やマークを出す
+                    || seerRole is IShowsTargetMarks // [TOH-KR] 相手の名前にマークを出す役職
+                    || (CustomRoles.Marshall.IsPresent() && seer.Is(CustomRoleTypes.Crewmate)) // [TOH-KR] マーシャルの★
                     || Witch.IsSpelled()
                     || seer.Is(CustomRoles.Executioner)
                     || seer.Is(CustomRoles.Doctor) //seerがドクター

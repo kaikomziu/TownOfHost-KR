@@ -13,7 +13,7 @@ namespace TownOfHost.Roles.Neutral;
 /// <summary>
 /// [TOH-KR] 弁護士。守る相手が勝つと一緒に勝つ。相手が死んだ時は、自分が生き残れば追加勝利。EHR の仕様を参考に作り直した。
 /// </summary>
-public sealed class Lawyer : RoleBase
+public sealed class Lawyer : RoleBase, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

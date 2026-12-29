@@ -14,7 +14,7 @@ namespace TownOfHost.Roles.Crewmate;
 /// [TOH-KR] 観察者。会議で投票した相手を監視する。監視している人が死ぬと、全員の画面が光る。
 /// TownOfHost-Fun の仕様を参考に作り直した。
 /// </summary>
-public sealed class Observer : RoleBase
+public sealed class Observer : RoleBase, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

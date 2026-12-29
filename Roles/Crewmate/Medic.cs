@@ -11,7 +11,7 @@ namespace TownOfHost.Roles.Crewmate;
 /// <summary>
 /// [TOH-KR] メディック。キルボタンで 1 人にシールドを付ける。EHR の仕様を参考に作り直した。
 /// </summary>
-public sealed class Medic : RoleBase, IKiller
+public sealed class Medic : RoleBase, IKiller, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

@@ -11,10 +11,12 @@ namespace TownOfHost
         {
             if (!AmongUsClient.Instance.IsGameStarted) return name;
 
+            // [TOH-KR] スパイはインポスターには仲間の色で見せる
+            var spy = seer != target && target.Is(CustomRoles.Spy) && seer.Is(CustomRoleTypes.Impostor);
             if (!TryGetData(seer, target, out var colorCode))
             {
                 if (KnowTargetRoleColor(seer, target, isMeeting))
-                    colorCode = target.GetRoleColorCode();
+                    colorCode = spy ? "#ff1919" : target.GetRoleColorCode();
             }
             string openTag = "", closeTag = "";
             if (colorCode != "")
@@ -31,6 +33,7 @@ namespace TownOfHost
             return seer == target
                 || target.Is(CustomRoles.GM)
                 || (seer.Is(CustomRoleTypes.Impostor) && target.Is(CustomRoleTypes.Impostor))
+                || (seer.Is(CustomRoleTypes.Impostor) && target.Is(CustomRoles.Spy)) // [TOH-KR] スパイはインポスターに赤く見える
                 || Mare.KnowTargetRoleColor(target, isMeeting)
                 || Roles.Crewmate.Star.KnowTargetRoleColor(target); // スター系は全員視点で黄色
         }

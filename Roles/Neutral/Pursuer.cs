@@ -13,7 +13,7 @@ namespace TownOfHost.Roles.Neutral;
 /// [TOH-KR] 追跡者。キルボタンで印を付けた相手は、次のキルが 1 回空振りする。最後まで生き残ると追加勝利。
 /// EHR の仕様を参考に作り直した。
 /// </summary>
-public sealed class Pursuer : RoleBase, IKiller, IAdditionalWinner
+public sealed class Pursuer : RoleBase, IKiller, IAdditionalWinner, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

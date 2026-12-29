@@ -3,6 +3,7 @@ using Hazel;
 
 using TownOfHost.Modules;
 using TownOfHost.Roles.Core;
+using TownOfHost.Roles.Core.Interfaces;
 using static TownOfHost.Translator;
 
 namespace TownOfHost.Roles.Neutral;
@@ -13,7 +14,7 @@ namespace TownOfHost.Roles.Neutral;
 /// 予想が当たった回数が規定数に達すると単独勝利。
 /// 本家には単独勝利の優先度の仕組みが無いため、優先度の設定は移していない。
 /// </summary>
-public sealed class Bookmaker : RoleBase
+public sealed class Bookmaker : RoleBase, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

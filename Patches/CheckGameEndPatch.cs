@@ -113,6 +113,13 @@ namespace TownOfHost
                     if (Roles.Neutral.ThreeLittlePigs.CanSteal())
                         foreach (var pc in Main.AllPlayerControls)
                             if (pc.Is(CustomRoles.ThreeLittlePigs)) Steal(CustomWinner.ThreeLittlePigs, pc.PlayerId);
+                    // [TOH-KR] 悪女は本命と一緒に横取り
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Akujo akujo && akujo.CanSteal())
+                        {
+                            Steal(CustomWinner.Akujo, pc.PlayerId);
+                            CustomWinnerHolder.WinnerIds.Add(akujo.HonmeiId);
+                        }
                     //追加勝利陣営
                     foreach (var pc in Main.AllPlayerControls)
                     {
@@ -139,6 +146,13 @@ namespace TownOfHost
                         {
                             CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
                             CustomWinnerHolder.AdditionalWinnerRoles.Add(CustomRoles.PartTimer);
+                        }
+                    // [TOH-KR] 盗賊は、ほかの勝者が決まってから判定する
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Thief thief && thief.IsStolenWon())
+                        {
+                            CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
+                            CustomWinnerHolder.AdditionalWinnerRoles.Add(CustomRoles.Thief);
                         }
                     // [TOH-KR] トトカルチョは、ほかの勝者が決まってから判定する
                     foreach (var pc in Main.AllPlayerControls)

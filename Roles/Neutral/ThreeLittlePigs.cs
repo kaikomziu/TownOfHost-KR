@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 namespace TownOfHost.Roles.Neutral;
 
 /// <summary>[TOH-KR] 三匹の子豚。3 人 1 組。全員生き残るか、ほかの殺人者がいなくなって誰かが生き残ると勝利を横取りする。 SuperNewRoles の仕様を参考に作り直した。</summary>
-public sealed class ThreeLittlePigs : RoleBase
+public sealed class ThreeLittlePigs : RoleBase, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

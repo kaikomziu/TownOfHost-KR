@@ -9,7 +9,7 @@ using static TownOfHost.Translator;
 namespace TownOfHost.Roles.Madmate;
 
 /// <summary>[TOH-KR] 狂信者。最初からインポスターがわかるマッドメイト。</summary>
-public sealed class Fanatic : RoleBase
+public sealed class Fanatic : RoleBase, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 namespace TownOfHost.Roles.Neutral;
 
 /// <summary>[TOH-KR] フリーター。キルボタンで就職先を選び、就職先が勝てば一緒に勝つ。 SuperNewRoles の仕様を参考に作り直した。</summary>
-public sealed class PartTimer : RoleBase, IKiller
+public sealed class PartTimer : RoleBase, IKiller, IShowsTargetMarks
 {
     public static readonly SimpleRoleInfo RoleInfo =
         SimpleRoleInfo.Create(

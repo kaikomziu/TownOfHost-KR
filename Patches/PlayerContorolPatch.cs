@@ -700,6 +700,7 @@ namespace TownOfHost
                     __instance.RpcBootFromVent(id);
 
                 if (Roles.Impostor.Consort.IsBlocked(user.PlayerId) || // [TOH-KR] 妨害中はベントに入れない
+                    (!user.Is(CustomRoles.SecurityGuard) && Roles.Crewmate.SecurityGuard.IsSealed(id)) || // [TOH-KR] ふさがれたベント
                     (!user.GetRoleClass()?.OnEnterVent(__instance, id) ?? false) ||
                     (user.Data.Role.Role != RoleTypes.Engineer && //エンジニアでなく
                 !user.CanUseImpostorVentButton()) //インポスターベントも使えない
