@@ -1,6 +1,6 @@
 # 変更履歴
 
-## 2026-12-29 11:00 JST — v2.0.0(開発中・未公開。ベース: TownOfHost 5.1.14)
+## 2026-12-29 11:06 JST — v2.0.0(予備版。ベース: TownOfHost 5.1.14)
 
 TownOfHost-KR の最初の版。前のフォーク Town Of Host-P-P(TownOfHost-Pko 非公式フォーク)の追加要素を、本家 TownOfHost を元に作り直した。**ビルドは確認済み、ゲーム内の動作は未確認。**
 

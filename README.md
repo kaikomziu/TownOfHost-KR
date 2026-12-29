@@ -11,7 +11,7 @@
 この Mod は非公式のもので、Among Us の開発元である Innersloth は一切関与していません。問題があっても公式に問い合わせないでください。
 
 > [!WARNING]
-> 2.0.0 は**開発中**です。ビルドは通っていますが、**ゲーム内の動作はまだ確認していません**。
+> 2.0.0 は**予備版**です。ビルドは通っていますが、**ゲーム内の動作はまだ確認していません**。
 
 ## 対応バージョン
 
@@ -22,7 +22,7 @@
 
 ## 守ってほしいこと
 
-- 公開ルームは「MOD限定公開」で作った部屋だけです。**この MOD を公開するまでは、公開ルームを建てないでください**(本家のフォークガイドラインが、非公開フォークの公開ルームを禁じています)。
+- 公開ルームは「MOD限定公開」で作った部屋だけです。自分でビルドして配布していない版(非公開フォーク)では、本家のフォークガイドラインにより公開ルームを建てられません。
 - ゲームを始める前に、参加者へ「TownOfHost の非公式フォークを使っている」ことを伝えてください(入室時のお知らせにも出ます)。
 - [Among Us Mod Policy](https://www.innersloth.com/among-us-mod-policy/) に従ってください。
 
@@ -62,7 +62,7 @@
 
 ## 役職一覧ページ
 
-`site/index.html` をブラウザで開くと、全役職と効果を検索・陣営ごとに確認できます(まだ公開していません)。役職や説明を変えたら `python site/build.py` で作り直します。
+`site/index.html` をブラウザで開くと、全役職と効果を検索・陣営ごとに確認できます。Web 版は https://kaikomziu.github.io/TownOfHost-KR/ です。役職や説明を変えたら `python site/build.py` で作り直します。
 
 ## 追加役職
 
@@ -125,7 +125,13 @@
 
 ## ビルドと導入
 
-まだ配布はしていません。ソースからビルドする場合は、.NET 6 以降の SDK と、BepInEx を入れた Among Us が必要です。
+DLL は [Releases](https://github.com/kaikomziu/TownOfHost-KR/releases) にあります。BepInEx は含みません。
+
+1. Among Us のフォルダをコピーします(遊んでいる本体は残しておきます)
+2. コピー先に BepInEx 6(Unity IL2CPP・win-x64、確認した版は 6.0.0-be.735)を入れて、一度起動します
+3. `TownOfHost.dll` を `BepInEx/plugins` に入れます
+
+ソースからビルドする場合は、.NET 6 以降の SDK と、BepInEx を入れた Among Us が必要です。
 
 ```powershell
 dotnet build -c Release -p:AmongUs="Among Us のフォルダ"
