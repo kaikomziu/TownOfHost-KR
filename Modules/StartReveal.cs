@@ -8,7 +8,8 @@ namespace TownOfHost;
 
 /// <summary>
 /// [TOH-KR] 開始直後に全員を止めて、役職を画面に大きく出す(提案: TOHL)。
-/// 視界を 0 にして暗くし、移動を止め、各自の名前を役職の大きな文字に置き換える。
+/// 移動を止め、各自の名前を役職の大きな文字に置き換える。
+/// 視界は変えない(0 にすると、自分のキャラも名前の文字も暗闇に隠れて読めなくなる)。
 /// MOD の無い人の分は部屋主が送り、MOD を入れた人は自分の画面で表示する。
 /// </summary>
 public static class StartReveal
@@ -29,12 +30,10 @@ public static class StartReveal
         return Utils.ColorString(Utils.GetRoleColor(role), text).Replace("color=", "");
     }
 
-    /// <summary>部屋主が配る設定を、表示中は「視界 0・移動停止」にする</summary>
+    /// <summary>部屋主が配る設定を、表示中は「移動停止」にする</summary>
     public static void ApplyGameOptions(IGameOptions opt)
     {
         if (!Active) return;
-        opt.SetFloat(FloatOptionNames.CrewLightMod, 0f);
-        opt.SetFloat(FloatOptionNames.ImpostorLightMod, 0f);
         AURoleOptions.PlayerSpeedMod = Main.MinSpeed;
     }
 
