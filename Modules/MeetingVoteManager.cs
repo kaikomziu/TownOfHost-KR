@@ -177,6 +177,11 @@ public class MeetingVoteManager
         {
             ApplySkipAndNoVoteMode();
         }
+        // [TOH-KR] スワッパー。独裁者の強制追放(applyVoteMode が false)では入れ替えない
+        if (applyVoteMode)
+        {
+            ApplySwappers();
+        }
 
         // Key: 投票された人
         // Value: 票数
@@ -196,6 +201,22 @@ public class MeetingVoteManager
         }
 
         return new VoteResult(votes);
+    }
+    /// <summary>
+    /// [TOH-KR] スワッパーが選んだ 2 人の投票先を入れ替える。
+    /// 投票データそのものを書き換えるので、得票数(追加票込み)・同数の判定・開票の投票アイコンがそろって変わる
+    /// </summary>
+    private void ApplySwappers()
+    {
+        foreach (var role in CustomRoleManager.AllActiveRoles.Values)
+        {
+            if (role is not Roles.Crewmate.Swapper swapper || !swapper.TryConsumeSwap(out var first, out var second)) continue;
+            foreach (var vote in allVotes.Values)
+            {
+                if (vote.VotedFor == first) vote.DoVote(second, vote.NumVotes);
+                else if (vote.VotedFor == second) vote.DoVote(first, vote.NumVotes);
+            }
+        }
     }
     /// <summary>
     /// スキップモードと無投票モードに応じて，投票を上書きしたりプレイヤーを死亡させたりします

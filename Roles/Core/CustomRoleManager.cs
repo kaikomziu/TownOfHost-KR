@@ -438,6 +438,7 @@ public enum CustomRoles
     NiceGuesser,
     MeetingSheriff,
     RemoteSheriff,
+    Swapper,
     //Neutral
     Arsonist,
     Egoist,
