@@ -74,25 +74,26 @@ public static class Guesser
         var correct = target.GetCustomRole() == role;
         var dead = correct ? target : player;
         Logger.Info($"{player.GetNameWithRole()} が {target.GetNameWithRole()} を {role} と推理 => {(correct ? "的中" : "外れ")}", "Guesser");
-        Kill(player, dead);
+        KillInMeeting(player, dead, CustomDeathReason.Guess, "ゲッサー", Title);
     }
 
-    private static void Kill(PlayerControl guesser, PlayerControl dead)
+    /// <summary>会議中に、能力で 1 人を死なせる(会議シェリフと共通)</summary>
+    public static void KillInMeeting(PlayerControl killer, PlayerControl dead, CustomDeathReason reason, string ability, string title)
     {
         var id = dead.PlayerId;
         var name = dead.Data.PlayerName;
         var state = PlayerState.GetByPlayerId(id);
-        state.DeathReason = CustomDeathReason.Guess;
-        dead.SetRealKiller(guesser);
+        state.DeathReason = reason;
+        dead.SetRealKiller(killer);
         dead.RpcExileV2();
         state.SetDead();
         MeetingVoteManager.Instance?.OnDiedInMeeting(id);
-        MeetingHudPatch.CheckForDeathOnExile(CustomDeathReason.Guess, id);
-        Utils.SendMessage($"{name} はゲッサーの能力で死亡しました", byte.MaxValue, Title);
-        _ = new LateTask(() => MeetingVoteManager.Instance?.CheckAndEndMeeting(), 1f, "GuesserCheckEndMeeting");
+        MeetingHudPatch.CheckForDeathOnExile(reason, id);
+        Utils.SendMessage($"{name} は{ability}の能力で死亡しました", byte.MaxValue, title);
+        _ = new LateTask(() => MeetingVoteManager.Instance?.CheckAndEndMeeting(), 1f, "MeetingKillCheckEnd");
     }
 
-    private static PlayerControl FindTarget(string word, out string error)
+    public static PlayerControl FindTarget(string word, out string error)
     {
         error = "その人が見つかりません。色の名前か ID で指定してください";
         if (byte.TryParse(word, out var id)) return Utils.GetPlayerById(id);

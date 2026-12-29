@@ -65,6 +65,11 @@ namespace TownOfHost
                 Main.isChatCommand = true;
                 switch (args[0])
                 {
+                    case "/sh": // [TOH-KR] 会議シェリフ
+                        canceled = true;
+                        Roles.Crewmate.MeetingSheriff.OnCommand(PlayerControl.LocalPlayer, args);
+                        break;
+
                     case "/bt": // [TOH-KR] ゲッサー
                         canceled = true;
                         Guesser.OnCommand(PlayerControl.LocalPlayer, args);
@@ -383,6 +388,10 @@ namespace TownOfHost
             string subArgs = "";
             switch (args[0])
             {
+                case "/sh": // [TOH-KR] 会議シェリフ
+                    Roles.Crewmate.MeetingSheriff.OnCommand(player, args);
+                    break;
+
                 case "/bt": // [TOH-KR] ゲッサー
                     Guesser.OnCommand(player, args);
                     break;

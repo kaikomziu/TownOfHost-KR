@@ -11,12 +11,12 @@
 この Mod は非公式のもので、Among Us の開発元である Innersloth は一切関与していません。問題があっても公式に問い合わせないでください。
 
 > [!WARNING]
-> 2.1.0 は**予備版**です。ビルドは通っていますが、**ゲーム内の動作はまだ確認していません**。
+> 2.2.0 は開発中で、まだ配布していません(配布中は予備版の 2.1.0)。ビルドは通っていますが、**ゲーム内の動作はまだ確認していません**。
 
 ## 対応バージョン
 
 - Among Us **2026.9.29(v19・64bit)** 以降
-- TownOfHost-KR **2.1.0**
+- TownOfHost-KR **2.2.0**
 
 ホストが導入すれば動きます(参加者は Mod なしでも参加できる作りです。TownOfHost-KR では未確認)。
 
@@ -111,6 +111,8 @@
 | 救急隊員 | 自分で通報すると、死後何秒かが幅で分かる | 幅 5 秒 | P-P |
 | ナイスサイエンティスト(試作) | ファントムの「消える」で一定時間透明になる。キル・ベント・サボタージュは不可。タスクなし | 10 秒、クールダウン 30 秒 | SuperNewRoles |
 | ナイスゲッサー | 会議中に「/bt 色かID 役職名」で当てると相手が死に、外すと自分が死ぬ | 3 回、1 会議で何度も可 | KR |
+| 会議シェリフ | 会議中に「/sh 色かID」で撃つ。撃てない相手なら自分が死ぬ | 3 回、マッド・第三陣営も撃てる | SuperNewRoles |
+| リモートシェリフ | シェイプシフトの画面で選んだ相手を撃つ。撃てない相手なら自分が死ぬ。タスクなし | 3 回、クールダウン 30 秒、マッド・第三陣営も撃てる | SuperNewRoles |
 | 灯台守 | ペットを撫でると、近くにいた全員の視界が一時的に広がる | 5 秒、2 倍、距離 3、クールダウン 20 秒 | P-P |
 | 万歩計 | 会議の最初に、前のターンで一番歩いた人と一番動かなかった人が分かる | 両方分かる | P-P |
 | 逆探知 | サボタージュが起きた瞬間、起こした人がいた部屋が分かる(ドア閉めは対象外) | 3 回、1 ターン目から | P-P |
@@ -158,7 +160,7 @@ dotnet build -c Release -p:AmongUs="Among Us のフォルダ"
 - **フォーク元**: [TownOfHost](https://github.com/tukasa0001/TownOfHost) — tukasa0001 さんと開発に参加された皆さん
 - **コード・役職の出典**
   - [TownOfHost-Pko](https://github.com/satokazoku/TownOfHost-Pko) — ファントムボタンを能力ボタンにする仕組み、ペット操作、v18/v19 対応などを移植・参考にしました(移植した場所にはコード内にコメントがあります)。TownOfHost-Pko は [TownOfHost_K](https://github.com/KYMario/TownOfHost-K) などを元にしています
-  - [SuperNewRoles](https://github.com/SuperNewRoles/SuperNewRoles) — スター、イビルサイエンティスト、ナイスサイエンティスト
+  - [SuperNewRoles](https://github.com/SuperNewRoles/SuperNewRoles) — スター、イビルサイエンティスト、ナイスサイエンティスト、会議シェリフ、リモートシェリフ
   - [Endless Host Roles](https://github.com/Gurge44/EndlessHostRoles) — ペットの自動付与は、TownOfHost-Pko がこちらを参考にしたものを移植しています
 - **機能の提案**: TOHL — 開始直後に全員を止めて役職を大きく表示する機能
 - **制作**: かるわか

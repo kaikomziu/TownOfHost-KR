@@ -436,6 +436,8 @@ public enum CustomRoles
     Lighthouse,
     NiceScientist,
     NiceGuesser,
+    MeetingSheriff,
+    RemoteSheriff,
     //Neutral
     Arsonist,
     Egoist,
