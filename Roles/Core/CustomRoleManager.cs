@@ -401,6 +401,7 @@ public enum CustomRoles
     EvilGuesser,
     Bomber,
     Camouflager,
+    Samurai, // [TOH-KR] 侍
     //Madmate
     MadGuardian,
     Madmate,

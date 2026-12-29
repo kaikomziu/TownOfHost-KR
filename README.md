@@ -11,12 +11,12 @@
 この Mod は非公式のもので、Among Us の開発元である Innersloth は一切関与していません。問題があっても公式に問い合わせないでください。
 
 > [!WARNING]
-> 2.7.0 は**予備版**です。ビルドは通っていますが、**ゲーム内の動作はまだ確認していません**。
+> 2.7.1 は開発中で、まだ配布していません(配布中は予備版の 2.7.0)。ビルドは通っていますが、**ゲーム内の動作はまだ確認していません**。
 
 ## 対応バージョン
 
 - Among Us **2026.9.29(v19・64bit)** 以降
-- TownOfHost-KR **2.7.0**
+- TownOfHost-KR **2.7.1**
 
 ホストが導入すれば動きます(参加者は Mod なしでも参加できる作りです。TownOfHost-KR では未確認)。
 
@@ -138,6 +138,7 @@ MOD を入れていない人がチャットに打つと全員に見えるので�
 | 賭博師 | 第三陣営。自分が投票した人の追放を決めた回数当てると単独勝利 | 2 回 | オリジナル |
 | ペリカン | 第三陣営。キルボタンで飲み込み、次の会議で死なせる。先に自分が死ぬと吐き出す | クールダウン 30 秒、ベント可 | Goose Goose Duck |
 | ボマー | インポスター。シェイプシフトで誰かを選ぶと自爆し、近くの人も死ぬ | 範囲 2、クールダウン 30 秒 | The Other Roles |
+| 侍 | インポスター。能力ボタン(必殺技)で、周りの人をまとめてキルする。ベント・はしご中の人は斬れない | 1 回、範囲 2、クールダウン 30 秒、壁を無視、インポスターも斬る | SuperNewRoles |
 | カモフラージャー | インポスター。シェイプシフトで誰かを選ぶと、全員の見た目が分からなくなる | 10 秒、クールダウン 30 秒 | The Other Roles |
 | 灯台守 | ペットを撫でると、近くにいた全員の視界が一時的に広がる | 5 秒、2 倍、距離 3、クールダウン 20 秒 | P-P |
 | 万歩計 | 会議の最初に、前のターンで一番歩いた人と一番動かなかった人が分かる | 両方分かる | P-P |
@@ -186,7 +187,7 @@ dotnet build -c Release -p:AmongUs="Among Us のフォルダ"
 - **フォーク元**: [TownOfHost](https://github.com/tukasa0001/TownOfHost) — tukasa0001 さんと開発に参加された皆さん
 - **コード・役職の出典**
   - [TownOfHost-Pko](https://github.com/satokazoku/TownOfHost-Pko) — ファントムボタンを能力ボタンにする仕組み、ペット操作、v18/v19 対応などを移植・参考にしました(移植した場所にはコード内にコメントがあります)。TownOfHost-Pko は [TownOfHost_K](https://github.com/KYMario/TownOfHost-K) などを元にしています
-  - [SuperNewRoles](https://github.com/SuperNewRoles/SuperNewRoles) — スター、イビルサイエンティスト、ナイスサイエンティスト、会議シェリフ、リモートシェリフ、ヴァルチャー、天秤
+  - [SuperNewRoles](https://github.com/SuperNewRoles/SuperNewRoles) — スター、イビルサイエンティスト、ナイスサイエンティスト、会議シェリフ、リモートシェリフ、ヴァルチャー、天秤、侍
   - Town of Us(ベテラン、霊媒師、トランスポーター、アムネジアック)、The Other Roles(霊媒師、ボマー、カモフラージャー)、Goose Goose Duck(ペリカン)の役職を参考にした(コードは新しく作ったもの)
   - [Endless Host Roles](https://github.com/Gurge44/EndlessHostRoles) — ペットの自動付与は、TownOfHost-Pko がこちらを参考にしたものを移植しています
 - **機能の提案**: TOHL — 開始直後に全員を止めて役職を大きく表示する機能
