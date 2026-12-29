@@ -1,6 +1,7 @@
 using AmongUs.GameOptions;
 using HarmonyLib;
 using UnityEngine;
+using Object = UnityEngine.Object;
 using TownOfHost.Roles.Core;
 using static TownOfHost.Translator;
 
@@ -11,6 +12,7 @@ namespace TownOfHost;
 /// 移動を止め、各自の名前を役職の大きな文字に置き換える。
 /// 視界を狭くして周りを暗くする(0 にはしない。自分のキャラと文字が隠れないように)。
 /// MOD の無い人の分は部屋主が送り、MOD を入れた人は自分の画面で表示する。
+/// 真っ暗にできるのは MOD を入れた人の画面だけで、無い人は視界を狭くするまで。
 /// </summary>
 public static class StartReveal
 {
@@ -41,11 +43,51 @@ public static class StartReveal
         AURoleOptions.PlayerSpeedMod = Main.MinSpeed;
     }
 
+    /// <summary>MOD を入れた人の画面は、黒い幕で真っ暗にして、その上に役職を出す</summary>
+    private static void ShowCurtain(float seconds)
+    {
+        var hud = DestroyableSingleton<HudManager>.Instance;
+        if (hud == null || hud.FullScreen == null) return;
+
+        var curtain = Object.Instantiate(hud.FullScreen.gameObject, hud.transform);
+        curtain.name = "StartReveal_Curtain";
+        var position = curtain.transform.localPosition;
+        curtain.transform.localPosition = new(position.x, position.y, -500f);
+        var renderer = curtain.GetComponent<SpriteRenderer>();
+        renderer.enabled = true;
+        renderer.color = Color.black;
+        curtain.SetActive(true);
+
+        var text = Object.Instantiate(hud.KillButton.buttonLabelText, hud.transform);
+        text.name = "StartReveal_Text";
+        var translator = text.GetComponent<TextTranslatorTMP>();
+        if (translator != null) Object.Destroy(translator);
+        text.transform.localPosition = new(0f, 0f, -501f);
+        text.transform.localScale = Vector3.one;
+        text.rectTransform.sizeDelta = new(12f, 6f);
+        text.alignment = TMPro.TextAlignmentOptions.Center;
+        text.enableAutoSizing = false;
+        text.enableWordWrapping = true;
+        text.fontSize = 2f;
+        text.color = Color.white;
+        text.text = TextFor(PlayerControl.LocalPlayer);
+        text.gameObject.SetActive(true);
+
+        // 表示時間が終わるか、試合が終わったら消す
+        hud.StartCoroutine(Effects.Lerp(seconds + 1f, new System.Action<float>(t =>
+        {
+            if (curtain == null || (Active && t < 1f)) return;
+            Object.Destroy(curtain);
+            if (text != null) Object.Destroy(text.gameObject);
+        })));
+    }
+
     private static void Begin()
     {
         if (!Options.StartRoleReveal.GetBool() || Options.CurrentGameMode != CustomGameMode.Standard) return;
         var seconds = Options.StartRoleRevealTime.GetInt();
         endTime = Time.time + seconds;
+        ShowCurtain(seconds);
         if (!AmongUsClient.Instance.AmHost) return;
 
         Utils.SyncAllSettings();
