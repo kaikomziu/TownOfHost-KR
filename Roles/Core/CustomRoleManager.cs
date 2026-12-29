@@ -410,6 +410,9 @@ public enum CustomRoles
     EvilSpeedBooster, // [TOH-KR]
     Robber, // [TOH-KR]
     Cleaner, // [TOH-KR]
+    CursedWolf, // [TOH-KR]
+    TimeBomber, // [TOH-KR]
+    Scavenger, // [TOH-KR]
     //Madmate
     MadGuardian,
     Madmate,
@@ -464,6 +467,10 @@ public enum CustomRoles
     Stuntman, // [TOH-KR]
     PoliceSurgeon, // [TOH-KR]
     DyingMessenger, // [TOH-KR]
+    Hunter, // [TOH-KR]
+    SillySheriff, // [TOH-KR]
+    SeeingOff, // [TOH-KR]
+    Chairman, // [TOH-KR]
     //Neutral
     Arsonist,
     Egoist,
@@ -490,6 +497,9 @@ public enum CustomRoles
     Moira, // [TOH-KR]
     Fox, // [TOH-KR]
     Immoralist, // [TOH-KR]
+    Workaholic, // [TOH-KR]
+    Duelist, // [TOH-KR]
+    Totocalcio, // [TOH-KR]
     //HideAndSeek
     HASFox,
     HASTroll,

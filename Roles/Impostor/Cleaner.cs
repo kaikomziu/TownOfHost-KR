@@ -44,6 +44,9 @@ public sealed class Cleaner : RoleBase, IImpostor
     [GameModuleInitializer]
     public static void Init() => cleaned.Clear();
 
+    /// <summary>この人の死体は通報できないことにする(スカベンジャーも使う)</summary>
+    public static void MarkUnreportable(byte playerId) => cleaned.Add(playerId);
+
     public static bool BlockReport(PlayerControl reporter, NetworkedPlayerInfo target)
     {
         if (cleaned.Contains(target.PlayerId)) return true;

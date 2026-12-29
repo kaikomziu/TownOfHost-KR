@@ -113,6 +113,13 @@ namespace TownOfHost
                             }
                         }
                     }
+                    // [TOH-KR] トトカルチョは、ほかの勝者が決まってから判定する
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Totocalcio toto && toto.IsBetWon())
+                        {
+                            CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
+                            CustomWinnerHolder.AdditionalWinnerRoles.Add(CustomRoles.Totocalcio);
+                        }
                 }
                 ShipStatus.Instance.enabled = false;
                 StartEndGame(reason);
