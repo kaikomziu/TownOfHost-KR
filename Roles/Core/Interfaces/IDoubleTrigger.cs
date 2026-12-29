@@ -19,4 +19,6 @@ public interface IDoubleTrigger
     /// <param name="target"></param>
     /// <returns>true:キルする false:キルしない</returns>
     public bool DoubleAction(PlayerControl killer, PlayerControl target);
+    /// <summary>[TOH-KR] この相手に 2 段階の操作が要るか。false なら 1 回押しで普通にキルする</summary>
+    public bool NeedsDoubleTrigger(PlayerControl target) => true;
 }

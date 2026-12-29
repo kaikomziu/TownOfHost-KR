@@ -65,6 +65,7 @@ public sealed class Consort : RoleBase, IImpostor, IDoubleTrigger
         return false;
     }
     public bool DoubleAction(PlayerControl killer, PlayerControl target) => true;
+    public bool NeedsDoubleTrigger(PlayerControl target) => remaining > 0 && !IsBlocked(target.PlayerId);
 
     private void SendRPC()
     {

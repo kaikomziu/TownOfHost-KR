@@ -42,34 +42,26 @@ public sealed class Swiftclaw : RoleBase, IImpostor, IUsePhantomButton
     }
     public override void ApplyGameOptions(IGameOptions opt) => AURoleOptions.PhantomCooldown = Cooldown.GetFloat();
 
-    private bool active;
-    private float normalSpeed;
-    private int generation;
+    private int boostId;
 
     private void Boost(float multiplier, float seconds)
     {
-        if (active) return;
-        active = true;
-        normalSpeed = Main.AllPlayerSpeed[Player.PlayerId];
-        Main.AllPlayerSpeed[Player.PlayerId] = normalSpeed * multiplier;
-        Player.MarkDirtySettings();
-        var current = ++generation;
-        _ = new LateTask(() => { if (current == generation) Stop(); }, seconds, "SpeedBoost");
+        if (boostId != 0) return;
+        var id = boostId = SpeedEffect.Add(Player, multiplier);
+        _ = new LateTask(() => { if (boostId == id) Stop(); }, seconds, "SpeedBoost");
     }
     private void Stop()
     {
-        if (!active) return;
-        active = false;
-        generation++;
-        Main.AllPlayerSpeed[Player.PlayerId] = normalSpeed;
-        Player.MarkDirtySettings();
+        if (boostId == 0) return;
+        SpeedEffect.Remove(Player, boostId);
+        boostId = 0;
     }
     public override void OnStartMeeting() => Stop();
     public void OnClick(ref bool AdjustKillCooldown, ref bool? ResetCooldown)
     {
         AdjustKillCooldown = true;
         ResetCooldown = false;
-        if (!AmongUsClient.Instance.AmHost || active || GameStates.IsMeeting || !Player.IsAlive()) return;
+        if (!AmongUsClient.Instance.AmHost || boostId != 0 || GameStates.IsMeeting || !Player.IsAlive()) return;
         ResetCooldown = true;
         Boost(Multiplier.GetFloat(), Duration.GetFloat());
     }

@@ -39,27 +39,19 @@ public sealed class Express : RoleBase
             .SetValueFormat(OptionFormat.Seconds);
     }
 
-    private bool active;
-    private float normalSpeed;
-    private int generation;
+    private int boostId;
 
     private void Boost(float multiplier, float seconds)
     {
-        if (active) return;
-        active = true;
-        normalSpeed = Main.AllPlayerSpeed[Player.PlayerId];
-        Main.AllPlayerSpeed[Player.PlayerId] = normalSpeed * multiplier;
-        Player.MarkDirtySettings();
-        var current = ++generation;
-        _ = new LateTask(() => { if (current == generation) Stop(); }, seconds, "SpeedBoost");
+        if (boostId != 0) return;
+        var id = boostId = SpeedEffect.Add(Player, multiplier);
+        _ = new LateTask(() => { if (boostId == id) Stop(); }, seconds, "SpeedBoost");
     }
     private void Stop()
     {
-        if (!active) return;
-        active = false;
-        generation++;
-        Main.AllPlayerSpeed[Player.PlayerId] = normalSpeed;
-        Player.MarkDirtySettings();
+        if (boostId == 0) return;
+        SpeedEffect.Remove(Player, boostId);
+        boostId = 0;
     }
     public override void OnStartMeeting() => Stop();
     public override bool OnCompleteTask()

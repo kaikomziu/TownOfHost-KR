@@ -51,6 +51,7 @@ public sealed class Consigliere : RoleBase, IImpostor, IDoubleTrigger
         return false;
     }
     public bool DoubleAction(PlayerControl killer, PlayerControl target) => true;
+    public bool NeedsDoubleTrigger(PlayerControl target) => remaining > 0 && !revealed.Contains(target.PlayerId);
 
     private void SendRPC()
     {

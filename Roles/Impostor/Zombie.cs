@@ -35,21 +35,16 @@ public sealed class Zombie : RoleBase, IImpostor
     private int kills;
     private bool slowed;
     public float CalculateKillCooldown() => KillCooldown.GetFloat();
-    private void Slow(float amount)
-    {
-        Main.AllPlayerSpeed[Player.PlayerId] = Mathf.Max(0.3f, Main.AllPlayerSpeed[Player.PlayerId] - amount);
-        Player.MarkDirtySettings();
-    }
     public override void OnFixedUpdate(PlayerControl player)
     {
         if (!AmongUsClient.Instance.AmHost || slowed || StartReveal.Active || !GameStates.IsInTask) return;
         slowed = true;
-        Slow(Main.AllPlayerSpeed[Player.PlayerId] * 0.3f);
+        SpeedEffect.Slow(Player, Main.AllPlayerSpeed[Player.PlayerId] * 0.3f);
     }
     public void OnMurderPlayerAsKiller(MurderInfo info)
     {
         if (!AmongUsClient.Instance.AmHost || info.IsSuicide) return;
         kills++;
-        Slow(0.1f);
+        SpeedEffect.Slow(Player, 0.1f);
     }
 }

@@ -47,14 +47,7 @@ public sealed class Freezer : RoleBase, IImpostor
         if (GameStates.IsMeeting || !Player.IsAlive() || !RoleTools.CanMove(target) || Roles.Neutral.Pelican.IsSwallowed(target.PlayerId)) return false;
         readyAt = Time.time + Cooldown.GetFloat();
         if (Main.AllPlayerSpeed[target.PlayerId] <= Main.MinSpeed) return false;
-        var speed = Main.AllPlayerSpeed[target.PlayerId];
-        Main.AllPlayerSpeed[target.PlayerId] = Main.MinSpeed;
-        target.MarkDirtySettings();
-        _ = new LateTask(() =>
-        {
-            Main.AllPlayerSpeed[target.PlayerId] = speed;
-            target.MarkDirtySettings();
-        }, Duration.GetFloat(), "Freezer");
+        SpeedEffect.AddFor(target, 0f, Duration.GetFloat());
         Player.RpcResetAbilityCooldown();
         return false; // 見た目は変えない
     }

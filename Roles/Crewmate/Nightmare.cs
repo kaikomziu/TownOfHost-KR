@@ -32,6 +32,7 @@ public sealed class Nightmare : RoleBase
     {
         if (info.IsSuicide || !Utils.IsActive(SystemTypes.Electrical)) return true;
         info.CanKill = false;
+        info.AttemptKiller.SetKillCooldown();
         return false;
     }
 }

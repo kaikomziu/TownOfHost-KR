@@ -50,6 +50,9 @@ namespace TownOfHost
         {
             var (killer, target) = info.AttemptTuple;
             if (!DoubleTriggerList.TryGetValue(killer.PlayerId, out var triggerData)) return false;
+            // [TOH-KR] 役職が入れ替わった後は古い登録を使わない。能力を使えない相手は普通にキルする
+            if (killer.GetRoleClass() is not IDoubleTrigger doubleRole) return false;
+            if (triggerData.Target == null && !doubleRole.NeedsDoubleTrigger(target)) return false;
             if (triggerData.Target == null)
             {
                 //シングルアクション候補

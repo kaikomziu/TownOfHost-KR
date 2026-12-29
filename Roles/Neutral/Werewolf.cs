@@ -30,7 +30,6 @@ public sealed class Werewolf : RoleBase, IKiller
     public Werewolf(PlayerControl player) : base(RoleInfo, player, () => HasTask.False)
     { }
     private static OptionItem KillCooldown;
-    private static OptionItem CanVent;
     private static OptionItem ImpostorVision;
     private static OptionItem Duration;
     private static OptionItem Rampage;
@@ -39,7 +38,6 @@ public sealed class Werewolf : RoleBase, IKiller
     {
         KillCooldown = FloatOptionItem.Create(RoleInfo, 10, GeneralOption.KillCooldown, new(2.5f, 180f, 2.5f), 35f, false)
             .SetValueFormat(OptionFormat.Seconds);
-        CanVent = BooleanOptionItem.Create(RoleInfo, 13, GeneralOption.CanVent, true, false);
         ImpostorVision = BooleanOptionItem.Create(RoleInfo, 14, GeneralOption.ImpostorVision, true, false);
         Duration = FloatOptionItem.Create(RoleInfo, 11, OptionName.WerewolfDuration, new(5f, 30f, 2.5f), 10f, false)
             .SetValueFormat(OptionFormat.Seconds);
@@ -48,7 +46,7 @@ public sealed class Werewolf : RoleBase, IKiller
     }
 
     public bool CanUseKillButton() => Player.IsAlive();
-    public bool CanUseImpostorVentButton() => CanVent.GetBool();
+    public bool CanUseImpostorVentButton() => true; // 能力はベントで使う
     public bool CanUseSabotageButton() => false;
     public override void ApplyGameOptions(IGameOptions opt) => opt.SetVision(ImpostorVision.GetBool());
     private bool rampage;

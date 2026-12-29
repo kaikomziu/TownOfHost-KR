@@ -39,9 +39,7 @@ public sealed class EvilSpeedBooster : RoleBase, IImpostor, IUsePhantomButton
             .SetValueFormat(OptionFormat.Multiplier);
     }
 
-    private bool boosting;
-    private float normalSpeed;
-    private int generation;
+    private int boostId;
 
     public override void ApplyGameOptions(IGameOptions opt) => AURoleOptions.PhantomCooldown = Cooldown.GetFloat();
 
@@ -49,22 +47,16 @@ public sealed class EvilSpeedBooster : RoleBase, IImpostor, IUsePhantomButton
     {
         AdjustKillCooldown = true;
         ResetCooldown = false;
-        if (!AmongUsClient.Instance.AmHost || boosting || GameStates.IsMeeting || !Player.IsAlive()) return;
+        if (!AmongUsClient.Instance.AmHost || boostId != 0 || GameStates.IsMeeting || !Player.IsAlive()) return;
         ResetCooldown = true;
-        boosting = true;
-        normalSpeed = Main.AllPlayerSpeed[Player.PlayerId];
-        Main.AllPlayerSpeed[Player.PlayerId] = normalSpeed * Multiplier.GetFloat();
-        Player.MarkDirtySettings();
-        var current = ++generation;
-        _ = new LateTask(() => { if (current == generation) Stop(); }, Duration.GetFloat(), "EvilSpeedBooster");
+        var id = boostId = SpeedEffect.Add(Player, Multiplier.GetFloat());
+        _ = new LateTask(() => { if (boostId == id) Stop(); }, Duration.GetFloat(), "EvilSpeedBooster");
     }
     private void Stop()
     {
-        if (!boosting) return;
-        boosting = false;
-        generation++;
-        Main.AllPlayerSpeed[Player.PlayerId] = normalSpeed;
-        Player.MarkDirtySettings();
+        if (boostId == 0) return;
+        SpeedEffect.Remove(Player, boostId);
+        boostId = 0;
     }
     public override void OnStartMeeting() => Stop();
     public override string GetAbilityButtonText() => GetString("EvilSpeedBoosterButton");

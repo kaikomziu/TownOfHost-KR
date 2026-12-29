@@ -46,14 +46,7 @@ public sealed class Electric : RoleBase
             .Where(p => p.PlayerId != Player.PlayerId && Main.AllPlayerSpeed[p.PlayerId] > Main.MinSpeed).ToArray();
         if (killers.Length == 0) return true;
         var target = killers[IRandom.Instance.Next(killers.Length)];
-        var speed = Main.AllPlayerSpeed[target.PlayerId];
-        Main.AllPlayerSpeed[target.PlayerId] = Main.MinSpeed;
-        target.MarkDirtySettings();
-        _ = new LateTask(() =>
-        {
-            Main.AllPlayerSpeed[target.PlayerId] = speed;
-            target.MarkDirtySettings();
-        }, Duration.GetFloat(), "Electric");
+        SpeedEffect.AddFor(target, 0f, Duration.GetFloat());
         return true;
     }
 
