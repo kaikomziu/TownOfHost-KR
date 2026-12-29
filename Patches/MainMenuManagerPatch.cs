@@ -21,7 +21,7 @@ namespace TownOfHost
             {
                 discordButton = CreateButton(
                     "DiscordButton",
-                    new(-1f, -1f, 1f),
+                    new(-1.2f, -1.05f, 0f),
                     new(88, 101, 242, byte.MaxValue),
                     new(148, 161, byte.MaxValue, byte.MaxValue),
                     () => Application.OpenURL(Main.DiscordInviteUrl),
@@ -34,11 +34,13 @@ namespace TownOfHost
             {
                 gitHubButton = CreateButton(
                     "GitHubButton",
-                    new(1f, -1f, 1f),
-                    new(153, 153, 153, byte.MaxValue),
-                    new(209, 209, 209, byte.MaxValue),
+                    // Discordボタンを出さないときは中央に置く
+                    new(Main.ShowDiscordButton ? 1.2f : 0f, -1.05f, 0f),
+                    new(255, 140, 0, byte.MaxValue),
+                    new(255, 180, 80, byte.MaxValue),
                     () => Application.OpenURL("https://github.com/tukasa0001/TownOfHost"),
-                    "GitHub");
+                    "GitHub(フォーク元)",
+                    new(2.6f, 0.55f));
             }
 
             //Updateボタンを生成
@@ -46,7 +48,7 @@ namespace TownOfHost
             {
                 UpdateButton = CreateButton(
                     "UpdateButton",
-                    new(0f, -1.7f, 1f),
+                    new(0f, -1.75f, 0f),
                     new(0, 202, 255, byte.MaxValue),
                     new(60, 255, 255, byte.MaxValue),
                     () =>
