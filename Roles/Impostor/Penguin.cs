@@ -226,12 +226,18 @@ class Penguin : RoleBase, IImpostor
             // はしごの上にいるプレイヤーにはSnapToRPCが効かずホストだけ挙動が変わるため，一律でテレポートを行わない
             else if (!AbductVictim.MyPhysics.Animations.IsPlayingAnyLadderAnimation())
             {
-                int div = 3;
+                int div = 2; // [TOH-KR] 追従がカクつくので 3 回に 1 回から 2 回に 1 回にする
                 state++;
                 if (state % div == 0)
                 {
 
-                    var position = Player.transform.position;
+                    Vector2 position = Player.transform.position;
+
+                    // [TOH-KR] 他の人のペンギンは画面上の位置が遅れて動くので、受け取った最新の位置を使う
+
+                    var queue = Player.AmOwner ? null : Player.NetTransform.incomingPosQueue;
+
+                    if (queue != null && queue.Count > 0) position = queue.ToArray()[queue.Count - 1];
                     if (Player.PlayerId != 0)
                     {
                         //サーバー負荷を減らすためSendOption.Noneを使用
@@ -247,7 +253,7 @@ class Penguin : RoleBase, IImpostor
                                 AbductVictim.RpcSnapToForced(position, SendOption.None);
                             }
                         }
-                        , 0.25f, "");
+                        , 0.1f, ""); // [TOH-KR] 遅れが目立つので 0.25 秒から 0.1 秒にする
                     }
                 }
             }

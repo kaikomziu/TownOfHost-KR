@@ -11,12 +11,12 @@
 この Mod は非公式のもので、Among Us の開発元である Innersloth は一切関与していません。問題があっても公式に問い合わせないでください。
 
 > [!WARNING]
-> 2.7.4 は**予備版**です。ビルドは通っていますが、**ゲーム内の動作はまだ確認していません**。
+> 2.7.5 は開発中で、まだ配布していません(配布中は予備版の 2.7.4)。ビルドは通っていますが、**ゲーム内の動作はまだ確認していません**。
 
 ## 対応バージョン
 
 - Among Us **2026.9.29(v19・64bit)** 以降
-- TownOfHost-KR **2.7.4**
+- TownOfHost-KR **2.7.5**
 
 ホストが導入すれば動きます(参加者は Mod なしでも参加できる作りです。TownOfHost-KR では未確認)。
 
@@ -203,6 +203,7 @@ dotnet build -c Release -p:AmongUs="Among Us のフォルダ"
   - Town of Us(ベテラン、霊媒師、トランスポーター、アムネジアック)、The Other Roles(霊媒師、ボマー、カモフラージャー)、Goose Goose Duck(ペリカン)の役職を参考にした(コードは新しく作ったもの)
   - [Endless Host Roles](https://github.com/Gurge44/EndlessHostRoles) — ペットの自動付与は、TownOfHost-Pko がこちらを参考にしたものを移植しています
 - **機能の提案**: TOHL — 開始直後に全員を止めて役職を大きく表示する機能
+- **表示方式の参考**: [TownOfHost_L](https://github.com/haru03741-glitch/TownOfHost_L)(GPL-3.0)— MOD の無い人の画面を黒くして役職を出す方法
 - **制作**: かるわか
 - **開発の補助**: AI(Claude Code)で作成
 
