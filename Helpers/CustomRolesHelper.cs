@@ -155,5 +155,6 @@ namespace TownOfHost
         BloodKnight, // [TOH-KR]
         Werewolf, // [TOH-KR]
         Poisoner, // [TOH-KR]
+        Pavlov, // [TOH-KR]
     }
 }

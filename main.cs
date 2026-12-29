@@ -51,7 +51,7 @@ namespace TownOfHost
         // ==========
         //Sorry for many Japanese comments.
         public const string PluginGuid = "com.karuwaka.townofhost-kr";
-        public const string PluginVersion = "2.7.12";
+        public const string PluginVersion = "2.7.13";
         // 設定・BANリストなどの保存先。本家(TOH_DATA)や旧フォーク(TOHP_DATA)と混ざらないように分ける
         public const string DataDirectory = "./TOHKR_DATA";
         // サポートされている最低のAmongUsバージョン
@@ -302,6 +302,9 @@ namespace TownOfHost
         Werewolf = CustomRoles.Werewolf, // [TOH-KR]
         Poisoner = CustomRoles.Poisoner, // [TOH-KR]
         Vector = CustomRoles.Vector, // [TOH-KR]
+        LoversBreaker = CustomRoles.LoversBreaker, // [TOH-KR]
+        Sauner = CustomRoles.Sauner, // [TOH-KR]
+        PavlovsDog = CustomRoles.PavlovsDog, // [TOH-KR]
         Akujo = CustomRoles.Akujo, // [TOH-KR]
         ThreeLittlePigs = CustomRoles.ThreeLittlePigs, // [TOH-KR]
         Spelunker = CustomRoles.Spelunker, // [TOH-KR]

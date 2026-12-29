@@ -120,6 +120,8 @@ public static class CustomRoleManager
     public static void OnMurderPlayer(PlayerControl appearanceKiller, PlayerControl appearanceTarget)
     {
         TownOfHost.Modules.PhantomButton.OnKill(appearanceKiller);
+        // [TOH-KR] 死んでいる人の死体を増やす(オーバーキラー)時は、役職の処理をもう一度しない
+        if (PlayerState.GetByPlayerId(appearanceTarget.PlayerId).IsDead) return;
         //MurderInfoの取得
         if (CheckMurderInfos.TryGetValue(appearanceKiller.PlayerId, out var info))
         {
@@ -456,6 +458,23 @@ public enum CustomRoles
     Zombie, // [TOH-KR]
     Consigliere, // [TOH-KR]
     AlphaWolf, // [TOH-KR]
+    SideKiller, // [TOH-KR]
+    Ruler, // [TOH-KR]
+    ShiftActor, // [TOH-KR]
+    Doppelganger, // [TOH-KR]
+    EvilSeer, // [TOH-KR]
+    EvilMoving, // [TOH-KR]
+    EvilDoorr, // [TOH-KR]
+    Matryoshka, // [TOH-KR]
+    Magaziner, // [TOH-KR]
+    OverKiller, // [TOH-KR]
+    Pusher, // [TOH-KR]
+    Rocket, // [TOH-KR]
+    Kunoichi, // [TOH-KR]
+    TriggerHappy, // [TOH-KR]
+    Banshee, // [TOH-KR]
+    Conjurer, // [TOH-KR]
+    DimensionWalker, // [TOH-KR]
     Eraser, // [TOH-KR]
     Ninja, // [TOH-KR]
     YoYo, // [TOH-KR]
@@ -473,6 +492,9 @@ public enum CustomRoles
     MadStar,
     Fanatic, // [TOH-KR]
     BlackCat, // [TOH-KR]
+    BlackSanta, // [TOH-KR]
+    MadRaccoon, // [TOH-KR]
+    MadKiller, // [TOH-KR]
     Worshiper, // [TOH-KR]
     MadJester, // [TOH-KR]
     //Crewmate(Vanilla)
@@ -553,6 +575,16 @@ public enum CustomRoles
     Elder, // [TOH-KR]
     Cursed, // [TOH-KR]
     Wolfish, // [TOH-KR]
+    Moving, // [TOH-KR]
+    Doorr, // [TOH-KR]
+    ToiletFan, // [TOH-KR]
+    Pteranodon, // [TOH-KR]
+    VentTrapper, // [TOH-KR]
+    SilverBullet, // [TOH-KR]
+    Santa, // [TOH-KR]
+    SatsumaAndImo, // [TOH-KR]
+    BestFalseCharge, // [TOH-KR]
+    Datahacker, // [TOH-KR]
     TimeMaster, // [TOH-KR]
     Hacker, // [TOH-KR]
     Portalmaker, // [TOH-KR]
@@ -611,6 +643,12 @@ public enum CustomRoles
     Werewolf, // [TOH-KR]
     Poisoner, // [TOH-KR]
     Vector, // [TOH-KR]
+    JackalFriends, // [TOH-KR]
+    Sidekick, // [TOH-KR]
+    PavlovsOwner, // [TOH-KR]
+    PavlovsDog, // [TOH-KR]
+    LoversBreaker, // [TOH-KR]
+    Sauner, // [TOH-KR]
     Thief, // [TOH-KR]
     Akujo, // [TOH-KR]
     Truelover, // [TOH-KR]

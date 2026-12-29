@@ -699,6 +699,9 @@ namespace TownOfHost
                 if (Options.CurrentGameMode == CustomGameMode.HideAndSeek && Options.IgnoreVent.GetBool())
                     __instance.RpcBootFromVent(id);
 
+                Roles.Crewmate.VentTrapper.OnVent(user, id); // [TOH-KR] 罠と使用記録
+                Roles.Crewmate.SilverBullet.OnVent(user, id);
+
                 if (Roles.Impostor.Consort.IsBlocked(user.PlayerId) || // [TOH-KR] 妨害中はベントに入れない
                     (!user.Is(CustomRoles.SecurityGuard) && Roles.Crewmate.SecurityGuard.IsSealed(id)) || // [TOH-KR] ふさがれたベント
                     (!user.GetRoleClass()?.OnEnterVent(__instance, id) ?? false) ||

@@ -58,10 +58,24 @@ namespace TownOfHost
                         break;
                     case CustomWinner.Jackal:
                         JackalStar.AddWinnersOnJackalWin();
+                        // [TOH-KR] サイドキックとジャッカルフレンズ(タスク勝利などの経路でも一緒に勝つ)
+                        Main.AllPlayerControls.Where(pc => pc.Is(CustomRoles.Sidekick) || pc.Is(CustomRoles.JackalFriends))
+                            .Do(pc => CustomWinnerHolder.WinnerIds.Add(pc.PlayerId));
                         break;
                 }
                 if (CustomWinnerHolder.WinnerTeam is not CustomWinner.Draw and not CustomWinner.None)
                 {
+                    // [TOH-KR] パブロフの飼い主は犬と一緒に勝つ。さつまいもは今の陣営で勝ち負けが決まる
+                    foreach (var pc in Main.AllPlayerControls)
+                    {
+                        if (CustomWinnerHolder.WinnerTeam == CustomWinner.PavlovsDog && pc.Is(CustomRoles.PavlovsOwner))
+                            CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
+                        if (pc.GetRoleClass() is Roles.Crewmate.SatsumaAndImo { IsMad: true })
+                        {
+                            if (CustomWinnerHolder.WinnerTeam == CustomWinner.Impostor) CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
+                            else CustomWinnerHolder.WinnerIds.Remove(pc.PlayerId);
+                        }
+                    }
                     if (Main.LoversPlayers.Count > 0 && Main.LoversPlayers.ToArray().All(p => p.IsAlive()) && !reason.Equals(GameOverReason.CrewmatesByTask))
                     {
                         CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Lovers);
@@ -278,6 +292,7 @@ namespace TownOfHost
                     (CountTypes.BloodKnight, CustomWinner.BloodKnight, CustomRoles.BloodKnight),
                     (CountTypes.Werewolf, CustomWinner.Werewolf, CustomRoles.Werewolf),
                     (CountTypes.Poisoner, CustomWinner.Poisoner, CustomRoles.Poisoner),
+                    (CountTypes.Pavlov, CustomWinner.PavlovsDog, CustomRoles.PavlovsDog),
                 }.Select(x => (count: Utils.AlivePlayersCount(x.Item1), winner: x.Item2, role: x.Item3)).Where(x => x.count > 0).ToArray();
                 int Solo = solos.Sum(x => x.count);
 
@@ -302,6 +317,8 @@ namespace TownOfHost
                     CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Jackal);
                     CustomWinnerHolder.WinnerRoles.Add(CustomRoles.Jackal);
                     CustomWinnerHolder.WinnerRoles.Add(CustomRoles.JackalWaveCannon); // [TOH-KR]
+                    CustomWinnerHolder.WinnerRoles.Add(CustomRoles.Sidekick);
+                    CustomWinnerHolder.WinnerRoles.Add(CustomRoles.JackalFriends);
                 }
                 else if (Imp == 0 && Jackal == 0 && Solo == 0 && Crew <= Pelican) //ペリカン勝利
                 {
