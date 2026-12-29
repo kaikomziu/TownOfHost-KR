@@ -297,6 +297,8 @@ namespace TownOfHost
         Vulture = CustomRoles.Vulture,
         Gambler = CustomRoles.Gambler,
         Pelican = CustomRoles.Pelican,
+        God = CustomRoles.God,
+        Tuna = CustomRoles.Tuna,
     }
     /*public enum CustomRoles : byte
     {

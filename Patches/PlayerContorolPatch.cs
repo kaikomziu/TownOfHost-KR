@@ -381,6 +381,9 @@ namespace TownOfHost
             // [TOH-KR] 飲み込まれている人は通報もボタンも使えない
             if (Roles.Neutral.Pelican.IsSwallowed(__instance.PlayerId)) return false;
 
+            // [TOH-KR] 神は通報・緊急ボタンを使えない(設定)
+            if (Roles.Neutral.God.BlockReport(__instance, target)) return false;
+
             // [TOH-KR] ヴァルチャーは通報の代わりに食べる。食べられた死体は通報できない
             if (target != null && Roles.Neutral.Vulture.BlockReport(__instance, target)) return false;
             // [TOH-KR] アムネジアックは通報の代わりに役職を引き継ぐ

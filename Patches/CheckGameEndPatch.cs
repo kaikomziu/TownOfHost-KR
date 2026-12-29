@@ -66,6 +66,26 @@ namespace TownOfHost
                             .Where(p => p.Is(CustomRoles.Lovers) && p.IsAlive())
                             .Do(p => CustomWinnerHolder.WinnerIds.Add(p.PlayerId));
                     }
+                    // [TOH-KR] マグロの単独勝利(設定が ON の時)
+                    foreach (var pc in Main.AllPlayerControls)
+                    {
+                        if (pc.GetRoleClass() is Roles.Neutral.Tuna tuna && tuna.IsSoloWinner())
+                        {
+                            if (CustomWinnerHolder.WinnerTeam != CustomWinner.Tuna)
+                                CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Tuna);
+                            CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
+                        }
+                    }
+                    // [TOH-KR] 神は生き残っていれば勝利を横取りする
+                    foreach (var pc in Main.AllPlayerControls)
+                    {
+                        if (pc.GetRoleClass() is Roles.Neutral.God god && god.CanSteal())
+                        {
+                            if (CustomWinnerHolder.WinnerTeam != CustomWinner.God)
+                                CustomWinnerHolder.ResetAndSetWinner(CustomWinner.God);
+                            CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
+                        }
+                    }
                     //追加勝利陣営
                     foreach (var pc in Main.AllPlayerControls)
                     {

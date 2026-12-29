@@ -28,6 +28,8 @@ namespace TownOfHost
             Main.SKMadmateNowCount = 0;
 
             Main.AfterMeetingDeathPlayers = new();
+            Main.LoversPlayers.Clear(); // [TOH-KR] 前の試合のリア充を残さない
+            Main.isLoversDead = false;
             Main.clientIdList = new();
 
             Main.CheckShapeshift = new();

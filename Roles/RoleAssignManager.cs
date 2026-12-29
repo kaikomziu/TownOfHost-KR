@@ -359,6 +359,8 @@ namespace TownOfHost.Roles
                 CustomRoles.Lovers => new CustomRoles[2] { CustomRoles.Lovers, CustomRoles.Lovers },
                 _ => new CustomRoles[1] { role },
             };
+        /// <summary>[TOH-KR] ゲームの途中で付いた役職を、出ている役職として数える(キューピットのリア充)</summary>
+        public static void AddAssigned(CustomRoles role) => AssignRoleList.Add(role);
         public static bool IsPresent(this CustomRoles role) => AssignRoleList.Any(x => x == role);
         public static int GetRealCount(this CustomRoles role) => AssignRoleList.Count(x => x == role);
     }

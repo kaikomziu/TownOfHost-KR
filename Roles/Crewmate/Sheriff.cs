@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Hazel;
 using UnityEngine;
@@ -120,6 +120,8 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
         ShotLimit = ShotLimitOpt.GetInt();
         Logger.Info($"{Utils.GetPlayerById(playerId)?.GetNameWithRole()} : 残り{ShotLimit}発", "Sheriff");
     }
+    /// <summary>[TOH-KR] 村長が任命したときに、残りの弾数を送り直す</summary>
+    public void SyncShotLimit() => SendRPC();
     private void SendRPC()
     {
         using var sender = CreateSender();

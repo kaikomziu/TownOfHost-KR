@@ -403,6 +403,9 @@ public enum CustomRoles
     Camouflager,
     Samurai, // [TOH-KR] 侍
     WaveCannon, // [TOH-KR] 波動砲
+    EvilNekomata, // [TOH-KR]
+    EvilGambler, // [TOH-KR]
+    DoubleKiller, // [TOH-KR]
     //Madmate
     MadGuardian,
     Madmate,
@@ -449,6 +452,10 @@ public enum CustomRoles
     Collector,
     Postman,
     Transporter,
+    NiceNekomata, // [TOH-KR]
+    Chief, // [TOH-KR]
+    Bakery, // [TOH-KR]
+    NiceTeleporter, // [TOH-KR]
     //Neutral
     Arsonist,
     Egoist,
@@ -467,6 +474,9 @@ public enum CustomRoles
     JackalStar,
     Bookmaker,
     DarkUdon,
+    God, // [TOH-KR]
+    Tuna, // [TOH-KR]
+    Cupid, // [TOH-KR]
     //HideAndSeek
     HASFox,
     HASTroll,
