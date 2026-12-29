@@ -7,6 +7,9 @@
     <Authors>tukasa0001(EmptyBottle), integral0131</Authors>
     <langVersion>preview</langVersion>
     <NoWarn>MSB3246</NoWarn>
+  <!-- [TOH-KR] 配布する DLL に、ビルドした PC のパス(ユーザー名)が残らないようにする -->
+  <PathMap>$(MSBuildProjectDirectory)=/_/</PathMap>
+  <DebugType>none</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
