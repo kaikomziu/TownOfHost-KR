@@ -43,6 +43,11 @@ public static class MeetingHudPatch
                 __instance.RpcClearVote(voter.PlayerId);
                 return false;
             }
+            if (Roles.AddOns.SnrAddons.OnSelectVote(voter, voted))
+            {
+                __instance.RpcClearVote(voter.PlayerId);
+                return false;
+            }
             // [TOH-KR] 天秤にかかっている間は、その 2 人にしか投票できない
             if (Roles.Crewmate.Balance.Active && (voted == null || !Roles.Crewmate.Balance.IsTarget(voted.PlayerId)))
             {
@@ -106,6 +111,7 @@ public static class MeetingHudPatch
                 }
             }
             CustomRoleManager.AllActiveRoles.Values.Do(role => role.OnStartMeeting());
+            Roles.AddOns.SnrAddons.OnStartMeeting(); // [TOH-KR]
             if (Options.SyncButtonMode.GetBool())
             {
                 Utils.SendMessage(string.Format(GetString("Message.SyncButtonLeft"), Options.SyncedButtonCount.GetFloat() - Options.UsedButtonCount));

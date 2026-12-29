@@ -41,6 +41,8 @@ namespace TownOfHost.Roles.Impostor
         }
 
         static float KillDelay;
+        static OptionItem OptionCanMakeDependent; // [TOH-KR]
+        enum DependentOptionName { VampireCanMakeDependent }
 
         public bool CanBeLastImpostor { get; } = false;
         Dictionary<byte, float> BittenPlayers = new(14);
@@ -49,6 +51,7 @@ namespace TownOfHost.Roles.Impostor
         {
             OptionKillDelay = FloatOptionItem.Create(RoleInfo, 10, OptionName.VampireKillDelay, new(1f, 1000f, 1f), 10f, false)
                 .SetValueFormat(OptionFormat.Seconds);
+            OptionCanMakeDependent = BooleanOptionItem.Create(RoleInfo, 11, DependentOptionName.VampireCanMakeDependent, false, false);
         }
         public void OnCheckMurderAsKiller(MurderInfo info)
         {
@@ -120,6 +123,20 @@ namespace TownOfHost.Roles.Impostor
             {
                 Logger.Info($"Vampireに噛まれている{target.name}はすでに死んでいました。", "Vampire.KillBitten");
             }
+        }
+        private bool madeServant; // [TOH-KR]
+        public override void Add()
+        {
+            if (OptionCanMakeDependent.GetBool()) Patches.PetActionManager.Register(Player.PlayerId, MakeServant);
+        }
+        public override void OnDestroy() => Patches.PetActionManager.Unregister(Player.PlayerId);
+        private void MakeServant()
+        {
+            if (!AmongUsClient.Instance.AmHost || madeServant || GameStates.IsMeeting || !Player.IsAlive()) return;
+            var target = Modules.SnrTools.Nearest(Player, 1.8f, p => !p.Is(CustomRoleTypes.Impostor) && Modules.SnrTools.CanConvert(p));
+            if (target == null) return;
+            madeServant = true;
+            Modules.SnrTools.Convert(target, CustomRoles.VampireDependent);
         }
     }
 }

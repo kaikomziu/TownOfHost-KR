@@ -185,6 +185,7 @@ public static class CustomRoleManager
         if (GameStates.IsInTask)
         {
             player.GetRoleClass()?.OnFixedUpdate(player);
+            TownOfHost.Roles.AddOns.SnrAddons.OnFixedUpdate(player); // [TOH-KR] 幽霊役職とモディファイア
             //その他視点処理があれば実行
             foreach (var onFixedUpdate in OnFixedUpdateOthers)
             {
@@ -458,6 +459,7 @@ public enum CustomRoles
     Zombie, // [TOH-KR]
     Consigliere, // [TOH-KR]
     AlphaWolf, // [TOH-KR]
+    RocketLauncher, // [TOH-KR]
     SideKiller, // [TOH-KR]
     Ruler, // [TOH-KR]
     ShiftActor, // [TOH-KR]
@@ -492,6 +494,7 @@ public enum CustomRoles
     MadStar,
     Fanatic, // [TOH-KR]
     BlackCat, // [TOH-KR]
+    VampireDependent, // [TOH-KR]
     BlackSanta, // [TOH-KR]
     MadRaccoon, // [TOH-KR]
     MadKiller, // [TOH-KR]
@@ -643,6 +646,8 @@ public enum CustomRoles
     Werewolf, // [TOH-KR]
     Poisoner, // [TOH-KR]
     Vector, // [TOH-KR]
+    ShermansServant, // [TOH-KR]
+    SidekickWaveCannon, // [TOH-KR]
     JackalFriends, // [TOH-KR]
     Sidekick, // [TOH-KR]
     PavlovsOwner, // [TOH-KR]
@@ -669,6 +674,13 @@ public enum CustomRoles
     Lovers,
     Watcher,
     Workhorse,
+    ModifierHauntedWolf, // [TOH-KR]
+    ModifierSpelunker, // [TOH-KR]
+    ModifierGuesser, // [TOH-KR]
+    Cantera, // [TOH-KR]
+    GhostMechanic, // [TOH-KR]
+    Mirage, // [TOH-KR]
+    Revenant, // [TOH-KR]
 }
 public enum CustomRoleTypes
 {

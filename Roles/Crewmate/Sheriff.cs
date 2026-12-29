@@ -173,6 +173,7 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
     public override string GetProgressText(bool comms = false) => Utils.ColorString(CanUseKillButton() ? Color.yellow : Color.gray, $"({ShotLimit})");
     public static bool CanBeKilledBy(PlayerControl player)
     {
+        if (player.Is(CustomRoles.ModifierHauntedWolf)) return true; // [TOH-KR]
         var cRole = player.GetCustomRole();
 
         if (player.GetRoleClass() is SchrodingerCat schrodingerCat)

@@ -22,6 +22,8 @@ namespace TownOfHost
         {
             if (!AmongUsClient.Instance.AmHost) return false;
             Logger.Info("CheckProtect発生: " + __instance.GetNameWithRole() + "=>" + target.GetNameWithRole(), "CheckProtect");
+            // [TOH-KR] 幽霊役職は、守護のボタンを能力に使う
+            if (TownOfHost.Roles.AddOns.SnrAddons.OnProtect(__instance, target)) return false;
             if (__instance.Is(CustomRoles.Sheriff))
             {
                 if (__instance.Data.IsDead)

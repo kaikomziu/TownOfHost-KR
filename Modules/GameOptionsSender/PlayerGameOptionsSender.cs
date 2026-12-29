@@ -109,6 +109,7 @@ namespace TownOfHost.Modules
                         break;
                 }
             }
+            TownOfHost.Roles.AddOns.SnrAddons.ApplyGameOptions(player, opt); // [TOH-KR]
             if (Main.AllPlayerKillCooldown.TryGetValue(player.PlayerId, out var killCooldown))
             {
                 AURoleOptions.KillCooldown = Mathf.Max(0f, killCooldown);

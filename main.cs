@@ -214,6 +214,13 @@ namespace TownOfHost
                     {CustomRoles.Lovers, "#ff6be4"},
                     {CustomRoles.Watcher, "#800080"},
                     {CustomRoles.Workhorse, "#00ffff"},
+                    {CustomRoles.ModifierHauntedWolf, "#b35900"}, // [TOH-KR]
+                    {CustomRoles.ModifierSpelunker, "#b8860b"}, // [TOH-KR]
+                    {CustomRoles.ModifierGuesser, "#f5e663"}, // [TOH-KR]
+                    {CustomRoles.Cantera, "#ffd966"}, // [TOH-KR]
+                    {CustomRoles.GhostMechanic, "#8ecae6"}, // [TOH-KR]
+                    {CustomRoles.Mirage, "#c27ba0"}, // [TOH-KR]
+                    {CustomRoles.Revenant, "#cc0000"}, // [TOH-KR]
 
                     {CustomRoles.NotAssigned, "#ffffff"}
                 };

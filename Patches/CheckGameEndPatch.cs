@@ -59,7 +59,7 @@ namespace TownOfHost
                     case CustomWinner.Jackal:
                         JackalStar.AddWinnersOnJackalWin();
                         // [TOH-KR] サイドキックとジャッカルフレンズ(タスク勝利などの経路でも一緒に勝つ)
-                        Main.AllPlayerControls.Where(pc => pc.Is(CustomRoles.Sidekick) || pc.Is(CustomRoles.JackalFriends))
+                        Main.AllPlayerControls.Where(pc => pc.Is(CustomRoles.Sidekick) || pc.Is(CustomRoles.JackalFriends) || pc.Is(CustomRoles.SidekickWaveCannon))
                             .Do(pc => CustomWinnerHolder.WinnerIds.Add(pc.PlayerId));
                         break;
                 }
@@ -134,6 +134,10 @@ namespace TownOfHost
                             Steal(CustomWinner.Akujo, pc.PlayerId);
                             CustomWinnerHolder.WinnerIds.Add(akujo.HonmeiId);
                         }
+                    // [TOH-KR] 式神は陰陽師と一緒に勝つ
+                    if (CustomWinnerHolder.WinnerTeam == CustomWinner.OrientalShaman)
+                        foreach (var pc in Main.AllPlayerControls)
+                            if (pc.Is(CustomRoles.ShermansServant)) CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
                     //追加勝利陣営
                     foreach (var pc in Main.AllPlayerControls)
                     {
@@ -319,6 +323,7 @@ namespace TownOfHost
                     CustomWinnerHolder.WinnerRoles.Add(CustomRoles.JackalWaveCannon); // [TOH-KR]
                     CustomWinnerHolder.WinnerRoles.Add(CustomRoles.Sidekick);
                     CustomWinnerHolder.WinnerRoles.Add(CustomRoles.JackalFriends);
+                    CustomWinnerHolder.WinnerRoles.Add(CustomRoles.SidekickWaveCannon);
                 }
                 else if (Imp == 0 && Jackal == 0 && Solo == 0 && Crew <= Pelican) //ペリカン勝利
                 {

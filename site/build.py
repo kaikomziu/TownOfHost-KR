@@ -31,6 +31,8 @@ for path in sorted(glob.glob(os.path.join(root, 'Roles', '**', '*.cs'), recursiv
 
 roles += [('Lovers', 'Addon', '#ff6be4'), ('LastImpostor', 'Addon', '#ff1919'),
           ('Watcher', 'Addon', '#800080'), ('Workhorse', 'Addon', '#00ffff'),
+          ('ModifierHauntedWolf', 'Addon', '#b35900'), ('ModifierSpelunker', 'Addon', '#b8860b'), ('ModifierGuesser', 'Addon', '#f5e663'),
+          ('Cantera', 'Addon', '#ffd966'), ('GhostMechanic', 'Addon', '#8ecae6'), ('Mirage', 'Addon', '#c27ba0'), ('Revenant', 'Addon', '#cc0000'),
           ('HASFox', 'HideAndSeek', '#e478ff'), ('HASTroll', 'HideAndSeek', '#00ff00')]
 
 data = []

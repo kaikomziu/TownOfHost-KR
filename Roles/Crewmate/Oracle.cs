@@ -49,7 +49,7 @@ public sealed class Oracle : RoleBase
         if (target == null) return result;
         usedThisMeeting = true;
         remaining--;
-        var team = target.Is(CustomRoles.Wolfish) ? GetString("Impostor")
+        var team = target.Is(CustomRoles.Wolfish) || target.Is(CustomRoles.ModifierHauntedWolf) ? GetString("Impostor")
             : target.Is(CustomRoles.AlphaWolf) ? GetString("Crewmate")
             : target.GetCustomRole().IsImpostorTeam() ? GetString("Impostor")
             : target.Is(CustomRoleTypes.Neutral) ? GetString("Neutral") : GetString("Crewmate");

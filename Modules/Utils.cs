@@ -277,6 +277,14 @@ namespace TownOfHost
                         case CustomRoles.Watcher:
                             sb.Append(Watcher.SubRoleMark);
                             break;
+                        case CustomRoles.ModifierSpelunker: // [TOH-KR]
+                        case CustomRoles.ModifierGuesser:
+                        case CustomRoles.Cantera:
+                        case CustomRoles.GhostMechanic:
+                        case CustomRoles.Mirage:
+                        case CustomRoles.Revenant:
+                            sb.Append(ColorString(GetRoleColor(subRole), GetString($"{subRole}Mark")));
+                            break;
                     }
                 }
             }
@@ -711,7 +719,7 @@ namespace TownOfHost
             }
             SendMessage(EndGamePatch.KillLog, PlayerId, removeTags: false);
         }
-        public static string GetSubRolesText(byte id, bool disableColor = false)
+        public static string GetSubRolesText(byte id, bool disableColor = false, bool hideSecret = false)
         {
             var SubRoles = PlayerState.GetByPlayerId(id).SubRoles;
             if (SubRoles.Count == 0) return "";
@@ -720,6 +728,7 @@ namespace TownOfHost
             {
                 if (role is CustomRoles.NotAssigned or
                             CustomRoles.LastImpostor) continue;
+                if (hideSecret && role == CustomRoles.ModifierHauntedWolf) continue; // [TOH-KR]
 
                 var RoleText = disableColor ? GetRoleName(role) : ColorString(GetRoleColor(role), GetRoleName(role));
                 sb.Append($"{ColorString(Color.white, " + ")}{RoleText}");
@@ -912,6 +921,7 @@ namespace TownOfHost
                     || seerRole is Roles.Neutral.God or Roles.Neutral.Cupid or Roles.Crewmate.Chief or Roles.Neutral.Immoralist // [TOH-KR] 相手の名前に役職やマークを出す
                     || seerRole is IShowsTargetMarks // [TOH-KR] 相手の名前にマークを出す役職
                     || (CustomRoles.Marshall.IsPresent() && seer.Is(CustomRoleTypes.Crewmate)) // [TOH-KR] マーシャルの★
+                    || seer.Is(CustomRoles.ModifierGuesser) // [TOH-KR]
                     || Witch.IsSpelled()
                     || seer.Is(CustomRoles.Executioner)
                     || seer.Is(CustomRoles.Doctor) //seerがドクター

@@ -56,7 +56,7 @@ public static class Guesser
         if (!AmongUsClient.Instance.AmHost) return;
         args = args.Where(a => a != "").ToArray();
 
-        if (player.GetRoleClass() is not IGuesser guesser) { Reply(player, "あなたはゲッサーではありません"); return; }
+        if ((player.GetRoleClass() as IGuesser ?? Roles.AddOns.SnrAddons.GetGuesser(player)) is not IGuesser guesser) { Reply(player, "あなたはゲッサーではありません"); return; }
         if (!GameStates.IsInGame || !GameStates.IsMeeting || MeetingVoteManager.Instance == null) { Reply(player, "会議中にだけ使えます"); return; }
         if (!player.IsAlive()) { Reply(player, "死んでいるので使えません"); return; }
         if (args.Length < 3) { Reply(player, Usage(guesser)); return; }

@@ -62,7 +62,7 @@ public sealed class RepairEngineer : RoleBase
         Utils.NotifyRoles(SpecifySeer: Player);
         return false;
     }
-    private static bool Repair()
+    public static bool Repair()
     {
         var ship = ShipStatus.Instance;
         if (!RoleTools.IsSabotaged()) return false;

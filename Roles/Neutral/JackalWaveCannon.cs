@@ -47,6 +47,8 @@ public sealed class JackalWaveCannon : RoleBase, IKiller, IUsePhantomButton, ISc
 
     public SchrodingerCat.TeamType SchrodingerCatChangeTo => SchrodingerCat.TeamType.Jackal;
 
+    private static OptionItem OptionCanSidekick; // [TOH-KR]
+    private enum SidekickOptionName { JackalCanSidekick }
     private static void SetupOptionItem()
     {
         OptionKillCooldown = FloatOptionItem.Create(RoleInfo, 10, GeneralOption.KillCooldown, new(2.5f, 180f, 2.5f), 30f, false)
@@ -59,6 +61,7 @@ public sealed class JackalWaveCannon : RoleBase, IKiller, IUsePhantomButton, ISc
         OptionCanVent = BooleanOptionItem.Create(RoleInfo, 14, GeneralOption.CanVent, true, false);
         OptionCanSabotage = BooleanOptionItem.Create(RoleInfo, 15, GeneralOption.CanUseSabotage, false, false);
         OptionImpostorVision = BooleanOptionItem.Create(RoleInfo, 16, GeneralOption.ImpostorVision, true, false);
+        OptionCanSidekick = BooleanOptionItem.Create(RoleInfo, 17, SidekickOptionName.JackalCanSidekick, false, false);
     }
 
     public float CalculateKillCooldown() => OptionKillCooldown.GetFloat();
@@ -95,4 +98,18 @@ public sealed class JackalWaveCannon : RoleBase, IKiller, IUsePhantomButton, ISc
     public override void OnReportDeadBody(PlayerControl reporter, NetworkedPlayerInfo target) => beam.Cancel();
     public override void OnStartMeeting() => beam.Cancel();
     public override string GetAbilityButtonText() => GetString("WaveCannonButton");
+    private bool madeServant; // [TOH-KR]
+    public override void Add()
+    {
+        if (OptionCanSidekick.GetBool()) Patches.PetActionManager.Register(Player.PlayerId, MakeServant);
+    }
+    public override void OnDestroy() => Patches.PetActionManager.Unregister(Player.PlayerId);
+    private void MakeServant()
+    {
+        if (!AmongUsClient.Instance.AmHost || madeServant || GameStates.IsMeeting || !Player.IsAlive()) return;
+        var target = Modules.SnrTools.Nearest(Player, 1.8f, p => !p.Is(CustomRoles.Jackal) && Modules.SnrTools.CanConvert(p));
+        if (target == null) return;
+        madeServant = true;
+        Modules.SnrTools.Convert(target, CustomRoles.SidekickWaveCannon);
+    }
 }
