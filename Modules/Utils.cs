@@ -1018,8 +1018,10 @@ namespace TownOfHost
         }
         public static void AfterMeetingTasks()
         {
-            foreach (var roleClass in CustomRoleManager.AllActiveRoles.Values)
-                roleClass.AfterMeetingTasks();
+            // [TOH-KR] モイラのように、ここで役職を入れ替える役職があるので、一覧の写しを回す
+            foreach (var roleClass in CustomRoleManager.AllActiveRoles.Values.ToArray())
+                if (CustomRoleManager.AllActiveRoles.ContainsValue(roleClass)) // 入れ替えで消えた役職は呼ばない
+                    roleClass.AfterMeetingTasks();
             if (Options.AirShipVariableElectrical.GetBool())
                 AirShipElectricalDoors.Initialize();
             DoorsReset.ResetDoors();
