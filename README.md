@@ -331,6 +331,7 @@ dotnet build -c Release -p:AmongUs="Among Us のフォルダ"
   - [TownOfHost_L](https://github.com/haru03741-glitch/TownOfHost_L)(GPL-3.0、元は Town Of Host-K・TOH-Y)— 妖狐、ハンター、おばかシェリフ、見送り人、会長、呪狼、時限爆弾魔、スカベンジャー、ワーカホリック、決闘者、トトカルチョ(仕様を参考に作り直し)
   - [TownOfHost-Fun](https://github.com/ToritenKabosu/TownOfHost-Fun)(GPL-3.0)— ウォーカー、雪だるま、君臨者、観察者、クイックキラー、リミッター、ノーティファー、バルーナー(仕様を参考に作り直し)
   - [Endless Host Roles](https://github.com/Gurge44/EndlessHostRoles)(GPL-3.0)— ボディガード、メディック、モナーク、爆破解体者、マイナー、エスケーピスト、神風、傭兵、弁護士、スペクター、神託者、エクスプレス、ナイトメア、召喚士、スイフトクロー、ツイスター、誘拐犯、コンソート、ジャガーノート、追跡者、セーフガード、ガーディアン、トランスミッター、オートクラット、エレクトリック、ラビット、インサイト、マーシャル、千里眼、感知者、平和主義者、モグラ、自警団員、クルセイダー、副官、グリーディ、アロガンス、ディスパーサー、エコー、フリーザー、インヒビター、サボター、ネメシス、キリングマシン、ヴィンディケーター、ゾンビ、コンシリエーレ、マーベリック、ブラッドナイト、人狼、毒使い、ベクター(仕様を参考に作り直し)
+  - [TheOtherRoles](https://github.com/TheOtherRolesAU/TheOtherRoles)・[TheOtherRoles-GM](https://github.com/yukinogatari/TheOtherRoles-GM)(GPL-3.0)— 時の番人、ハッカー、ポータル職人、警備員、修理屋、スパイ、短距離走者、記憶消し、忍者、ヨーヨー使い、盗賊、悪女(仕様を参考に作り直し)
   - Town of Us(ベテラン、霊媒師、トランスポーター、アムネジアック)、The Other Roles(霊媒師、ボマー、カモフラージャー)、Goose Goose Duck(ペリカン)の役職を参考にした(コードは新しく作ったもの)
   - [Endless Host Roles](https://github.com/Gurge44/EndlessHostRoles) — ペットの自動付与は、TownOfHost-Pko がこちらを参考にしたものを移植しています
 - **機能の提案**: TOHL — 開始直後に全員を止めて役職を大きく表示する機能
