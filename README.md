@@ -1,7 +1,7 @@
-# TownOfHost-J(TownOfHost 非公式フォーク)
+# TownOfHost-KR(TownOfHost 非公式フォーク)
 
 > [!IMPORTANT]
-> **TownOfHost-J は [TownOfHost](https://github.com/tukasa0001/TownOfHost)(TOH)の非公式フォークです。**
+> **TownOfHost-KR は [TownOfHost](https://github.com/tukasa0001/TownOfHost)(TOH)の非公式フォークです。**
 > - フォーク元: https://github.com/tukasa0001/TownOfHost(5.1.14)
 > - TOH の開発者、Innersloth、移植元の TownOfHost-Pko / SuperNewRoles の開発者とは関係ありません。
 > - このフォークの不具合を、TOH や TOH-Pko などに報告しないでください。かるわかに伝えてください。
@@ -16,9 +16,9 @@
 ## 対応バージョン
 
 - Among Us **2026.9.29(v19・64bit)** 以降
-- TownOfHost-J **2.0.0**
+- TownOfHost-KR **2.0.0**
 
-ホストが導入すれば動きます(参加者は Mod なしでも参加できる作りです。TownOfHost-J では未確認)。
+ホストが導入すれば動きます(参加者は Mod なしでも参加できる作りです。TownOfHost-KR では未確認)。
 
 ## 守ってほしいこと
 
@@ -28,10 +28,10 @@
 
 ## 本家 TOH と違うところ
 
-- 名前は TownOfHost-J、色は `#ff8c00`
+- 名前は TownOfHost-KR、色は `#ff8c00`
 - 公開ルーム不可、Discord ボタンなし、自動アップデート無効
-- ForkId は `TownOfHost-J`、GUID は `com.karuwaka.townofhost-j`
-- 設定などの保存先は `TOHJ_DATA` フォルダ(本家の `TOH_DATA` とは別)
+- ForkId は `TownOfHost-KR`、GUID は `com.karuwaka.townofhost-kr`
+- 設定などの保存先は `TOHKR_DATA` フォルダ(本家の `TOH_DATA` とは別)
 - v19 の新役職 Judge / SpiritGuide は未対応のため無効
 - アサインモードに「人数指定」を追加。役職の人数を「最小・最大」ではなく 1 つの数で決めます。インポスター役職の合計は、バニラ設定のインポスター人数と同じにします
 - `/cmd` でコマンド一覧を表示
@@ -39,14 +39,14 @@
 - 設定「自動でペットを付与する」(初期値オン)。ペットを撫でて能力を使う役職にペットが無いとき、自動で付けます
 - 追加役職 21 個(下の表)
 
-本家と同じ機能・役職・コマンド・ホットキーは [TOH の README](https://github.com/tukasa0001/TownOfHost#readme) を見てください。テンプレートなどのファイルの場所は `TOH_DATA` を `TOHJ_DATA` と読み替えてください。
+本家と同じ機能・役職・コマンド・ホットキーは [TOH の README](https://github.com/tukasa0001/TownOfHost#readme) を見てください。テンプレートなどのファイルの場所は `TOH_DATA` を `TOHKR_DATA` と読み替えてください。
 
 ## 画面
 
 ゲーム内での見た目と操作は未確認です。
 
 - ロビーの設定メニューで「TOH 設定」を押すと専用の画面が開きます。左で分類、中央で役職を選び、右の「<」「>」で値を変えます(Shift を押しながらで 5 ずつ)。一覧はマウスホイールで送ります
-- タイトル画面は TownOfHost-J のロゴにしています
+- タイトル画面は TownOfHost-KR のロゴにしています
 - 画面の構成は SuperNewRoles を参考にしました。画像とコードは新しく作ったものです
 
 ## 追加役職

@@ -17,7 +17,7 @@ namespace TownOfHost.Roles
             private Func<int> min;
             public int Max => AssignMode == AssignAlgorithm.Exact ? exact() : max();
             private Func<int> max;
-            // [TOH-J] 人数指定モード用の確定人数(TownOfHost-Pko 非公式フォークから移植)
+            // [TOH-KR] 人数指定モード用の確定人数(TownOfHost-Pko 非公式フォークから移植)
             private Func<int> exact;
 
             private RandomAssignOptions(int id, OptionItem parent, CustomRoleTypes roleTypes, int maxCount)
@@ -57,7 +57,7 @@ namespace TownOfHost.Roles
         {
             Fixed,
             Random,
-            // [TOH-J] 陣営ごとに人数を確定で決める(中身は「最小=最大」のランダム)
+            // [TOH-KR] 陣営ごとに人数を確定で決める(中身は「最小=最大」のランダム)
             Exact
         }
         private static readonly string[] AssignModeSelections =

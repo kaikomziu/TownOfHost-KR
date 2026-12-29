@@ -150,7 +150,7 @@ namespace TownOfHost
                 logoTransform.localScale *= 1.2f;
                 TohLogo.sprite = Utils.LoadSprite("TownOfHost.Resources.TownOfHost-Logo.png", 300f);
 
-                // [TOH-J] ロゴとボタンの後ろに敷く板。ロゴの子なので、ロゴと一緒に表示・非表示になる
+                // [TOH-KR] ロゴとボタンの後ろに敷く板。ロゴの子なので、ロゴと一緒に表示・非表示になる
                 // 並び順はロゴやボタンと同じ 0 にして、奥行き(z)で後ろに置く
                 UiKit.Box(logoTransform, "TitlePanel", new Vector3(0f, -0.75f, 0.5f), new Vector2(5.4f, 3f), new Color(0.07f, 0.07f, 0.09f, 0.72f), 0);
                 UiKit.Box(logoTransform, "TitlePanelLine", new Vector3(0f, 0.75f, 0.4f), new Vector2(5.1f, 0.07f), new Color(1f, 0.55f, 0f, 1f), 0);

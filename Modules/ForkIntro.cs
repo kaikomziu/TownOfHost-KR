@@ -1,6 +1,6 @@
 namespace TownOfHost
 {
-    // [TOH-J] 入室時とロビーに戻ったときのお知らせ(TownOfHost-Pko 非公式フォークから移植)
+    // [TOH-KR] 入室時とロビーに戻ったときのお知らせ(TownOfHost-Pko 非公式フォークから移植)
     public static class ForkIntro
     {
         public static string Title

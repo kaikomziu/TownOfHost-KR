@@ -18,20 +18,20 @@ using TownOfHost.Modules;
 [assembly: AssemblyInformationalVersionAttribute(TownOfHost.Main.PluginVersion)]
 namespace TownOfHost
 {
-    [BepInPlugin(PluginGuid, "TownOfHost-J", PluginVersion)]
+    [BepInPlugin(PluginGuid, "TownOfHost-KR", PluginVersion)]
     [BepInIncompatibility("jp.ykundesu.supernewroles")]
     [BepInProcess("Among Us.exe")]
     public class Main : BasePlugin
     {
         // == プログラム設定 / Program Config ==
         // modの名前 / Mod Name (Default: Town Of Host)
-        public static readonly string ModName = "TownOfHost-J";
+        public static readonly string ModName = "TownOfHost-KR";
         // modの色 / Mod Color (Default: #00bfff)
         public static readonly string ModColor = "#ff8c00";
         // 公開ルームを許可する / Allow Public Room (Default: true)
         public static readonly bool AllowPublicRoom = false;
         // フォークID / ForkId (Default: OriginalTOH)
-        public static readonly string ForkId = "TownOfHost-J";
+        public static readonly string ForkId = "TownOfHost-KR";
         // Discordボタンを表示するか / Show Discord Button (Default: true)
         public static readonly bool ShowDiscordButton = false;
         // Discordサーバーの招待リンク / Discord Server Invite URL (Default: https://discord.gg/W5ug6hXB9V)
@@ -50,10 +50,10 @@ namespace TownOfHost
 
         // ==========
         //Sorry for many Japanese comments.
-        public const string PluginGuid = "com.karuwaka.townofhost-j";
+        public const string PluginGuid = "com.karuwaka.townofhost-kr";
         public const string PluginVersion = "2.0.0";
         // 設定・BANリストなどの保存先。本家(TOH_DATA)や旧フォーク(TOHP_DATA)と混ざらないように分ける
-        public const string DataDirectory = "./TOHJ_DATA";
+        public const string DataDirectory = "./TOHKR_DATA";
         // サポートされている最低のAmongUsバージョン
         public static readonly string LowestSupportedVersion = "2026.9.29";
         // このバージョンのみで公開ルームを無効にする場合
@@ -151,7 +151,7 @@ namespace TownOfHost
             Instance = this;
 
             //Client Options
-            HideName = Config.Bind("Client Options", "Hide Game Code Name", "TownOfHost-J");
+            HideName = Config.Bind("Client Options", "Hide Game Code Name", "TownOfHost-KR");
             HideColor = Config.Bind("Client Options", "Hide Game Code Color", $"{ModColor}");
             ForceJapanese = Config.Bind("Client Options", "Force Japanese", false);
             JapaneseRoleName = Config.Bind("Client Options", "Japanese Role Name", true);

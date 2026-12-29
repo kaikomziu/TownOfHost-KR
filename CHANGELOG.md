@@ -1,16 +1,16 @@
 # 変更履歴
 
-## 2026-12-29 10:54 JST — v2.0.0(開発中・未公開。ベース: TownOfHost 5.1.14)
+## 2026-12-29 10:55 JST — v2.0.0(開発中・未公開。ベース: TownOfHost 5.1.14)
 
-TownOfHost-J の最初の版。前のフォーク Town Of Host-P-P(TownOfHost-Pko 非公式フォーク)の追加要素を、本家 TownOfHost を元に作り直した。**ビルドは確認済み、ゲーム内の動作は未確認。**
+TownOfHost-KR の最初の版。前のフォーク Town Of Host-P-P(TownOfHost-Pko 非公式フォーク)の追加要素を、本家 TownOfHost を元に作り直した。**ビルドは確認済み、ゲーム内の動作は未確認。**
 
 ### 対応
 - Among Us 2026.9.29(v19)に対応
 - v19 の新役職 Judge / SpiritGuide は無効化
 
 ### フォークの設定
-- 名前 TownOfHost-J、色 #ff8c00、公開ルーム不可、Discord ボタンなし、自動アップデート無効
-- ForkId `TownOfHost-J`、GUID `com.karuwaka.townofhost-j`、保存先 `TOHJ_DATA`
+- 名前 TownOfHost-KR、色 #ff8c00、公開ルーム不可、Discord ボタンなし、自動アップデート無効
+- ForkId `TownOfHost-KR`、GUID `com.karuwaka.townofhost-kr`、保存先 `TOHKR_DATA`
 - バージョン確認で、メジャー番号が 3 未満だと ForkId を読まない不具合を修正
 
 ### 追加

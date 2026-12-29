@@ -2,7 +2,7 @@ using System.Text;
 
 namespace TownOfHost
 {
-    // [TOH-J] 「/cmd」で表示するコマンド一覧(TownOfHost-Pko 非公式フォークの方式を移植)
+    // [TOH-KR] 「/cmd」で表示するコマンド一覧(TownOfHost-Pko 非公式フォークの方式を移植)
     // ※ChatCommandPatch.cs のコマンドを追加・変更・削除したら、ここも直すこと
     public static class CommandList
     {

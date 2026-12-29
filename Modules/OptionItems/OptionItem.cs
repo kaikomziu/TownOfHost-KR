@@ -146,7 +146,7 @@ namespace TownOfHost
         public OptionItem SetGameMode(CustomGameMode value) => Do(i => i.GameMode = value);
         public OptionItem SetHeader(bool value) => Do(i => i.IsHeader = value);
         public OptionItem SetHidden(bool value) => Do(i => i.IsHidden = value);
-        // [TOH-J] 条件を満たすときだけ表示する
+        // [TOH-KR] 条件を満たすときだけ表示する
         private Func<bool> _visibleWhen;
         public OptionItem SetVisibleWhen(Func<bool> condition) => Do(i => i._visibleWhen = condition);
         public bool IsVisibleByCondition => _visibleWhen?.Invoke() ?? true;
