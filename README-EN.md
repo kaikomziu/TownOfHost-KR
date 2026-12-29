@@ -5,3 +5,7 @@ TownOfHost-KR is an **unofficial fork** of [TownOfHost](https://github.com/tukas
 It is still in development and has not been tested in game. License: GPL-3.0.
 
 See [README.md](./README.md) (Japanese) for details and credits.
+
+---
+
+This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.

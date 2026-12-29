@@ -146,3 +146,7 @@ dotnet build -c Release -p:AmongUs="Among Us のフォルダ"
 本家のクレジットは [TOH の README](https://github.com/tukasa0001/TownOfHost#readme) を見てください。
 
 変更履歴は [CHANGELOG.md](./CHANGELOG.md) にあります。
+
+---
+
+This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.
