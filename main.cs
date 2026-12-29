@@ -298,6 +298,10 @@ namespace TownOfHost
         Gambler = CustomRoles.Gambler,
         Pelican = CustomRoles.Pelican,
         Juggernaut = CustomRoles.Juggernaut, // [TOH-KR]
+        BloodKnight = CustomRoles.BloodKnight, // [TOH-KR]
+        Werewolf = CustomRoles.Werewolf, // [TOH-KR]
+        Poisoner = CustomRoles.Poisoner, // [TOH-KR]
+        Vector = CustomRoles.Vector, // [TOH-KR]
         God = CustomRoles.God,
         Tuna = CustomRoles.Tuna,
         Hitman = CustomRoles.Hitman,

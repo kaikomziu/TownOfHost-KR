@@ -381,6 +381,9 @@ namespace TownOfHost
             // [TOH-KR] コンソートに妨害されている間は通報もボタンも使えない
             if (Roles.Impostor.Consort.IsBlocked(__instance.PlayerId)) return false;
 
+            // [TOH-KR] キリングマシンは通報も会議もできない
+            if (__instance.Is(CustomRoles.KillingMachine)) return false;
+
             // [TOH-KR] 飲み込まれている人は通報もボタンも使えない
             if (Roles.Neutral.Pelican.IsSwallowed(__instance.PlayerId)) return false;
 

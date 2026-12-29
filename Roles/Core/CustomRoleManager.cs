@@ -96,6 +96,8 @@ public static class CustomRoleManager
         //キル可能だった場合のみMurderPlayerに進む
         if (info.CanKill && info.DoKill)
         {
+            // [TOH-KR] クルセイダーの返り討ち
+            if (!info.IsSuicide && TownOfHost.Roles.Crewmate.Crusader.TryCounter(attemptKiller, attemptTarget)) return false;
             // [TOH-KR] ボディガードの身代わり
             if (TownOfHost.Roles.Crewmate.Bodyguard.TrySacrifice(info)) return false;
             //MurderPlayer用にinfoを保存
@@ -441,6 +443,18 @@ public enum CustomRoles
     Twister, // [TOH-KR]
     Kidnapper, // [TOH-KR]
     Consort, // [TOH-KR]
+    Greedy, // [TOH-KR]
+    Arrogance, // [TOH-KR]
+    Disperser, // [TOH-KR]
+    Echo, // [TOH-KR]
+    Freezer, // [TOH-KR]
+    Inhibitor, // [TOH-KR]
+    Saboteur, // [TOH-KR]
+    Nemesis, // [TOH-KR]
+    KillingMachine, // [TOH-KR]
+    Vindicator, // [TOH-KR]
+    Zombie, // [TOH-KR]
+    Consigliere, // [TOH-KR]
     //Madmate
     MadGuardian,
     Madmate,
@@ -511,6 +525,21 @@ public enum CustomRoles
     Express, // [TOH-KR]
     Nightmare, // [TOH-KR]
     Convener, // [TOH-KR]
+    Safeguard, // [TOH-KR]
+    Guardian, // [TOH-KR]
+    Transmitter, // [TOH-KR]
+    Autocrat, // [TOH-KR]
+    Electric, // [TOH-KR]
+    Rabbit, // [TOH-KR]
+    Insight, // [TOH-KR]
+    Marshall, // [TOH-KR]
+    Clairvoyant, // [TOH-KR]
+    Perceiver, // [TOH-KR]
+    Pacifist, // [TOH-KR]
+    Mole, // [TOH-KR]
+    Vigilante, // [TOH-KR]
+    Crusader, // [TOH-KR]
+    Deputy, // [TOH-KR]
     //Neutral
     Arsonist,
     Egoist,
@@ -544,6 +573,11 @@ public enum CustomRoles
     Specter, // [TOH-KR]
     Juggernaut, // [TOH-KR]
     Pursuer, // [TOH-KR]
+    Maverick, // [TOH-KR]
+    BloodKnight, // [TOH-KR]
+    Werewolf, // [TOH-KR]
+    Poisoner, // [TOH-KR]
+    Vector, // [TOH-KR]
     //HideAndSeek
     HASFox,
     HASTroll,

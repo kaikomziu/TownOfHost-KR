@@ -152,5 +152,8 @@ namespace TownOfHost
         Jackal,
         Pelican,
         Juggernaut, // [TOH-KR]
+        BloodKnight, // [TOH-KR]
+        Werewolf, // [TOH-KR]
+        Poisoner, // [TOH-KR]
     }
 }

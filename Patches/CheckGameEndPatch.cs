@@ -237,9 +237,17 @@ namespace TownOfHost
                 int Jackal = Utils.AlivePlayersCount(CountTypes.Jackal);
                 int Crew = Utils.AlivePlayersCount(CountTypes.Crew);
                 int Pelican = Utils.AlivePlayersCount(CountTypes.Pelican); // [TOH-KR]
-                int Jugg = Utils.AlivePlayersCount(CountTypes.Juggernaut); // [TOH-KR]
+                // [TOH-KR] 単独で勝つ殺人者の生存人数(生きている陣営が 1 つだけの時に勝てる)
+                var solos = new[]
+                {
+                    (CountTypes.Juggernaut, CustomWinner.Juggernaut, CustomRoles.Juggernaut),
+                    (CountTypes.BloodKnight, CustomWinner.BloodKnight, CustomRoles.BloodKnight),
+                    (CountTypes.Werewolf, CustomWinner.Werewolf, CustomRoles.Werewolf),
+                    (CountTypes.Poisoner, CustomWinner.Poisoner, CustomRoles.Poisoner),
+                }.Select(x => (count: Utils.AlivePlayersCount(x.Item1), winner: x.Item2, role: x.Item3)).Where(x => x.count > 0).ToArray();
+                int Solo = solos.Sum(x => x.count);
 
-                if (Imp == 0 && Crew == 0 && Jackal == 0 && Pelican == 0 && Jugg == 0) //全滅
+                if (Imp == 0 && Crew == 0 && Jackal == 0 && Pelican == 0 && Solo == 0) //全滅
                 {
                     reason = GameOverReason.ImpostorsByKill;
                     CustomWinnerHolder.ResetAndSetWinner(CustomWinner.None);
@@ -249,31 +257,31 @@ namespace TownOfHost
                     reason = GameOverReason.ImpostorsByKill;
                     CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Lovers);
                 }
-                else if (Jackal == 0 && Pelican == 0 && Jugg == 0 && Crew <= Imp) //インポスター勝利
+                else if (Jackal == 0 && Pelican == 0 && Solo == 0 && Crew <= Imp) //インポスター勝利
                 {
                     reason = GameOverReason.ImpostorsByKill;
                     CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Impostor);
                 }
-                else if (Imp == 0 && Pelican == 0 && Jugg == 0 && Crew <= Jackal) //ジャッカル勝利
+                else if (Imp == 0 && Pelican == 0 && Solo == 0 && Crew <= Jackal) //ジャッカル勝利
                 {
                     reason = GameOverReason.ImpostorsByKill;
                     CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Jackal);
                     CustomWinnerHolder.WinnerRoles.Add(CustomRoles.Jackal);
                     CustomWinnerHolder.WinnerRoles.Add(CustomRoles.JackalWaveCannon); // [TOH-KR]
                 }
-                else if (Imp == 0 && Jackal == 0 && Jugg == 0 && Crew <= Pelican) //ペリカン勝利
+                else if (Imp == 0 && Jackal == 0 && Solo == 0 && Crew <= Pelican) //ペリカン勝利
                 {
                     reason = GameOverReason.ImpostorsByKill;
                     CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Pelican);
                     CustomWinnerHolder.WinnerRoles.Add(CustomRoles.Pelican);
                 }
-                else if (Imp == 0 && Jackal == 0 && Pelican == 0 && Jugg > 0 && Crew <= Jugg) // [TOH-KR] ジャガーノート勝利
+                else if (Imp == 0 && Jackal == 0 && Pelican == 0 && solos.Length == 1 && Crew <= Solo) // [TOH-KR] 単独の殺人者の勝利
                 {
                     reason = GameOverReason.ImpostorsByKill;
-                    CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Juggernaut);
-                    CustomWinnerHolder.WinnerRoles.Add(CustomRoles.Juggernaut);
+                    CustomWinnerHolder.ResetAndSetWinner(solos[0].winner);
+                    CustomWinnerHolder.WinnerRoles.Add(solos[0].role);
                 }
-                else if (Jackal == 0 && Imp == 0 && Pelican == 0 && Jugg == 0) //クルー勝利
+                else if (Jackal == 0 && Imp == 0 && Pelican == 0 && Solo == 0) //クルー勝利
                 {
                     reason = GameOverReason.CrewmatesByVote;
                     CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Crewmate);
