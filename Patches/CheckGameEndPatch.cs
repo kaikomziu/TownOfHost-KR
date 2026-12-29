@@ -205,6 +205,7 @@ namespace TownOfHost
                     reason = GameOverReason.ImpostorsByKill;
                     CustomWinnerHolder.ResetAndSetWinner(CustomWinner.Jackal);
                     CustomWinnerHolder.WinnerRoles.Add(CustomRoles.Jackal);
+                    CustomWinnerHolder.WinnerRoles.Add(CustomRoles.JackalWaveCannon); // [TOH-KR]
                 }
                 else if (Imp == 0 && Jackal == 0 && Crew <= Pelican) //ペリカン勝利
                 {

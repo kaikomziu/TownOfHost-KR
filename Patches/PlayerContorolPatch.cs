@@ -587,6 +587,13 @@ namespace TownOfHost
                         Suffix.Clear();
                         target.cosmetics.nameText.text = StartReveal.TextFor(__instance);
                     }
+                    // [TOH-KR] 波動砲の見た目(ホストの画面)
+                    if (TownOfHost.Modules.WaveCannonBeam.NameFor(seer, target) is { } waveName)
+                    {
+                        RoleText.enabled = false;
+                        Suffix.Clear();
+                        target.cosmetics.nameText.text = waveName;
+                    }
 
                     if (Suffix.ToString() != "")
                     {

@@ -37,7 +37,7 @@ public static class ForkUtils
         var targetRole = target.GetCustomRole();
         if (role.IsImpostor() || role is CustomRoles.Egoist)
             return targetRole.IsImpostor() || targetRole is CustomRoles.Egoist;
-        if (role is CustomRoles.Jackal) return targetRole is CustomRoles.Jackal;
+        if (role is CustomRoles.Jackal or CustomRoles.JackalWaveCannon) return targetRole is CustomRoles.Jackal or CustomRoles.JackalWaveCannon;
         return false;
     }
 }

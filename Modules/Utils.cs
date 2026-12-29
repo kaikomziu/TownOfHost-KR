@@ -892,6 +892,7 @@ namespace TownOfHost
                     SelfName += SelfSuffix.ToString() == "" ? "" : "\r\n " + SelfSuffix.ToString();
                     if (!isForMeeting) SelfName += "\r\n";
 
+                    SelfName = WaveCannonBeam.NameFor(seer, seer) ?? SelfName; // [TOH-KR] 波動砲の見た目
                     SelfName = SelfName.Replace("color=", "");
                     //適用
                     //                    seer.RpcSetNamePrivate(SelfName, true, force: NoCache);
@@ -916,6 +917,7 @@ namespace TownOfHost
                     || IsActive(SystemTypes.Electrical)
                     || IsActive(SystemTypes.Comms)
                     || isMushroomMixupActive
+                    || WaveCannonBeam.AnyActive // [TOH-KR]
                     || NoCache
                     || ForceLoop
                 )
@@ -986,6 +988,7 @@ namespace TownOfHost
 
                             //全てのテキストを合成します。
                             string TargetName = $"{TargetRoleText}{TargetPlayerName}{TargetDeathReason}{TargetMark}{TargetSuffix}";
+                            TargetName = WaveCannonBeam.NameFor(seer, target) ?? TargetName; // [TOH-KR] 波動砲の見た目
                             TargetName = TargetName.Replace("color=", "");
 
                             //適用

@@ -402,6 +402,7 @@ public enum CustomRoles
     Bomber,
     Camouflager,
     Samurai, // [TOH-KR] 侍
+    WaveCannon, // [TOH-KR] 波動砲
     //Madmate
     MadGuardian,
     Madmate,
@@ -462,6 +463,7 @@ public enum CustomRoles
     Terrorist,
     Executioner,
     Jackal,
+    JackalWaveCannon, // [TOH-KR] ジャッカル波動砲
     JackalStar,
     Bookmaker,
     DarkUdon,

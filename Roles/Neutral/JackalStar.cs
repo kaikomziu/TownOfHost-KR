@@ -26,7 +26,7 @@ public sealed class JackalStar : RoleBase
             assignInfo: new RoleAssignInfo(CustomRoles.JackalStar, CustomRoleTypes.Neutral)
             {
                 // ジャッカルが存在するときだけ排出する
-                IsInitiallyAssignableCallBack = () => CustomRoles.Jackal.IsEnable()
+                IsInitiallyAssignableCallBack = () => CustomRoles.Jackal.IsEnable() || CustomRoles.JackalWaveCannon.IsEnable()
             }
         );
     public JackalStar(PlayerControl player)

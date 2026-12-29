@@ -135,7 +135,7 @@ namespace TownOfHost
                     __instance.ImpostorText.text = role switch
                     {
                         CustomRoles.Egoist => GetString("TeamEgoist"),
-                        CustomRoles.Jackal => GetString("TeamJackal"),
+                        CustomRoles.Jackal or CustomRoles.JackalWaveCannon => GetString("TeamJackal"),
                         _ => GetString("NeutralInfo"),
                     };
                     __instance.BackgroundBar.material.color = Utils.GetRoleColor(role);
