@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 
 namespace TownOfHost.Roles.Neutral;
 
-/// <summary>[TOH-KR] トゥルーラバー。キルボタンで選んだ相手とリア充になる。 SuperNewRoles の仕様を参考に作り直した。</summary>
+/// <summary>[TOH-KR] 純愛者。キルボタンで選んだ相手とリア充になる。 SuperNewRoles の仕様を参考に作り直した。</summary>
 public sealed class Truelover : RoleBase, IKiller
 {
     public static readonly SimpleRoleInfo RoleInfo =

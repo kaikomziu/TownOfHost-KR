@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 
 namespace TownOfHost.Roles.Crewmate;
 
-/// <summary>[TOH-KR] テクニシャン。サボタージュ中だけベントを使える。 SuperNewRoles の仕様を参考に作り直した。</summary>
+/// <summary>[TOH-KR] 技術者。サボタージュ中だけベントを使える。 SuperNewRoles の仕様を参考に作り直した。</summary>
 public sealed class Technician : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =

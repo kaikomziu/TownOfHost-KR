@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 
 namespace TownOfHost.Roles.Madmate;
 
-/// <summary>[TOH-KR] マッドジェスター。タスクを全部終えて追放されると、インポスターの勝ちになる。 SuperNewRoles の仕様を参考に作り直した。</summary>
+/// <summary>[TOH-KR] マッドてるてる。タスクを全部終えて追放されると、インポスターの勝ちになる。 SuperNewRoles の仕様を参考に作り直した。</summary>
 public sealed class MadJester : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =

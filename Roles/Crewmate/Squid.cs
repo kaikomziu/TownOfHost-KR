@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 
 namespace TownOfHost.Roles.Crewmate;
 
-/// <summary>[TOH-KR] スクイッド。ベントで警戒状態になり、襲われても防いで逃げ足が速くなる。 SuperNewRoles の仕様を参考に作り直した。</summary>
+/// <summary>[TOH-KR] イカ。ベントで警戒状態になり、襲われても防いで逃げ足が速くなる。 SuperNewRoles の仕様を参考に作り直した。</summary>
 public sealed class Squid : RoleBase
 {
     public static readonly SimpleRoleInfo RoleInfo =
