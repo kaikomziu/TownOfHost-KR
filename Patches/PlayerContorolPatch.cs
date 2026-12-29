@@ -375,6 +375,9 @@ namespace TownOfHost
             //通報者が死んでいる場合、本処理で会議がキャンセルされるのでここで止める
             if (__instance.Data.IsDead) return false;
 
+            // [TOH-KR] ヴァルチャーは通報の代わりに食べる。食べられた死体は通報できない
+            if (target != null && Roles.Neutral.Vulture.BlockReport(__instance, target)) return false;
+
             if (Options.SyncButtonMode.GetBool() && target == null)
             {
                 Logger.Info("最大:" + Options.SyncedButtonCount.GetInt() + ", 現在:" + Options.UsedButtonCount, "ReportDeadBody");

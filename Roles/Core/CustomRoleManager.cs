@@ -442,6 +442,7 @@ public enum CustomRoles
     Arsonist,
     Egoist,
     Jester,
+    Vulture,
     Opportunist,
     PlagueDoctor,
     SchrodingerCat,
