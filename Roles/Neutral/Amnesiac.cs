@@ -26,7 +26,7 @@ public sealed class Amnesiac : RoleBase
             CustomRoles.Amnesiac,
             () => RoleTypes.Crewmate,
             CustomRoleTypes.Neutral,
-            51100,
+            51500,
             null,
             "am",
             "#7fb3d5"
