@@ -146,6 +146,7 @@ namespace TownOfHost.Modules
 
             AURoleOptions.ShapeshifterCooldown = Mathf.Max(1f, AURoleOptions.ShapeshifterCooldown);
             AURoleOptions.ProtectionDurationSeconds = 0f;
+            StartReveal.ApplyGameOptions(opt); // [TOH-KR] 開始直後の役職表示
 
             return opt;
         }

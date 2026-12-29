@@ -90,6 +90,8 @@ namespace TownOfHost
         public static OptionItem MadmateVentMaxTime;
 
         public static OptionItem KillFlashDuration;
+        public static OptionItem StartRoleReveal;
+        public static OptionItem StartRoleRevealTime;
 
         // HideAndSeek
         public static OptionItem AllowCloseDoors;
@@ -685,6 +687,13 @@ namespace TownOfHost
                 .SetGameMode(CustomGameMode.All);
             ChangeNameToRoleInfo = BooleanOptionItem.Create(1_000_004, "ChangeNameToRoleInfo", true, TabGroup.MainSettings, false)
                 .SetGameMode(CustomGameMode.All);
+            // [TOH-KR] 開始直後の役職表示(提案: TOHL)
+            StartRoleReveal = BooleanOptionItem.Create(900_600, "StartRoleReveal", true, TabGroup.MainSettings, false)
+                .SetGameMode(CustomGameMode.Standard);
+            StartRoleRevealTime = IntegerOptionItem.Create(900_601, "StartRoleRevealTime", new(3, 30, 1), 8, TabGroup.MainSettings, false)
+                .SetParent(StartRoleReveal)
+                .SetValueFormat(OptionFormat.Seconds)
+                .SetGameMode(CustomGameMode.Standard);
             RoleAssigningAlgorithm = StringOptionItem.Create(1_000_005, "RoleAssigningAlgorithm", RoleAssigningAlgorithms, 0, TabGroup.MainSettings, true)
                 .SetGameMode(CustomGameMode.All)
                 .RegisterUpdateValueEvent(

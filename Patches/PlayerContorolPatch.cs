@@ -52,6 +52,13 @@ namespace TownOfHost
         {
             if (!AmongUsClient.Instance.AmHost) return false;
 
+            // [TOH-KR] 開始直後の役職表示中はキルできない
+            if (StartReveal.Active)
+            {
+                __instance.RpcMurderPlayer(target, false);
+                return false;
+            }
+
             // 処理は全てCustomRoleManager側で行う
             if (!CustomRoleManager.OnCheckMurder(__instance, target))
             {
@@ -353,6 +360,7 @@ namespace TownOfHost
         public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] NetworkedPlayerInfo target)
         {
             if (GameStates.IsMeeting) return false;
+            if (StartReveal.Active) return false; // [TOH-KR] 開始直後の役職表示中は会議を開けない
             Logger.Info($"{__instance.GetNameWithRole()} => {target?.Object?.GetNameWithRole() ?? "null"}", "ReportDeadBody");
             if (Options.IsStandardHAS && target != null && __instance == target.Object) return true; //[StandardHAS] ボタンでなく、通報者と死体が同じなら許可
             if (Options.CurrentGameMode == CustomGameMode.HideAndSeek || Options.IsStandardHAS) return false;
@@ -561,6 +569,13 @@ namespace TownOfHost
                     string DeathReason = seer.Data.IsDead && seer.KnowDeathReason(target) ? $"({Utils.ColorString(Utils.GetRoleColor(CustomRoles.Doctor), Utils.GetVitalText(target.PlayerId))})" : "";
                     //Mark・Suffixの適用
                     target.cosmetics.nameText.text = $"{RealName}{DeathReason}{Mark}";
+                    // [TOH-KR] 開始直後は、自分の名前の位置に役職を大きく出す
+                    if (StartReveal.Active && __instance.AmOwner)
+                    {
+                        RoleText.enabled = false;
+                        Suffix.Clear();
+                        target.cosmetics.nameText.text = StartReveal.TextFor(__instance);
+                    }
 
                     if (Suffix.ToString() != "")
                     {

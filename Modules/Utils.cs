@@ -810,6 +810,8 @@ namespace TownOfHost
 
             //ミーティング中の呼び出しは不正
             if (GameStates.IsMeeting) return;
+            // [TOH-KR] 開始直後の役職表示中は、名前を上書きしない
+            if (StartReveal.Active) return;
 
             var caller = new StackFrame(1, false);
             var callerMethod = caller.GetMethod();

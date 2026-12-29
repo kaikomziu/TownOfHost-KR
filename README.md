@@ -11,12 +11,12 @@
 この Mod は非公式のもので、Among Us の開発元である Innersloth は一切関与していません。問題があっても公式に問い合わせないでください。
 
 > [!WARNING]
-> 2.0.0 は**予備版**です。ビルドは通っていますが、**ゲーム内の動作はまだ確認していません**。
+> 2.0.1 は開発中で、まだ配布していません(配布中は予備版の 2.0.0)。ビルドは通っていますが、**ゲーム内の動作はまだ確認していません**。
 
 ## 対応バージョン
 
 - Among Us **2026.9.29(v19・64bit)** 以降
-- TownOfHost-KR **2.0.0**
+- TownOfHost-KR **2.0.1**
 
 ホストが導入すれば動きます(参加者は Mod なしでも参加できる作りです。TownOfHost-KR では未確認)。
 
@@ -48,6 +48,10 @@
 - ロビーの設定メニューで「TOH 設定」を押すと専用の画面が開きます。左で分類、中央で役職を選び、右の「<」「>」で値を変えます(Shift を押しながらで 5 ずつ)。一覧はマウスホイールで送ります
 - タイトル画面は TownOfHost-KR のロゴにしています
 - 画面の構成は SuperNewRoles を参考にしました。画像とコードは新しく作ったものです
+
+## 開始直後の役職表示
+
+ゲーム内は未確認です。開始の演出のあと、全員の画面が暗くなって移動が止まり、自分の役職が大きく表示されます(初期値は 8 秒)。設定「開始直後に役職を大きく表示」で切り替えや秒数の変更ができます。提案: TOHL。
 
 ## MOD限定公開
 
@@ -146,6 +150,7 @@ dotnet build -c Release -p:AmongUs="Among Us のフォルダ"
   - [TownOfHost-Pko](https://github.com/satokazoku/TownOfHost-Pko) — ファントムボタンを能力ボタンにする仕組み、ペット操作、v18/v19 対応などを移植・参考にしました(移植した場所にはコード内にコメントがあります)。TownOfHost-Pko は [TownOfHost_K](https://github.com/KYMario/TownOfHost-K) などを元にしています
   - [SuperNewRoles](https://github.com/SuperNewRoles/SuperNewRoles) — スター、イビルサイエンティスト、ナイスサイエンティスト
   - [Endless Host Roles](https://github.com/Gurge44/EndlessHostRoles) — ペットの自動付与は、TownOfHost-Pko がこちらを参考にしたものを移植しています
+- **機能の提案**: TOHL — 開始直後に全員を止めて役職を大きく表示する機能
 - **制作**: かるわか
 - **開発の補助**: AI(Claude Code)で作成
 
