@@ -174,6 +174,7 @@ public sealed class Sheriff : RoleBase, IKiller, ISchrodingerCatOwner
     public static bool CanBeKilledBy(PlayerControl player)
     {
         if (player.Is(CustomRoles.ModifierHauntedWolf)) return true; // [TOH-KR]
+        if (Impostor.Framer.IsFramed(player.PlayerId)) return true; // [TOH-KR] 濡れ衣
         var cRole = player.GetCustomRole();
 
         if (player.GetRoleClass() is SchrodingerCat schrodingerCat)

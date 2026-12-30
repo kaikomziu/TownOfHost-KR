@@ -32,6 +32,7 @@ namespace TownOfHost
             Line(sb, EveryoneColor, "/bl ID ID", "2 人を天秤にかける(天秤・会議中)");
             Line(sb, EveryoneColor, "/sw ID ID", "票を入れ替える(スワッパー・会議中)");
             Line(sb, EveryoneColor, "/sh 色かID", "撃つ(会議シェリフ・会議中)");
+            Line(sb, EveryoneColor, "/babel 番号", "話し方の掟(バベル・会議中)");
             Line(sb, EveryoneColor, "/discord", "部屋主の Discord");
             Line(sb, EveryoneColor, "/cmd", "この一覧");
             return sb.ToString();

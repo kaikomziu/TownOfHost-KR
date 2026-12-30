@@ -87,6 +87,11 @@ namespace TownOfHost
                         Guesser.OnCommand(PlayerControl.LocalPlayer, args);
                         break;
 
+                    case "/babel": // [TOH-KR]
+                        canceled = true;
+                        Roles.Impostor.Babel.OnCommand(PlayerControl.LocalPlayer, args);
+                        break;
+
                     case "/discord": // [TOH-KR]
                         canceled = true;
                         __instance.AddChat(PlayerControl.LocalPlayer, DiscordLink.Title + "\n" + DiscordLink.Text());
@@ -292,6 +297,7 @@ namespace TownOfHost
                         break;
                 }
             }
+            if (!canceled) Roles.Impostor.Babel.OnChat(PlayerControl.LocalPlayer, text); // [TOH-KR] 言葉の掟(部屋主の発言)
             if (canceled)
             {
                 Logger.Info("Command Canceled", "ChatCommand");
@@ -397,6 +403,7 @@ namespace TownOfHost
         {
             if (!AmongUsClient.Instance.AmHost) return;
             CommandHider.HideIfNeeded(player, text); // [TOH-KR] 能力コマンドは押し流して隠す
+            Roles.Impostor.Babel.OnChat(player, text); // [TOH-KR] 言葉の掟
             string[] args = text.Split(' ', '　');
             string subArgs = "";
             switch (args[0])
@@ -417,6 +424,10 @@ namespace TownOfHost
 
                 case "/bt": // [TOH-KR] ゲッサー
                     Guesser.OnCommand(player, args);
+                    break;
+
+                case "/babel": // [TOH-KR]
+                    Roles.Impostor.Babel.OnCommand(player, args);
                     break;
 
                 case "/discord": // [TOH-KR]

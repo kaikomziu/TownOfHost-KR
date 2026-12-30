@@ -10,7 +10,7 @@ namespace TownOfHost.Modules;
 /// </summary>
 public static class CommandHider
 {
-    private static readonly string[] Commands = { "/bt", "/sh", "/sw", "/swap", "/bl", "/balance" };
+    private static readonly string[] Commands = { "/bt", "/sh", "/sw", "/swap", "/bl", "/balance", "/babel" };
     private const int Count = 20;   // ゲームがチャットに残す発言の数
     private const int PerPacket = 10;
     private static readonly string Blank = new string('\n', 30) + "　";

@@ -27,7 +27,7 @@ public static class RoleTools
         => Utils.ColorString(role.RoleColor, $"<b>【{GetString(role.RoleName.ToString())}】</b>");
     /// <summary>占いで人狼に見えるか(大狼は人間に、狼憑きは人狼に見える)</summary>
     public static bool LooksWolf(PlayerControl p)
-        => p.Is(CustomRoles.Wolfish) || p.Is(CustomRoles.ModifierHauntedWolf) || p.Is(CustomRoles.Werewolf) || (p.Is(CustomRoleTypes.Impostor) && !p.Is(CustomRoles.AlphaWolf));
+        => Roles.Impostor.Framer.IsFramed(p.PlayerId) || p.Is(CustomRoles.Wolfish) || p.Is(CustomRoles.ModifierHauntedWolf) || p.Is(CustomRoles.Werewolf) || (p.Is(CustomRoleTypes.Impostor) && !p.Is(CustomRoles.AlphaWolf));
     /// <summary>何かのサボタージュが起きているか</summary>
     public static bool IsSabotaged()
         => Utils.IsActive(SystemTypes.Reactor) || Utils.IsActive(SystemTypes.Electrical) || Utils.IsActive(SystemTypes.Laboratory)

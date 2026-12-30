@@ -8,6 +8,7 @@ public static class SheriffTarget
 {
     public static bool CanKill(PlayerControl target, bool madmate, bool neutral)
     {
+        if (Roles.Impostor.Framer.IsFramed(target.PlayerId)) return true; // [TOH-KR] 濡れ衣
         if (target.GetRoleClass() is SchrodingerCat cat)
             return cat.Team switch
             {
