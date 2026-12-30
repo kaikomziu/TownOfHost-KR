@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部屋募集 — TownOfHost-KR</title>
+<meta name="description" content="TownOfHost-KR の部屋を募集したり、探したりできます。">
+<meta name="theme-color" content="#09081a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nav.css">
+<script src="site.js"></script>
+<style>
+  .hero { text-align:center; padding:56px 18px 30px; }
+  .hero h1 { margin:0; font-size:clamp(30px,7vw,54px); }
+  .hero p { color:var(--sub); margin:8px 0 0; }
+  .layout { display:grid; grid-template-columns:360px 1fr; gap:18px; align-items:start; }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
+  form label { display:block; font-size:12.5px; color:var(--sub); margin:12px 0 4px; font-weight:700; }
+  #code { font-family:"Outfit",monospace; font-size:26px; letter-spacing:.3em; text-align:center; text-transform:uppercase; }
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .msg { min-height:1.6em; font-size:13px; margin:10px 0 0; }
+  .msg.ok { color:var(--green); } .msg.ng { color:var(--pink); }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+  .toolbar .count { margin-left:auto; color:var(--sub); font-size:13px; }
+  .rooms { display:grid; gap:12px; }
+  .room { display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; animation:pop .45s var(--ease) both; }
+  @keyframes pop { from { opacity:0; transform:translateY(14px) scale(.98); } }
+  .room .code { font-family:"Outfit",monospace; font-size:28px; font-weight:800; letter-spacing:.12em; color:var(--gold); }
+  .room .who { font-weight:800; }
+  .room .note { color:var(--sub); font-size:13.5px; word-break:break-word; }
+  .tags { display:flex; gap:6px; flex-wrap:wrap; font-size:11.5px; margin-bottom:2px; }
+  .tags span { padding:2px 9px; border-radius:999px; border:1px solid var(--line); color:var(--sub); }
+  .tags span.mod { color:var(--cyan); border-color:rgba(79,216,255,.45); }
+  .tags span.free { color:var(--green); border-color:rgba(78,240,160,.45); }
+  .acts { display:grid; gap:6px; }
+  @media (max-width:560px) { .room { grid-template-columns:1fr; gap:8px; } .acts { grid-auto-flow:column; justify-content:start; } }
+  .empty { text-align:center; color:var(--sub); padding:40px 16px; }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="glow a"></div><div class="glow b"></div><div class="glow c"></div><nav class="topnav"><a class="brand" href="index.html">TownOfHost<span>-KR</span></a><div class="links"><a href="index.html">ホーム</a><a href="rooms.html" aria-current="page">部屋募集</a><a href="wiki.html">役職 wiki</a><a href="records.html">称号と戦績</a><a href="https://github.com/kaikomziu/TownOfHost-KR" rel="noopener">GitHub</a></div></nav>
+<header class="hero">
+  <p class="eyebrow">ROOMS</p>
+  <h1 class="gradient">部屋募集</h1>
+  <p>TownOfHost-KR で一緒に遊ぶ人を募集しよう。募集は 2 時間で消えます。</p>
+</header>
+<main>
+  <div class="layout">
+    <form class="card" id="form">
+      <h2 style="margin:0;font-size:18px">募集を出す</h2>
+      <label for="code">部屋コード</label>
+      <input id="code" maxlength="6" autocomplete="off" spellcheck="false" placeholder="ABCDEF" required pattern="[A-Za-z]{4}|[A-Za-z]{6}">
+      <label for="region">サーバー</label>
+      <select id="region"><option value="asia">アジア</option><option value="na">北アメリカ</option><option value="eu">ヨーロッパ</option></select>
+      <label for="mode">参加できる人</label>
+      <select id="mode"><option value="code">コードで参加(MOD なしでも可)</option><option value="mod">MOD限定(全員 MOD が必要)</option></select>
+      <label for="host">部屋主の名前(20 文字まで)</label>
+      <input id="host" maxlength="20" required>
+      <label for="comment">ひとこと(100 文字まで・URL は不可)</label>
+      <textarea id="comment" maxlength="100" rows="3" placeholder="例: 初心者歓迎。VC なし、チャットのみ"></textarea>
+      <button class="btn main" type="submit" style="width:100%;justify-content:center;margin-top:16px">募集する</button>
+      <p class="msg" id="msg" role="status"></p>
+      <p style="color:var(--sub);font-size:12px;margin:6px 0 0">書いた内容は誰でも見られます。本名や連絡先は書かないでください。荒らし対策のため、接続元の情報は元に戻せない形にして保存します。同じコードでもう一度出すと、内容と期限が新しくなります。</p>
+    </form>
+    <section>
+      <div class="toolbar" id="filters">
+        <button class="chip" type="button" data-f="" aria-pressed="true">すべて</button>
+        <button class="chip" type="button" data-f="asia" aria-pressed="false">アジア</button>
+        <button class="chip" type="button" data-f="na" aria-pressed="false">北アメリカ</button>
+        <button class="chip" type="button" data-f="eu" aria-pressed="false">ヨーロッパ</button>
+        <span class="count" id="count"></span>
+        <button class="btn small" type="button" id="reload">更新</button>
+      </div>
+      <div class="rooms" id="rooms"><div class="card empty">読み込み中…</div></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>TownOfHost-KR は TownOfHost の非公式フォークの、公式サイトです。制作: かるわか ・ AI(Claude Code)で作成。TownOfHost の開発者、Among Us、Innersloth LLC とは関係ありません。</p>
+  <p lang="en">This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.</p>
+</footer>
+<script src="api.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const REGION = { asia: 'アジア', na: '北アメリカ', eu: 'ヨーロッパ' };
+// 自分の募集を取り消すための鍵。このブラウザにだけ残る
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+let token = store.get('toh-room-token');
+if (!token) { token = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join(''); store.set('toh-room-token', token); }
+let mine = JSON.parse(store.get('toh-room-mine') || '[]');
+let rows = [], filter = '';
+$('host').value = store.get('toh-room-host') || '';
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const say = (text, ok) => { $('msg').textContent = text; $('msg').className = 'msg ' + (ok ? 'ok' : 'ng'); };
+const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000)); return m < 1 ? 'たった今' : m < 60 ? m + ' 分前' : Math.floor(m / 60) + ' 時間前'; };
+
+function draw() {
+  const shown = rows.filter(r => !filter || r.region === filter);
+  $('count').textContent = shown.length + ' 部屋';
+  if (!shown.length) { $('rooms').replaceChildren(el('div', 'card empty', 'いま募集中の部屋はありません。最初の募集を出してみよう。')); return; }
+  $('rooms').replaceChildren(...shown.map((r, i) => {
+    const card = el('article', 'card hover room'); card.style.animationDelay = Math.min(i, 8) * 60 + 'ms';
+    const body = el('div'), tags = el('div', 'tags'), acts = el('div', 'acts');
+    tags.append(el('span', '', REGION[r.region]), el('span', r.mode === 'mod' ? 'mod' : 'free', r.mode === 'mod' ? 'MOD限定' : 'コードで参加'), el('span', '', ago(r.created_at)));
+    body.append(tags, el('div', 'who', r.host), el('div', 'note', r.comment));
+    const copy = el('button', 'btn small', 'コピー'); copy.type = 'button';
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(r.code); copy.textContent = 'コピーした'; } catch { copy.textContent = r.code; } setTimeout(() => copy.textContent = 'コピー', 1600); };
+    acts.append(copy);
+    if (mine.includes(r.code)) {
+      const close = el('button', 'btn small', '締め切る'); close.type = 'button';
+      close.onclick = async () => { close.disabled = true; try { await tohRpc('toh_room_close', { p_token: token, p_code: r.code }); say('募集を締め切りました', true); await load(); } catch (e) { say(e.message); close.disabled = false; } };
+      acts.append(close);
+    }
+    card.append(el('div', 'code', r.code), body, acts);
+    return card;
+  }));
+}
+async function load() {
+  try { rows = await tohRpc('toh_room_list'); draw(); }
+  catch (e) { $('rooms').replaceChildren(el('div', 'card empty', e.message)); }
+}
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const button = e.submitter, code = $('code').value.trim().toUpperCase();
+  button.disabled = true; say('送信中…', true);
+  try {
+    await tohRpc('toh_room_post', { p_token: token, p_code: code, p_region: $('region').value, p_mode: $('mode').value, p_host: $('host').value, p_comment: $('comment').value });
+    store.set('toh-room-host', $('host').value);
+    mine = [...new Set([...mine, code])].slice(-10); store.set('toh-room-mine', JSON.stringify(mine));
+    say('募集を出しました', true);
+    await load();
+  } catch (err) { say(err.message); }
+  button.disabled = false;
+});
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  filter = b.dataset.f;
+  $('filters').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+  draw();
+});
+$('reload').onclick = load;
+load();
+setInterval(() => { if (!document.hidden) load(); }, 30000);
+</script>
+</body>
+</html>

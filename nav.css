@@ -1,0 +1,11 @@
+/* 全ページ共通の上のメニュー */
+.topnav { position:sticky; top:12px; z-index:20; display:flex; align-items:center; gap:4px; max-width:980px; margin:12px auto 0; padding:8px 10px 8px 18px;
+  border-radius:999px; border:1px solid rgba(255,255,255,.12); background:rgba(14,13,26,.72); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 12px 40px rgba(0,0,0,.35); font-size:13.5px; line-height:1.4; width:calc(100% - 24px); }
+.topnav .brand { margin-right:auto; font-family:"Outfit",system-ui,sans-serif; font-weight:800; font-size:16px; color:#fff; text-decoration:none; white-space:nowrap; }
+.topnav .brand span { color:#ff9a1f; }
+.topnav .links { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+.topnav .links a { color:#b9bdd6; text-decoration:none; padding:8px 13px; border-radius:999px; white-space:nowrap; transition:background .25s, color .25s; }
+.topnav .links a:hover { color:#fff; background:rgba(255,255,255,.08); }
+.topnav .links a[aria-current="page"] { color:#1d1100; font-weight:700; background:linear-gradient(135deg,#ffd76a,#ff8c00); }
+@media (max-width:640px) { .topnav { border-radius:18px; flex-direction:column; gap:6px; padding:10px; top:6px; } .topnav .brand { margin:0; } .topnav .links { max-width:100%; } .topnav .links a { padding:6px 9px; } }

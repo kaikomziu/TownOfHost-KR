@@ -4,93 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TownOfHost-KR 公式サイト — Among Us の非公式 MOD</title>
-<meta name="description" content="TownOfHost-KR の公式サイト。ダウンロード、導入方法、役職 wiki、称号と戦績。">
+<meta name="description" content="TownOfHost-KR の公式サイト。ダウンロード、部屋募集、役職 wiki、称号と戦績。">
+<meta name="theme-color" content="#09081a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nav.css">
+<script src="site.js"></script>
 <style>
-  :root { --bg:#121217; --panel:#1d1d26; --line:#2e2e3a; --text:#ececf2; --sub:#a4a4b4; --accent:#ff8c00; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif; line-height:1.8; }
-  nav, main, footer, .hero { max-width:960px; margin:0 auto; padding:16px; }
-  nav { display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
-  nav b { margin-right:auto; }
-  nav a { color:var(--text); text-decoration:none; font-size:.9rem; }
-  nav a:hover { color:var(--accent); }
-  a { color:var(--accent); }
-  .hero { text-align:center; padding-top:48px; padding-bottom:32px; }
-  h1 { margin:0; font-size:clamp(2rem, 8vw, 3.4rem); line-height:1.2; }
-  h1 span, nav b span { color:var(--accent); }
-  .hero p { color:var(--sub); margin:8px 0; }
-  .buttons { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:22px; }
-  .btn { display:inline-block; padding:12px 24px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--text); text-decoration:none; font-weight:700; }
-  .btn.main { background:var(--accent); border-color:var(--accent); color:#1a1005; }
-  h2 { margin:36px 0 12px; font-size:1.3rem; border-left:5px solid var(--accent); padding-left:10px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 18px; }
-  .card h3 { margin:0 0 4px; font-size:1.05rem; }
-  .card p { margin:0; font-size:.9rem; color:var(--sub); }
-  code { background:#000a; border-radius:5px; padding:1px 6px; }
-  footer { color:var(--sub); font-size:.8rem; margin-top:40px; }
+  .hero { text-align:center; padding:92px 18px 40px; }
+  .hero .badge { display:inline-flex; gap:8px; align-items:center; padding:7px 16px; border-radius:999px; border:1px solid var(--line); background:var(--glass); font-size:13px; color:var(--sub); animation:up .8s var(--ease) both; }
+  .hero .badge i { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); animation:pulse 1.8s infinite; }
+  .hero h1 { margin:20px 0 6px; font-family:"Outfit",sans-serif; font-weight:800; font-size:clamp(40px,11vw,104px); letter-spacing:-.03em; line-height:1.05; animation:up .8s .08s var(--ease) both, shine 7s linear infinite; }
+  .hero p { color:var(--sub); font-size:clamp(14px,2.4vw,18px); margin:0 auto; max-width:640px; animation:up .8s .16s var(--ease) both; }
+  .buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:30px; animation:up .8s .24s var(--ease) both; }
+  @keyframes up { from { opacity:0; transform:translateY(24px); } }
+  @keyframes pulse { 50% { opacity:.35; } }
+  .marquee { overflow:hidden; margin:34px 0 0; -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent); }
+  .marquee div { display:flex; gap:10px; width:max-content; padding:5px 0; animation:slide 70s linear infinite; }
+  .marquee div.rev { animation-direction:reverse; animation-duration:90s; }
+  .marquee:hover div { animation-play-state:paused; }
+  .marquee span { white-space:nowrap; font-size:13px; font-weight:700; padding:6px 14px; border-radius:999px; background:var(--glass); border:1px solid var(--line); }
+  @keyframes slide { to { transform:translateX(-50%); } }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:46px; }
+  .stats .card { text-align:center; padding:18px 8px; }
+  .stats b { display:block; font-family:"Outfit",sans-serif; font-size:clamp(26px,6vw,44px); line-height:1.2; color:var(--gold); }
+  .stats small { color:var(--sub); }
+  .feature .icon { width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:22px; background:linear-gradient(135deg,rgba(255,215,106,.22),rgba(255,79,139,.18)); border:1px solid var(--line); margin-bottom:12px; }
+  .feature h3 { margin:0 0 4px; font-size:17px; }
+  .feature p { margin:0; font-size:13.5px; color:var(--sub); }
+  .steps { display:grid; gap:12px; counter-reset:n; list-style:none; margin:0; padding:0; }
+  .steps li { counter-increment:n; display:flex; gap:16px; align-items:center; }
+  .steps li::before { content:counter(n); flex:none; width:42px; height:42px; border-radius:14px; display:grid; place-items:center; font-family:"Outfit",sans-serif; font-weight:800; font-size:18px; color:#1d1100; background:linear-gradient(135deg,var(--gold),var(--accent)); }
+  code { background:rgba(0,0,0,.45); border-radius:6px; padding:1px 7px; font-size:.92em; }
+  .note { color:var(--sub); font-size:13px; }
 </style>
 </head>
 <body>
-<nav>
-  <b>TownOfHost<span>-KR</span></b>
-  <a href="#download">ダウンロード</a>
-  <a href="wiki.html">役職 wiki</a>
-  <a href="records.html">称号と戦績</a>
-  <a href="https://github.com/kaikomziu/TownOfHost-KR" rel="noopener">GitHub</a>
-</nav>
-
-<div class="hero">
-  <h1>TownOfHost<span>-KR</span></h1>
-  <p>ホストが入れるだけで役職が増える、Among Us の非公式 MOD</p>
-  <p>公式サイト ・ 最新版 v2.7.22(予備版)・ 役職と属性 288 種</p>
+<canvas id="stars"></canvas><div class="glow a"></div><div class="glow b"></div><div class="glow c"></div><nav class="topnav"><a class="brand" href="index.html">TownOfHost<span>-KR</span></a><div class="links"><a href="index.html" aria-current="page">ホーム</a><a href="rooms.html">部屋募集</a><a href="wiki.html">役職 wiki</a><a href="records.html">称号と戦績</a><a href="https://github.com/kaikomziu/TownOfHost-KR" rel="noopener">GitHub</a></div></nav>
+<header class="hero">
+  <div class="badge"><i></i>公式サイト ・ 最新版 v2.7.22(予備版)</div>
+  <h1 class="gradient">TownOfHost-KR</h1>
+  <p>ホストが入れるだけで、遊び方がぐっと増える。Among Us の非公式 MOD。</p>
   <div class="buttons">
     <a class="btn main" href="https://github.com/kaikomziu/TownOfHost-KR/releases" rel="noopener">ダウンロード</a>
-    <a class="btn" href="wiki.html">役職 wiki を見る</a>
+    <a class="btn" href="rooms.html">部屋を募集する・探す</a>
+    <a class="btn" href="wiki.html">役職 wiki</a>
   </div>
-</div>
+</header>
+<div class="marquee" aria-hidden="true"><div class=""><span style="color:color-mix(in srgb, #e76f51 60%, white)">オートクラット</span><span style="color:color-mix(in srgb, #f4a261 60%, white)">召喚士</span><span style="color:color-mix(in srgb, #f9c74f 60%, white)">エレクトリック</span><span style="color:color-mix(in srgb, #f2c94c 60%, white)">君臨者</span><span style="color:color-mix(in srgb, #7fb8e0 60%, white)">ナイスボタナー</span><span style="color:color-mix(in srgb, #ff8a8a 60%, white)">救急隊員</span><span style="color:color-mix(in srgb, #b5c7d3 60%, white)">記録係</span><span style="color:color-mix(in srgb, #e8d28a 60%, white)">おばかシェリフ</span><span style="color:color-mix(in srgb, #4a78d6 60%, white)">時の番人</span><span style="color:color-mix(in srgb, #b0765a 60%, white)">狼憑き</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">魔術師</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">エコー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">イビルシーア</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">神風</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">マトリョーシカ</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">ロケット</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">スラッガー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">ヤンヤンガー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">眷属</span><span style="color:color-mix(in srgb, #d4a373 60%, white)">刻印者</span><span style="color:color-mix(in srgb, #8d0c4a 60%, white)">ジャガーノート</span><span style="color:color-mix(in srgb, #f6b26b 60%, white)">パブロフの飼い主</span><span style="color:color-mix(in srgb, #b8b8d1 60%, white)">スペクター</span><span style="color:color-mix(in srgb, #a36d3a 60%, white)">ヴァルチャー</span><span style="color:color-mix(in srgb, #e76f51 60%, white)">オートクラット</span><span style="color:color-mix(in srgb, #f4a261 60%, white)">召喚士</span><span style="color:color-mix(in srgb, #f9c74f 60%, white)">エレクトリック</span><span style="color:color-mix(in srgb, #f2c94c 60%, white)">君臨者</span><span style="color:color-mix(in srgb, #7fb8e0 60%, white)">ナイスボタナー</span><span style="color:color-mix(in srgb, #ff8a8a 60%, white)">救急隊員</span><span style="color:color-mix(in srgb, #b5c7d3 60%, white)">記録係</span><span style="color:color-mix(in srgb, #e8d28a 60%, white)">おばかシェリフ</span><span style="color:color-mix(in srgb, #4a78d6 60%, white)">時の番人</span><span style="color:color-mix(in srgb, #b0765a 60%, white)">狼憑き</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">魔術師</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">エコー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">イビルシーア</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">神風</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">マトリョーシカ</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">ロケット</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">スラッガー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">ヤンヤンガー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">眷属</span><span style="color:color-mix(in srgb, #d4a373 60%, white)">刻印者</span><span style="color:color-mix(in srgb, #8d0c4a 60%, white)">ジャガーノート</span><span style="color:color-mix(in srgb, #f6b26b 60%, white)">パブロフの飼い主</span><span style="color:color-mix(in srgb, #b8b8d1 60%, white)">スペクター</span><span style="color:color-mix(in srgb, #a36d3a 60%, white)">ヴァルチャー</span></div><div class="rev"><span style="color:color-mix(in srgb, #c9a86a 60%, white)">会長</span><span style="color:color-mix(in srgb, #e9c46a 60%, white)">副官</span><span style="color:color-mix(in srgb, #8a9bb5 60%, white)">自宅警備員</span><span style="color:color-mix(in srgb, #a1a5ff 60%, white)">霊媒師</span><span style="color:color-mix(in srgb, #6c5ce7 60%, white)">ナイトメア</span><span style="color:color-mix(in srgb, #4556a8 60%, white)">ポータル職人</span><span style="color:color-mix(in srgb, #e06666 60%, white)">サンタ</span><span style="color:color-mix(in srgb, #e06a6a 60%, white)">イカ</span><span style="color:color-mix(in srgb, #998040 60%, white)">ベテラン</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">バンシー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">デスパクト</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">イビルギャンブラー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">ゲートキーパー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">リミッター</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">ノーティファー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">スカベンジャー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">トランスポーザー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">狂信者</span><span style="color:color-mix(in srgb, #630000 60%, white)">ブラッドナイト</span><span style="color:color-mix(in srgb, #3ba0a0 60%, white)">殺し屋</span><span style="color:color-mix(in srgb, #c58bd6 60%, white)">モイラ</span><span style="color:color-mix(in srgb, #e69138 60%, white)">サウナー</span><span style="color:color-mix(in srgb, #f7a8b8 60%, white)">三匹の子豚</span><span style="color:color-mix(in srgb, #f5e663 60%, white)">モディファイアゲッサー</span><span style="color:color-mix(in srgb, #c9a86a 60%, white)">会長</span><span style="color:color-mix(in srgb, #e9c46a 60%, white)">副官</span><span style="color:color-mix(in srgb, #8a9bb5 60%, white)">自宅警備員</span><span style="color:color-mix(in srgb, #a1a5ff 60%, white)">霊媒師</span><span style="color:color-mix(in srgb, #6c5ce7 60%, white)">ナイトメア</span><span style="color:color-mix(in srgb, #4556a8 60%, white)">ポータル職人</span><span style="color:color-mix(in srgb, #e06666 60%, white)">サンタ</span><span style="color:color-mix(in srgb, #e06a6a 60%, white)">イカ</span><span style="color:color-mix(in srgb, #998040 60%, white)">ベテラン</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">バンシー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">デスパクト</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">イビルギャンブラー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">ゲートキーパー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">リミッター</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">ノーティファー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">スカベンジャー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">トランスポーザー</span><span style="color:color-mix(in srgb, #ff1919 60%, white)">狂信者</span><span style="color:color-mix(in srgb, #630000 60%, white)">ブラッドナイト</span><span style="color:color-mix(in srgb, #3ba0a0 60%, white)">殺し屋</span><span style="color:color-mix(in srgb, #c58bd6 60%, white)">モイラ</span><span style="color:color-mix(in srgb, #e69138 60%, white)">サウナー</span><span style="color:color-mix(in srgb, #f7a8b8 60%, white)">三匹の子豚</span><span style="color:color-mix(in srgb, #f5e663 60%, white)">モディファイアゲッサー</span></div></div>
 
 <main>
-  <h2>できること</h2>
-  <div class="grid">
-    <div class="card"><h3>たくさんの役職</h3><p>TownOfHost の役職に、追加の役職を足しています。効果は <a href="wiki.html">役職 wiki</a> で調べられます。</p></div>
-    <div class="card"><h3>見やすい設定画面</h3><p>役職の検索、右クリックでの追加、プリセット「全役職」が使えます。</p></div>
-    <div class="card"><h3>称号と戦績</h3><p><code>/title</code> で自分の記録を確認。部屋主が <code>/site on</code> にした部屋の成績は <a href="records.html">このサイト</a> にも載ります。</p></div>
-    <div class="card"><h3>便利なコマンド</h3><p><code>/cmd</code> で一覧。暗転は <code>/kf</code> で直せます。定型文やゲッサーのコマンドもあります。</p></div>
+  <div class="stats reveal">
+    <div class="card"><b data-count="288">288</b><small>役職と属性</small></div>
+    <div class="card"><b data-count="240">240</b><small>追加した役職</small></div>
+    <div class="card"><a href="rooms.html" style="text-decoration:none"><b id="open">–</b><small>募集中の部屋</small></a></div>
   </div>
 
-  <h2 id="download">ダウンロードと導入</h2>
-  <div class="card">
-    <p>対応: Among Us 2026.9.29(v19・64bit)以降。BepInEx は同梱していません。</p>
-    <ol>
-      <li>Among Us のフォルダをコピーする(遊んでいる本体は残しておく)</li>
-      <li>コピー先に BepInEx 6(Unity IL2CPP・win-x64、確認した版は 6.0.0-be.735)を入れて、一度起動する</li>
-      <li><a href="https://github.com/kaikomziu/TownOfHost-KR/releases" rel="noopener">Releases</a> の <code>TownOfHost.dll</code> を <code>BepInEx/plugins</code> に入れる</li>
+  <section class="block">
+    <p class="eyebrow">FEATURES</p><h2 class="head">できること</h2>
+    <div class="grid">
+      <div class="card hover feature reveal"><div class="icon">🎭</div><h3>たくさんの役職</h3><p>TownOfHost の役職に、追加の役職を足しています。効果は <a href="wiki.html">役職 wiki</a> で調べられます。</p></div>
+      <div class="card hover feature reveal"><div class="icon">⚙️</div><h3>見やすい設定画面</h3><p>役職の検索、右クリックでの追加、プリセット「全役職」が使えます。</p></div>
+      <div class="card hover feature reveal"><div class="icon">📣</div><h3>部屋募集</h3><p>部屋コードを <a href="rooms.html">このサイト</a> に載せて、一緒に遊ぶ人を募れます。2 時間で自動的に消えます。</p></div>
+      <div class="card hover feature reveal"><div class="icon">🏆</div><h3>称号と戦績</h3><p><code>/title</code> で自分の記録を確認。部屋主が <code>/site on</code> にした部屋の成績は <a href="records.html">このサイト</a> にも載ります。</p></div>
+      <div class="card hover feature reveal"><div class="icon">💬</div><h3>便利なコマンド</h3><p><code>/cmd</code> で一覧。暗転は <code>/kf</code> で直せます。定型文やゲッサーのコマンドもあります。</p></div>
+      <div class="card hover feature reveal"><div class="icon">🤝</div><h3>MOD の無い人とも</h3><p>ホストが入れれば動く作りです(参加者が MOD なしで遊べることは未確認)。</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="download">
+    <p class="eyebrow">DOWNLOAD</p><h2 class="head">ダウンロードと導入</h2>
+    <ol class="steps">
+      <li class="card reveal"><span>Among Us のフォルダをコピーする(遊んでいる本体は残しておく)</span></li>
+      <li class="card reveal"><span>コピー先に BepInEx 6(Unity IL2CPP・win-x64、確認した版は 6.0.0-be.735)を入れて、一度起動する</span></li>
+      <li class="card reveal"><span><a href="https://github.com/kaikomziu/TownOfHost-KR/releases" rel="noopener">Releases</a> の <code>TownOfHost.dll</code> を <code>BepInEx/plugins</code> に入れる</span></li>
     </ol>
-    <p>予備版です。追加した役職などの多くは、ゲーム内の動作をまだ確認していません。</p>
-  </div>
+    <p class="note">対応: Among Us 2026.9.29(v19・64bit)以降。BepInEx は同梱していません。予備版のため、追加した役職などの多くはゲーム内の動作を確認していません。</p>
+  </section>
 
-  <h2>守ってほしいこと</h2>
-  <div class="card">
-    <ul>
-      <li>公開ルームは、「MOD限定公開」で作った部屋だけにする</li>
-      <li>始める前に、参加者へ「TownOfHost の非公式フォークを使っている」と伝える</li>
+  <section class="block">
+    <p class="eyebrow">RULES</p><h2 class="head">守ってほしいこと</h2>
+    <div class="card reveal"><ul style="margin:0;padding-left:20px">
+      <li>ゲーム内の公開ルームは、「MOD限定公開」で作った部屋だけにする</li>
+      <li>始める前に、参加者へ「TownOfHost の非公式フォークを使っている」と伝える(部屋募集で人を呼んだ時も)</li>
       <li><a href="https://www.innersloth.com/among-us-mod-policy/" rel="noopener">Among Us Mod Policy</a> に従う</li>
       <li>不具合は TownOfHost などの本家ではなく、かるわかに伝える</li>
-    </ul>
-  </div>
+    </ul></div>
+  </section>
 
-  <h2>クレジット</h2>
-  <div class="card">
-    <p>制作: かるわか ・ AI(Claude Code)で作成 ・ GPL-3.0<br>
-    フォーク元: <a href="https://github.com/tukasa0001/TownOfHost" rel="noopener">TownOfHost</a><br>
-    役職やコードの出典は <a href="https://github.com/kaikomziu/TownOfHost-KR#クレジット" rel="noopener">README のクレジット</a>、更新内容は <a href="https://github.com/kaikomziu/TownOfHost-KR/blob/main/CHANGELOG.md" rel="noopener">変更履歴</a> にあります。</p>
-  </div>
+  <section class="block">
+    <p class="eyebrow">CREDITS</p><h2 class="head">クレジット</h2>
+    <div class="card reveal">制作: かるわか ・ AI(Claude Code)で作成 ・ GPL-3.0<br>
+      フォーク元: <a href="https://github.com/tukasa0001/TownOfHost" rel="noopener">TownOfHost</a><br>
+      役職やコードの出典は <a href="https://github.com/kaikomziu/TownOfHost-KR#クレジット" rel="noopener">README のクレジット</a>、更新内容は <a href="https://github.com/kaikomziu/TownOfHost-KR/blob/main/CHANGELOG.md" rel="noopener">変更履歴</a> にあります。</div>
+  </section>
 </main>
-
 <footer>
-  <p>TownOfHost-KR は TownOfHost の非公式フォークの、公式サイトです。TownOfHost の開発者、Among Us、Innersloth LLC とは関係ありません。</p>
+  <p>TownOfHost-KR は TownOfHost の非公式フォークの、公式サイトです。制作: かるわか ・ AI(Claude Code)で作成。TownOfHost の開発者、Among Us、Innersloth LLC とは関係ありません。</p>
   <p lang="en">This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.</p>
 </footer>
+<script src="api.js"></script>
+<script>
+tohRpc('toh_room_list').then(rows => document.getElementById('open').textContent = rows.length).catch(() => {});
+// 数字を下から数え上げる
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-count]').forEach(el => {
+  const end = +el.dataset.count, start = performance.now();
+  const step = now => { const t = Math.min(1, (now - start) / 1400); el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3))); if (t < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+});
+</script>
 </body>
 </html>
