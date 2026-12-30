@@ -51,6 +51,14 @@ page = read('site/template.html').replace('__VERSION__', html.escape(version)) \
     .replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('<', '\\u003c'))
 def write(name, s): open(os.path.join(root, 'site', name), 'w', encoding='utf-8', newline='\n').write(s)
 write('wiki.html', page)
-write('index.html', read('site/home.html').replace('__VERSION__', html.escape(version)).replace('__COUNT__', str(len(data))))
+added = [d for d in data if d['source']]
+# トップに流す役職名(2 列。1 列分を 2 回並べて、切れ目なく流す)
+def marquee(rows, cls):
+    chips = ''.join(f'<span style="color:color-mix(in srgb, {d["color"]} 60%, white)">{html.escape(d["name"])}</span>' for d in rows)
+    return f'<div class="{cls}">{chips * 2}</div>'
+pick = added[::max(1, len(added) // 48)]
+home = read('site/home.html').replace('__VERSION__', html.escape(version)).replace('__COUNT__', str(len(data))) \
+    .replace('__ADDED__', str(len(added))).replace('__ROLES__', marquee(pick[::2], '') + marquee(pick[1::2], 'rev'))
+write('index.html', home)
 print(len(data), '役職', {t: sum(d['team'] == t for d in data) for t in dict.fromkeys(d['team'] for d in data)},
       '追加役職', sum(bool(d['source']) for d in data))

@@ -4,47 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TownOfHost-KR 役職 wiki</title>
+<meta name="description" content="TownOfHost-KR の全役職と効果を、検索と陣営ごとに確認できます。">
+<meta name="theme-color" content="#09081a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nav.css">
+<script src="site.js"></script>
 <style>
-  :root { --bg:#121217; --panel:#1d1d26; --text:#ececf2; --sub:#a4a4b4; --accent:#ff8c00; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif; line-height:1.7; }
-  header, main, footer { max-width:1040px; margin:0 auto; padding:16px; }
-  h1 { margin:8px 0 0; font-size:1.7rem; }
-  h1 span { color:var(--accent); }
-  .sub { color:var(--sub); font-size:.85rem; margin:0; }
-  .bar { position:sticky; top:0; background:var(--bg); padding:10px 0; z-index:1; }
-  input { width:100%; padding:10px 14px; border-radius:10px; border:1px solid #33333f; background:var(--panel); color:var(--text); font-size:1rem; }
-  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-  button { padding:6px 14px; border-radius:999px; border:1px solid #33333f; background:var(--panel); color:var(--text); cursor:pointer; font:inherit; font-size:.85rem; }
-  button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#1a1005; font-weight:700; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
-  article { background:var(--panel); border-radius:12px; border-left:6px solid; padding:12px 16px; }
-  article h2 { margin:0; font-size:1.15rem; }
-  .team { color:var(--sub); font-size:.75rem; }
-  .new { background:var(--accent); color:#1a1005; border-radius:4px; padding:0 6px; margin-left:6px; font-weight:700; }
-  .short { margin:2px 0 6px; font-weight:700; font-size:.9rem; }
-  .info { margin:0; white-space:pre-line; font-size:.9rem; }
-  .values { margin:8px 0 0; color:var(--sub); font-size:.8rem; }
-  footer { color:var(--sub); font-size:.8rem; }
-  a { color:var(--accent); }
+  .hero { text-align:center; padding:56px 18px 26px; }
+  .hero h1 { margin:0; font-size:clamp(30px,7vw,54px); }
+  .hero p { color:var(--sub); margin:8px 0 0; }
+  .bar { padding:12px 14px; margin-bottom:16px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  #count { margin:10px 4px 0; color:var(--sub); font-size:12.5px; }
+  #list { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:14px; }
+  article { overflow:hidden; content-visibility:auto; contain-intrinsic-size:auto 260px; }
+  article::before { content:""; position:absolute; inset:0 0 auto; height:4px; background:linear-gradient(90deg,var(--team),transparent); }
+  article::after { content:""; position:absolute; top:-70px; right:-70px; width:150px; height:150px; border-radius:50%; background:var(--team); opacity:.14; filter:blur(30px); }
+  article h2 { margin:2px 0 0; font-size:19px; }
+  .team { color:var(--sub); font-size:11.5px; }
+  .new { background:linear-gradient(135deg,var(--gold),var(--accent)); color:#1d1100; border-radius:6px; padding:0 7px; margin-left:8px; font-weight:800; }
+  .short { margin:4px 0 8px; font-weight:700; font-size:14px; }
+  .info { margin:0; white-space:pre-line; font-size:13.5px; color:#d6d7ee; }
+  .values { margin:12px 0 0; padding-top:10px; border-top:1px dashed var(--line); color:var(--sub); font-size:12px; }
 </style>
 </head>
 <body>
-<header>
-  <p class="sub"><a href="index.html">公式サイト</a> ・ <a href="records.html">称号と戦績</a></p>
-  <h1>TownOfHost<span>-KR</span> 役職 wiki</h1>
-  <p class="sub">v__VERSION__ ・ Among Us の非公式 MOD ・ 制作: かるわか ・ 追加役職のゲーム内の動作は未確認です</p>
+<canvas id="stars"></canvas><div class="glow a"></div><div class="glow b"></div><div class="glow c"></div><nav class="topnav"><a class="brand" href="index.html">TownOfHost<span>-KR</span></a><div class="links"><a href="index.html">ホーム</a><a href="rooms.html">部屋募集</a><a href="wiki.html" aria-current="page">役職 wiki</a><a href="records.html">称号と戦績</a><a href="https://github.com/kaikomziu/TownOfHost-KR" rel="noopener">GitHub</a></div></nav>
+<header class="hero">
+  <p class="eyebrow">WIKI</p>
+  <h1 class="gradient">役職 wiki</h1>
+  <p>v__VERSION__ ・ 追加役職のゲーム内の動作は未確認です ・ バニラの役職は載せていません</p>
 </header>
 <main>
-  <div class="bar">
-    <input id="q" type="search" placeholder="役職名や効果で検索" aria-label="役職名や効果で検索">
+  <div class="card bar">
+    <input id="q" type="search" placeholder="役職名や効果で検索(ひらがなでも OK)" aria-label="役職名や効果で検索">
     <div class="tabs" id="tabs"></div>
-    <p class="sub" id="count" aria-live="polite"></p>
+    <p id="count" aria-live="polite"></p>
   </div>
-  <div class="grid" id="list"></div>
+  <div id="list"></div>
 </main>
 <footer>
-  <p>このページは AI(Claude Code)で作成しました。TownOfHost-KR は <a href="https://github.com/tukasa0001/TownOfHost" rel="noopener">TownOfHost</a> の非公式フォークです。役職の説明は TownOfHost と各出典をもとにしています。Among Us と Innersloth LLC とは関係ありません。バニラの役職は載せていません。</p>
+  <p>TownOfHost-KR は TownOfHost の非公式フォークの、公式サイトです。制作: かるわか ・ AI(Claude Code)で作成。TownOfHost の開発者、Among Us、Innersloth LLC とは関係ありません。</p>
   <p lang="en">This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.</p>
 </footer>
 <script>
@@ -60,7 +62,7 @@ function draw() {
   const shown = roles.filter(r => (team === 'All' || (team === 'New' ? r.source : r.team === team))
     && (!q || norm([r.name, r.id, r.short, r.info].join(' ')).includes(q)));
   $('list').replaceChildren(...shown.map(r => {
-    const card = el('article'); card.style.borderLeftColor = r.color;
+    const card = el('article', 'card hover'); card.style.setProperty('--team', r.color);
     const head = el('div', 'team', teams[r.team]);
     if (r.source) head.append(el('span', 'new', '追加'));
     const h = el('h2', '', r.name); h.style.color = `color-mix(in srgb, ${r.color} 65%, white)`;
@@ -71,7 +73,7 @@ function draw() {
   $('count').textContent = shown.length + ' 件';
 }
 for (const [key, label] of Object.entries(teams)) {
-  const b = el('button', '', label); b.type = 'button'; b.setAttribute('aria-pressed', key === team);
+  const b = el('button', 'chip', label); b.type = 'button'; b.setAttribute('aria-pressed', key === team);
   b.onclick = () => { team = key; for (const x of $('tabs').children) x.setAttribute('aria-pressed', x === b); draw(); };
   $('tabs').append(b);
 }

@@ -141,6 +141,8 @@ MOD を入れていない人がチャットに打つと全員に見えるので�
 
 公式サイトは https://kaikomziu.github.io/TownOfHost-KR/ です。全役職と効果は、役職 wiki(https://kaikomziu.github.io/TownOfHost-KR/wiki.html 、手元では `site/wiki.html`)で検索・陣営ごとに確認できます。役職や説明、版を変えたら `python site/build.py` で作り直します(トップの元は `site/home.html`、wiki の元は `site/template.html`)。
 
+[部屋募集](https://kaikomziu.github.io/TownOfHost-KR/rooms.html)のページで、部屋コードを載せて人を募れます。募集は 2 時間で消え、出した人のブラウザから締め切れます。書いた内容は誰でも見られます。
+
 ## 追加役職
 
 秒数などはすべて初期値で、設定で変えられます。キルできる役職のキルクールは、特に書かなければ 30 秒です。出典が「P-P」の役職は、かるわかの前のフォーク Town Of Host-P-P で作ったものです。
