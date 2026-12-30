@@ -39,6 +39,33 @@ namespace TownOfHost
             return sb.ToString();
         }
 
+        // 1 つのメッセージが長くなりすぎないように、追加分は分けて送る
+        public static string Extra()
+        {
+            var sb = new StringBuilder("<size=70%>");
+            Header(sb, EveryoneColor, "誰でも(その2)");
+            Line(sb, EveryoneColor, "/id", "全員の ID・色・名前");
+            Line(sb, EveryoneColor, "/death", "自分の死因(死んだ後)");
+            Line(sb, EveryoneColor, "/color 色", "色を変える(ロビー)");
+            Line(sb, EveryoneColor, "/name 名前", "名前を変える(ロビー・許可制)");
+            Line(sb, EveryoneColor, "/tpin /tpout", "船の中と外へ(ロビー)");
+            Line(sb, EveryoneColor, "/dice", "サイコロを振る");
+            return sb.ToString();
+        }
+
+        public static string ForHostExtra()
+        {
+            var sb = new StringBuilder("<size=70%>");
+            Header(sb, HostColor, "部屋主専用(その2)");
+            Line(sb, HostColor, "/end", "廃村");
+            Line(sb, HostColor, "/mt", "会議を始める・終わらせる");
+            Line(sb, HostColor, "/kick ID", "追い出す");
+            Line(sb, HostColor, "/ban ID", "BAN する");
+            Line(sb, HostColor, "/rule", "部屋のルールを全員に表示");
+            Line(sb, HostColor, "/name on・off", "/name を許可する");
+            return sb.ToString();
+        }
+
         public static string ForHost()
         {
             var sb = new StringBuilder("<size=70%>");

@@ -65,6 +65,27 @@ namespace TownOfHost
                 Main.isChatCommand = true;
                 switch (args[0])
                 {
+                    case "/kick": // [TOH-KR] 追加のコマンド(部屋主だけ)
+                    case "/ban":
+                    case "/end":
+                    case "/mt":
+                    case "/rule":
+                    case "/name" when args.Length == 2 && args[1] is "on" or "off":
+                        canceled = true;
+                        ExtraCommands.HostOnly(args);
+                        break;
+
+                    case "/id": // [TOH-KR] 追加のコマンド(誰でも)
+                    case "/death":
+                    case "/color":
+                    case "/name":
+                    case "/tpin":
+                    case "/tpout":
+                    case "/dice":
+                        canceled = true;
+                        ExtraCommands.Everyone(PlayerControl.LocalPlayer, args);
+                        break;
+
                     case "/kf": // [TOH-KR] 部屋主が打つと全員の画面を描き直す
                         canceled = true;
                         KillFlashCommand.All();
@@ -106,6 +127,8 @@ namespace TownOfHost
                         canceled = true;
                         __instance.AddChat(PlayerControl.LocalPlayer, CommandList.Title + "\n" + CommandList.ForEveryone());
                         __instance.AddChat(PlayerControl.LocalPlayer, CommandList.ForHost());
+                        __instance.AddChat(PlayerControl.LocalPlayer, CommandList.Extra());
+                        __instance.AddChat(PlayerControl.LocalPlayer, CommandList.ForHostExtra());
                         break;
 
                     case "/win":
@@ -435,6 +458,16 @@ namespace TownOfHost
                     Roles.Impostor.Babel.OnCommand(player, args);
                     break;
 
+                case "/id": // [TOH-KR] 追加のコマンド(誰でも)
+                case "/death":
+                case "/color":
+                case "/name":
+                case "/tpin":
+                case "/tpout":
+                case "/dice":
+                    ExtraCommands.Everyone(player, args);
+                    break;
+
                 case "/kf": // [TOH-KR] 打った本人の画面だけ描き直す
                     KillFlashCommand.Self(player);
                     break;
@@ -445,6 +478,7 @@ namespace TownOfHost
 
                 case "/cmd" when args.Length == 1:
                     Utils.SendMessage(CommandList.ForEveryone(), player.PlayerId, CommandList.Title, removeTags: false);
+                    Utils.SendMessage(CommandList.Extra(), player.PlayerId, CommandList.Title, removeTags: false);
                     break;
 
                 case "/l":

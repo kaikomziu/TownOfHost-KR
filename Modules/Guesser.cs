@@ -101,6 +101,13 @@ public static class Guesser
         _ = new LateTask(() => MeetingVoteManager.Instance?.CheckAndEndMeeting(), 1f, "MeetingKillCheckEnd");
     }
 
+    /// <summary>色の呼び方から色番号を探す(無ければ -1)</summary>
+    public static int FindColor(string word)
+    {
+        word = word.Replace("色", "");
+        return word == "" ? -1 : Array.FindIndex(ColorNames, names => names.Any(n => n.Replace("色", "").Equals(word, StringComparison.OrdinalIgnoreCase)));
+    }
+
     public static PlayerControl FindTarget(string word, out string error)
     {
         error = "その人が見つかりません。色の名前か ID で指定してください";
