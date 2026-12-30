@@ -51,7 +51,7 @@ namespace TownOfHost
         // ==========
         //Sorry for many Japanese comments.
         public const string PluginGuid = "com.karuwaka.townofhost-kr";
-        public const string PluginVersion = "2.7.17";
+        public const string PluginVersion = "2.7.18";
         // 設定・BANリストなどの保存先。本家(TOH_DATA)や旧フォーク(TOHP_DATA)と混ざらないように分ける
         public const string DataDirectory = "./TOHKR_DATA";
         // サポートされている最低のAmongUsバージョン
@@ -331,6 +331,11 @@ namespace TownOfHost
         Avenger = CustomRoles.Avenger,
         Moira = CustomRoles.Moira,
         Fox = CustomRoles.Fox,
+        Parasite = CustomRoles.Parasite, // [TOH-KR]
+        Engraver = CustomRoles.Engraver, // [TOH-KR]
+        Mastermind = CustomRoles.Mastermind, // [TOH-KR]
+        Shinobi = CustomRoles.Shinobi, // [TOH-KR]
+        Squatter = CustomRoles.Squatter, // [TOH-KR]
         Workaholic = CustomRoles.Workaholic,
     }
     /*public enum CustomRoles : byte

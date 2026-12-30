@@ -83,6 +83,8 @@ namespace TownOfHost
                             .Where(p => p.Is(CustomRoles.Lovers) && p.IsAlive())
                             .Do(p => CustomWinnerHolder.WinnerIds.Add(p.PlayerId));
                     }
+                    // [TOH-KR] 寄生者は、ほかの乗っ取りで勝者が変わる前に調べる
+                    var parasites = Main.AllPlayerControls.Where(p => p.GetRoleClass() is Roles.Neutral.Parasite parasite && parasite.CanSteal()).Select(p => p.PlayerId).ToArray();
                     // [TOH-KR] マグロの単独勝利(設定が ON の時)
                     foreach (var pc in Main.AllPlayerControls)
                     {
@@ -134,6 +136,20 @@ namespace TownOfHost
                             Steal(CustomWinner.Akujo, pc.PlayerId);
                             CustomWinnerHolder.WinnerIds.Add(akujo.HonmeiId);
                         }
+                    // [TOH-KR] 寄生者・刻印者・黒幕・忍び・居座り屋の乗っ取り(後のものほど強い)
+                    foreach (var id in parasites) Steal(CustomWinner.Parasite, id);
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Engraver engraver && engraver.CanSteal())
+                            Steal(CustomWinner.Engraver, pc.PlayerId);
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Mastermind mastermind && mastermind.CanSteal())
+                            Steal(CustomWinner.Mastermind, pc.PlayerId);
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Shinobi shinobi && shinobi.CanSteal())
+                            Steal(CustomWinner.Shinobi, pc.PlayerId);
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Squatter squatter && squatter.CanSteal())
+                            Steal(CustomWinner.Squatter, pc.PlayerId);
                     // [TOH-KR] 式神は陰陽師と一緒に勝つ
                     if (CustomWinnerHolder.WinnerTeam == CustomWinner.OrientalShaman)
                         foreach (var pc in Main.AllPlayerControls)

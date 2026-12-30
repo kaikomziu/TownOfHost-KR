@@ -138,6 +138,8 @@ public class MeetingVoteManager
     /// <param name="applyVoteMode">スキップと同数投票の設定を適用するかどうか</param>
     public void EndMeeting(bool applyVoteMode = true)
     {
+        foreach (var role in CustomRoleManager.AllActiveRoles.Values) // [TOH-KR] 忍びは自分への票を調べる
+            if (role is Roles.Neutral.Shinobi shinobi) shinobi.CheckVotes(this);
         var result = CountVotes(applyVoteMode);
         var logName = result.Exiled == null ? (result.IsTie ? "同数" : "スキップ") : result.Exiled.Object.GetNameWithRole();
         logger.Info($"追放者: {logName} で会議を終了します");

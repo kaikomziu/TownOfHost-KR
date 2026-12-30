@@ -460,6 +460,11 @@ public enum CustomRoles
     Consigliere, // [TOH-KR]
     AlphaWolf, // [TOH-KR]
     Kagefumi, // [TOH-KR] オリジナル
+    Parasite, // [TOH-KR] 乗っ取り
+    Engraver, // [TOH-KR] 乗っ取り
+    Mastermind, // [TOH-KR] 乗っ取り
+    Shinobi, // [TOH-KR] 乗っ取り
+    Squatter, // [TOH-KR] 乗っ取り
     Nimrod, // [TOH-KR]
     Jailor, // [TOH-KR]
     Landmine, // [TOH-KR]
