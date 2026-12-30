@@ -423,7 +423,10 @@ MOD を入れていない人がチャットに打つと全員に見えるので�
 
 ## ビルドと導入
 
-DLL は [Releases](https://github.com/kaikomziu/TownOfHost-KR/releases) にあります。BepInEx は含みません。
+[Releases](https://github.com/kaikomziu/TownOfHost-KR/releases) に 2 種類あります。
+
+- `TownOfHost-KR-…-BepInEx-win-x64.zip`: BepInEx 入り。Among Us のフォルダをコピーして、中身を全部展開し、起動するだけです(最初の 1 回は数分かかり、ネット接続が必要です)
+- `TownOfHost.dll`: BepInEx を入れている人向け。下の手順で入れます
 
 1. Among Us のフォルダをコピーします(遊んでいる本体は残しておきます)
 2. コピー先に BepInEx 6(Unity IL2CPP・win-x64、確認した版は 6.0.0-be.735)を入れて、一度起動します
