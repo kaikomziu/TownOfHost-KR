@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>部屋募集 — TownOfHost-KR</title>
-<meta name="description" content="TownOfHost-KR の部屋を募集したり、探したりできます。">
+<title>Among Us 部屋募集 — TownOfHost-KR</title>
+<meta name="description" content="Among Us の部屋を募集したり探したりできます。MOD もバニラも歓迎です。">
 <meta name="theme-color" content="#09081a">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
@@ -34,6 +34,7 @@
   .tags span { padding:2px 9px; border-radius:999px; border:1px solid var(--line); color:var(--sub); }
   .tags span.mod { color:var(--cyan); border-color:rgba(79,216,255,.45); }
   .tags span.free { color:var(--green); border-color:rgba(78,240,160,.45); }
+  .tags span.game { color:var(--gold); border-color:rgba(255,215,106,.5); font-weight:800; }
   .acts { display:grid; gap:6px; }
   @media (max-width:560px) { .room { grid-template-columns:1fr; gap:8px; } .acts { grid-auto-flow:column; justify-content:start; } }
   .empty { text-align:center; color:var(--sub); padding:40px 16px; }
@@ -44,7 +45,7 @@
 <header class="hero">
   <p class="eyebrow">ROOMS</p>
   <h1 class="gradient">部屋募集</h1>
-  <p>TownOfHost-KR で一緒に遊ぶ人を募集しよう。募集は 2 時間で消えます。</p>
+  <p>Among Us で一緒に遊ぶ人を募集しよう。どの MOD でも、バニラでも OK。募集は 2 時間で消えます。</p>
 </header>
 <main>
   <div class="layout">
@@ -54,6 +55,12 @@
       <input id="code" maxlength="6" autocomplete="off" spellcheck="false" placeholder="ABCDEF" required pattern="[A-Za-z]{4}|[A-Za-z]{6}">
       <label for="region">サーバー</label>
       <select id="region"><option value="asia">アジア</option><option value="na">北アメリカ</option><option value="eu">ヨーロッパ</option></select>
+      <label for="game">遊び方</label>
+      <select id="game">
+        <option>TownOfHost-KR</option><option>バニラ(MODなし)</option><option>TownOfHost(本家)</option><option>TownOfHost-Pko</option>
+        <option>SuperNewRoles</option><option>Nebula on the Ship</option><option>Endless Host Roles</option><option>The Other Roles</option><option value="">その他(自分で入力)</option>
+      </select>
+      <input id="other" maxlength="30" placeholder="MOD の名前" aria-label="MOD の名前" style="margin-top:8px" hidden>
       <label for="mode">参加できる人</label>
       <select id="mode"><option value="code">コードで参加(MOD なしでも可)</option><option value="mod">MOD限定(全員 MOD が必要)</option></select>
       <label for="host">部屋主の名前(20 文字まで)</label>
@@ -70,6 +77,7 @@
         <button class="chip" type="button" data-f="asia" aria-pressed="false">アジア</button>
         <button class="chip" type="button" data-f="na" aria-pressed="false">北アメリカ</button>
         <button class="chip" type="button" data-f="eu" aria-pressed="false">ヨーロッパ</button>
+        <select id="kind" aria-label="遊び方で絞り込む" style="width:auto;padding:7px 12px;font-size:13px"><option value="">すべての遊び方</option></select>
         <span class="count" id="count"></span>
         <button class="btn small" type="button" id="reload">更新</button>
       </div>
@@ -90,20 +98,25 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 let token = store.get('toh-room-token');
 if (!token) { token = Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join(''); store.set('toh-room-token', token); }
 let mine = JSON.parse(store.get('toh-room-mine') || '[]');
-let rows = [], filter = '';
+let rows = [], filter = '', kind = '';
 $('host').value = store.get('toh-room-host') || '';
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 const say = (text, ok) => { $('msg').textContent = text; $('msg').className = 'msg ' + (ok ? 'ok' : 'ng'); };
 const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 60000)); return m < 1 ? 'たった今' : m < 60 ? m + ' 分前' : Math.floor(m / 60) + ' 時間前'; };
 
 function draw() {
-  const shown = rows.filter(r => !filter || r.region === filter);
+  // 絞り込みの選択肢は、いま募集されている遊び方から作る
+  const kinds = [...new Set(rows.map(r => r.game))].sort();
+  if (kind && !kinds.includes(kind)) kinds.push(kind);
+  $('kind').replaceChildren(new Option('すべての遊び方', ''), ...kinds.map(k => new Option(k, k)));
+  $('kind').value = kind;
+  const shown = rows.filter(r => (!filter || r.region === filter) && (!kind || r.game === kind));
   $('count').textContent = shown.length + ' 部屋';
   if (!shown.length) { $('rooms').replaceChildren(el('div', 'card empty', 'いま募集中の部屋はありません。最初の募集を出してみよう。')); return; }
   $('rooms').replaceChildren(...shown.map((r, i) => {
     const card = el('article', 'card hover room'); card.style.animationDelay = Math.min(i, 8) * 60 + 'ms';
     const body = el('div'), tags = el('div', 'tags'), acts = el('div', 'acts');
-    tags.append(el('span', '', REGION[r.region]), el('span', r.mode === 'mod' ? 'mod' : 'free', r.mode === 'mod' ? 'MOD限定' : 'コードで参加'), el('span', '', ago(r.created_at)));
+    tags.append(el('span', 'game', r.game), el('span', '', REGION[r.region]), el('span', r.mode === 'mod' ? 'mod' : 'free', r.mode === 'mod' ? 'MOD限定' : 'コードで参加'), el('span', '', ago(r.created_at)));
     body.append(tags, el('div', 'who', r.host), el('div', 'note', r.comment));
     const copy = el('button', 'btn small', 'コピー'); copy.type = 'button';
     copy.onclick = async () => { try { await navigator.clipboard.writeText(r.code); copy.textContent = 'コピーした'; } catch { copy.textContent = r.code; } setTimeout(() => copy.textContent = 'コピー', 1600); };
@@ -118,7 +131,7 @@ function draw() {
   }));
 }
 async function load() {
-  try { rows = await tohRpc('toh_room_list'); draw(); }
+  try { rows = await tohRpc('toh_room_list_v2'); draw(); }
   catch (e) { $('rooms').replaceChildren(el('div', 'card empty', e.message)); }
 }
 $('form').addEventListener('submit', async e => {
@@ -126,8 +139,10 @@ $('form').addEventListener('submit', async e => {
   const button = e.submitter, code = $('code').value.trim().toUpperCase();
   button.disabled = true; say('送信中…', true);
   try {
-    await tohRpc('toh_room_post', { p_token: token, p_code: code, p_region: $('region').value, p_mode: $('mode').value, p_host: $('host').value, p_comment: $('comment').value });
+    await tohRpc('toh_room_post_v2', { p_token: token, p_code: code, p_region: $('region').value, p_mode: $('mode').value, p_game: $('game').value || $('other').value, p_host: $('host').value, p_comment: $('comment').value });
     store.set('toh-room-host', $('host').value);
+    store.set('toh-room-game', $('game').value);
+    store.set('toh-room-other', $('other').value);
     mine = [...new Set([...mine, code])].slice(-10); store.set('toh-room-mine', JSON.stringify(mine));
     say('募集を出しました', true);
     await load();
@@ -141,6 +156,18 @@ $('filters').addEventListener('click', e => {
   draw();
 });
 $('reload').onclick = load;
+$('kind').onchange = () => { kind = $('kind').value; draw(); };
+// 「その他」は名前の欄を出す。バニラは全員 MOD なしなので、MOD限定は選べない
+function syncGame() {
+  const value = $('game').value, vanilla = value.startsWith('バニラ');
+  $('other').hidden = value !== ''; $('other').required = value === '';
+  $('mode').options[1].disabled = vanilla; if (vanilla) $('mode').value = 'code';
+}
+$('game').onchange = syncGame;
+const savedGame = store.get('toh-room-game');
+if (savedGame !== null && [...$('game').options].some(o => o.value === savedGame)) $('game').value = savedGame;
+$('other').value = store.get('toh-room-other') || '';
+syncGame();
 load();
 setInterval(() => { if (!document.hidden) load(); }, 30000);
 </script>

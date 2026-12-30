@@ -66,7 +66,7 @@
     <div class="grid">
       <div class="card hover feature reveal"><div class="icon">🎭</div><h3>たくさんの役職</h3><p>TownOfHost の役職に、追加の役職を足しています。効果は <a href="wiki.html">役職 wiki</a> で調べられます。</p></div>
       <div class="card hover feature reveal"><div class="icon">⚙️</div><h3>見やすい設定画面</h3><p>役職の検索、右クリックでの追加、プリセット「全役職」が使えます。</p></div>
-      <div class="card hover feature reveal"><div class="icon">📣</div><h3>部屋募集</h3><p>部屋コードを <a href="rooms.html">このサイト</a> に載せて、一緒に遊ぶ人を募れます。2 時間で自動的に消えます。</p></div>
+      <div class="card hover feature reveal"><div class="icon">📣</div><h3>部屋募集</h3><p>部屋コードを <a href="rooms.html">このサイト</a> に載せて、一緒に遊ぶ人を募れます。ほかの MOD やバニラの部屋でも使えます。2 時間で消えます。</p></div>
       <div class="card hover feature reveal"><div class="icon">🏆</div><h3>称号と戦績</h3><p><code>/title</code> で自分の記録を確認。部屋主が <code>/site on</code> にした部屋の成績は <a href="records.html">このサイト</a> にも載ります。</p></div>
       <div class="card hover feature reveal"><div class="icon">💬</div><h3>便利なコマンド</h3><p><code>/cmd</code> で一覧。暗転は <code>/kf</code> で直せます。定型文やゲッサーのコマンドもあります。</p></div>
       <div class="card hover feature reveal"><div class="icon">🤝</div><h3>MOD の無い人とも</h3><p>ホストが入れれば動く作りです(参加者が MOD なしで遊べることは未確認)。</p></div>
@@ -106,7 +106,7 @@
 </footer>
 <script src="api.js"></script>
 <script>
-tohRpc('toh_room_list').then(rows => document.getElementById('open').textContent = rows.length).catch(() => {});
+tohRpc('toh_room_list_v2').then(rows => document.getElementById('open').textContent = rows.length).catch(() => {});
 // 数字を下から数え上げる
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-count]').forEach(el => {
   const end = +el.dataset.count, start = performance.now();

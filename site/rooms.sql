@@ -61,3 +61,27 @@ $$;
 
 revoke all on function public.toh_room_post(text, text, text, text, text, text), public.toh_room_close(text, text), public.toh_room_list() from public;
 grant execute on function public.toh_room_post(text, text, text, text, text, text), public.toh_room_close(text, text), public.toh_room_list() to anon, authenticated;
+
+-- 遊び方(MOD の名前やバニラ)を選べるようにする追加分
+alter table public.toh_listings add column if not exists game text not null default 'TownOfHost-KR';
+
+create or replace function public.toh_room_post_v2(p_token text, p_code text, p_region text, p_mode text, p_game text, p_host text, p_comment text)
+returns void language plpgsql security definer set search_path = public as $$
+declare
+  kind text := trim(coalesce(p_game, ''));
+begin
+  if length(kind) < 1 or length(kind) > 30 then raise exception '遊び方(MOD の名前)は 1〜30 文字です'; end if;
+  if kind ~* '(https?:|www\.|discord\.gg|\.com/)' then raise exception 'URL は書けません'; end if;
+  perform toh_room_post(p_token, p_code, p_region, p_mode, p_host, p_comment);
+  update toh_listings set game = kind where code = upper(trim(p_code));
+end $$;
+
+create or replace function public.toh_room_list_v2()
+returns table (code text, region text, mode text, game text, host text, comment text, created_at timestamptz, expires_at timestamptz)
+language sql stable security definer set search_path = public as $$
+  select code, region, mode, game, host, comment, created_at, expires_at
+  from toh_listings where expires_at > now() order by created_at desc limit 100
+$$;
+
+revoke all on function public.toh_room_post_v2(text, text, text, text, text, text, text), public.toh_room_list_v2() from public;
+grant execute on function public.toh_room_post_v2(text, text, text, text, text, text, text), public.toh_room_list_v2() to anon, authenticated;
