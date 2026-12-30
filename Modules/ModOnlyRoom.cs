@@ -1,12 +1,15 @@
+using System;
+using AmongUs.Matchmaking;
 using HarmonyLib;
 using InnerNet;
 
 namespace TownOfHost;
 
 /// <summary>
-/// [TOH-KR] MOD限定公開。Among Us 公式の MOD 登録(CurrentModRegistration)で部屋を作ると、
-/// 同じ GUID を登録した人の検索にだけ出て、MOD の無い人は入れない。
-/// 参考: https://github.com/Innersloth-LLC/AmongUsModdingInformation
+/// [TOH-KR] 公開ルーム。Among Us 公式の MOD 登録(CurrentModRegistration)で部屋を作ると、公開にでき、
+/// 同じ GUID を登録した人の「ゲームを探す」に出る。MOD の無い人は部屋コードで参加する。
+/// TownOfHost_L(GPL-3.0)と同じ形: 公式サーバーの部屋にだけ GUID を付け、中身の無い MOD 条件を掃除する。
+/// 参考: https://github.com/haru03741-glitch/TownOfHost_L / https://github.com/Innersloth-LLC/AmongUsModdingInformation
 /// </summary>
 public static class ModOnlyRoom
 {
@@ -28,7 +31,21 @@ public static class ModOnlyRoom
     public static bool CanMakePublic => Main.AllowPublicRoom || IsCurrentRoom;
 
     private static void Register(bool use)
-        => CurrentModRegistration.ModRegistrationGuidString = use ? ModGuid : string.Empty;
+        => CurrentModRegistration.ModRegistrationGuidString = use && IsOfficialRegion ? ModGuid : string.Empty;
+
+    // 独自サーバーは MOD 登録に対応していないことがあるので、公式サーバーだけにする
+    private static bool IsOfficialRegion
+    {
+        get
+        {
+            try
+            {
+                var ping = ServerManager.Instance?.CurrentRegion?.PingServer;
+                return string.IsNullOrEmpty(ping) || ping.EndsWith("among.us", StringComparison.OrdinalIgnoreCase);
+            }
+            catch { return true; }
+        }
+    }
 
     /// <summary>設定を切り替えたとき、オンライン画面を開いたとき</summary>
     public static void Apply() => Register(Enabled);
@@ -44,7 +61,7 @@ public static class ModOnlyRoom
     {
         public static void Prefix()
         {
-            hostPending = IsOnline && Enabled;
+            hostPending = IsOnline && Enabled && IsOfficialRegion;
             hostedGameId = 0;
             ApplyForConnection();
         }
@@ -80,6 +97,26 @@ public static class ModOnlyRoom
         public static void Prefix() => Apply();
     }
 
+    // GUID を外した後に残る「中身の無い MOD 条件」があると検索が失敗するので取り除く
+    [HarmonyPatch(typeof(CurrentModRegistration), nameof(CurrentModRegistration.UpdateFilterSetWithModRegistrationSettings))]
+    private static class FilterSetPatch
+    {
+        public static void Postfix(GameFilterSet __0)
+        {
+            try
+            {
+                var filters = __0?.Filters;
+                if (filters == null) return;
+                for (var i = filters.Count - 1; i >= 0; i--)
+                {
+                    var filter = filters[i];
+                    if (filter != null && filter.OptionType == GameFilter.FILTER_TYPE_MOD && filter.SubFilter == null) filters.RemoveAt(i);
+                }
+            }
+            catch (Exception ex) { Logger.Warn($"MOD の検索条件の掃除に失敗: {ex.Message}", "ModOnlyRoom"); }
+        }
+    }
+
     [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameJoined))]
     private static class JoinedPatch
     {
@@ -88,7 +125,7 @@ public static class ModOnlyRoom
             if (!hostPending) return;
             hostPending = false;
             hostedGameId = AmongUsClient.Instance.GameId;
-            Logger.Info("MOD限定の部屋を作成", "ModOnlyRoom");
+            Logger.Info("公開できる部屋を作成", "ModOnlyRoom");
         }
     }
 }
