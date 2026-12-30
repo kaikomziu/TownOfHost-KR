@@ -756,7 +756,11 @@ namespace TownOfHost
         {
             if (!AmongUsClient.Instance.AmHost) return;
             if (title == "") title = "<color=#aaaaff>" + GetString("DefaultSystemMessageTitle") + "</color>";
-            Main.MessagesToSend.Add((removeTags ? text.RemoveHtmlTags() : text, sendTo, title));
+            if (removeTags) text = text.RemoveHtmlTags();
+            // [TOH-KR] 長いメッセージは分けて送る
+            var parts = MessageSplitter.Split(text);
+            if (parts.Count == 0) Main.MessagesToSend.Add((text, sendTo, title));
+            else foreach (var part in parts) Main.MessagesToSend.Add((part, sendTo, title));
         }
         public static void ApplySuffix()
         {
