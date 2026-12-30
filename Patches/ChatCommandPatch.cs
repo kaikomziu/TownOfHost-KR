@@ -70,6 +70,11 @@ namespace TownOfHost
                 Main.isChatCommand = true;
                 switch (args[0])
                 {
+                    case "/mod": // [TOH-KR] モデレーターの任命
+                        canceled = true;
+                        Moderators.HostCommand(args);
+                        break;
+
                     case "/kick": // [TOH-KR] 追加のコマンド(部屋主だけ)
                     case "/ban":
                     case "/end":
@@ -443,6 +448,15 @@ namespace TownOfHost
             string subArgs = "";
             switch (args[0])
             {
+                case "/mod": // [TOH-KR] モデレーター
+                case "/kick":
+                case "/ban":
+                case "/warn":
+                case "/say":
+                case "/end":
+                    Moderators.Command(player, args);
+                    break;
+
                 case "/bl": // [TOH-KR] 天秤
                 case "/balance":
                     Roles.Crewmate.Balance.OnCommand(player, args);

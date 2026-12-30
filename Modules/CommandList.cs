@@ -46,6 +46,7 @@ namespace TownOfHost
             Header(sb, EveryoneColor, "誰でも(その2)");
             Line(sb, EveryoneColor, "/id", "全員の ID・色・名前");
             Line(sb, EveryoneColor, "/title", "称号と戦績(/title ID でほかの人)");
+            Line(sb, EveryoneColor, "/mod", "モデレーターができること");
             Line(sb, EveryoneColor, "/hp", "公式サイト(/homepage)");
             Line(sb, EveryoneColor, "/site", "実績サイトの場所");
             Line(sb, EveryoneColor, "/death", "自分の死因(死んだ後)");
@@ -65,6 +66,7 @@ namespace TownOfHost
             Line(sb, HostColor, "/kick ID", "追い出す");
             Line(sb, HostColor, "/ban ID", "BAN する");
             Line(sb, HostColor, "/site on・off", "成績をサイトに送る");
+            Line(sb, HostColor, "/mod add・del ID", "モデレーターの任命");
             Line(sb, HostColor, "/rule", "部屋のルールを全員に表示");
             Line(sb, HostColor, "/name on・off", "/name を許可する");
             return sb.ToString();

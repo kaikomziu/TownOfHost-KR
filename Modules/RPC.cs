@@ -94,6 +94,9 @@ namespace TownOfHost
                         // このフォークは 2.x なので、番号ではなく残りデータの有無で判定する(TownOfHost-Pko 非公式フォーク v1.11.1 と同じ修正)
                         string forkId = reader.BytesRemaining > 0 ? reader.ReadString() : Main.OriginalForkId;
                         Main.playerVersion[__instance.PlayerId] = new PlayerVersion(version, tag, forkId);
+                        // [TOH-KR] MOD を入れた人だと分かった時点で、設定を送る
+                        if (AmongUsClient.Instance.AmHost && forkId == Main.ForkId && version.ToString() == Main.PluginVersion)
+                            RPC.SyncCustomSettingsRPC(__instance.GetClientId());
                     }
                     catch
                     {
@@ -109,10 +112,12 @@ namespace TownOfHost
                     RPC.RpcVersionCheck();
                     break;
                 case CustomRPC.SyncCustomSettings:
-                    foreach (var co in OptionItem.AllOptions)
+                    // [TOH-KR] 小分けで届くので、先頭の番号から順に受け取る
+                    var optionIndex = reader.ReadPackedInt32();
+                    while (reader.BytesRemaining > 0 && optionIndex < OptionItem.AllOptions.Count)
                     {
                         //すべてのカスタムオプションについてインデックス値で受信
-                        co.SetValue(reader.ReadPackedInt32());
+                        OptionItem.AllOptions[optionIndex++].SetValue(reader.ReadPackedInt32());
                     }
                     break;
                 case CustomRPC.SetDeathReason:
@@ -154,16 +159,36 @@ namespace TownOfHost
     static class RPC
     {
         //SyncCustomSettingsRPC Sender
-        public static void SyncCustomSettingsRPC()
+        // [TOH-KR] 全部の設定を 1 回で全員に送ると 1400 バイトを超え、公式サーバーがホストを Hacking で切断する。
+        // MOD を入れた人にだけ、番号を付けて小分けにして送る(バニラの人には読めないので送らない)
+        public static void SyncCustomSettingsRPC(int targetClientId = -1)
         {
             if (!AmongUsClient.Instance.AmHost) return;
-            MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(PlayerControl.LocalPlayer.NetId, (byte)CustomRPC.SyncCustomSettings, SendOption.Reliable, -1);
-            foreach (var co in OptionItem.AllOptions)
+            if (targetClientId < 0)
             {
-                //すべてのカスタムオプションについてインデックス値で送信
-                writer.WritePacked(co.GetValue());
+                foreach (var pc in Main.AllPlayerControls)
+                {
+                    if (pc == PlayerControl.LocalPlayer || !pc.IsModClient()) continue;
+                    var clientId = pc.GetClientId();
+                    if (clientId >= 0) SyncCustomSettingsRPC(clientId);
+                }
+                return;
             }
-            AmongUsClient.Instance.FinishRpcImmediately(writer);
+            const int chunkBytes = 500;
+            var options = OptionItem.AllOptions;
+            var index = 0;
+            while (index < options.Count)
+            {
+                MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(PlayerControl.LocalPlayer.NetId, (byte)CustomRPC.SyncCustomSettings, SendOption.Reliable, targetClientId);
+                writer.WritePacked(index);
+                while (index < options.Count && writer.Length < chunkBytes)
+                {
+                    //すべてのカスタムオプションについてインデックス値で送信
+                    writer.WritePacked(options[index].GetValue());
+                    index++;
+                }
+                AmongUsClient.Instance.FinishRpcImmediately(writer);
+            }
         }
         public static void PlaySoundRPC(byte PlayerID, Sounds sound)
         {
