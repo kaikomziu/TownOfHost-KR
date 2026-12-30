@@ -459,6 +459,7 @@ public enum CustomRoles
     Zombie, // [TOH-KR]
     Consigliere, // [TOH-KR]
     AlphaWolf, // [TOH-KR]
+    Kagefumi, // [TOH-KR] オリジナル
     Framer, // [TOH-KR]
     Transposer, // [TOH-KR]
     YinYanger, // [TOH-KR]
