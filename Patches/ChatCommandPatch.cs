@@ -65,6 +65,11 @@ namespace TownOfHost
                 Main.isChatCommand = true;
                 switch (args[0])
                 {
+                    case "/kf": // [TOH-KR] 部屋主が打つと全員の画面を描き直す
+                        canceled = true;
+                        KillFlashCommand.All();
+                        break;
+
                     case "/bl": // [TOH-KR] 天秤
                     case "/balance":
                         canceled = true;
@@ -428,6 +433,10 @@ namespace TownOfHost
 
                 case "/babel": // [TOH-KR]
                     Roles.Impostor.Babel.OnCommand(player, args);
+                    break;
+
+                case "/kf": // [TOH-KR] 打った本人の画面だけ描き直す
+                    KillFlashCommand.Self(player);
                     break;
 
                 case "/discord": // [TOH-KR]

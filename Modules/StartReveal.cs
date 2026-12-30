@@ -133,7 +133,9 @@ public static class StartReveal
         // 黒い背景で読めるように、暗い色は明るくする
         if (light < 0.5f && color.maxColorComponent < 0.9f) color = Color.Lerp(color, Color.white, (0.5f - light) / (1f - light));
 
-        var head = "<line-height=0><size=12000%><#000000>█</color></size><br>"
+        // 黒い背景と文字を同じ日本語フォントにする。フォントが分かれると別々に描かれ、背景が文字の手前に出て文字が欠ける
+        // (TownOfHost_L の Modules/IntroRolePage.cs と同じ指定)
+        var head = "<font=\"NotoSansJP-Regular SDF\"><line-height=0><size=12000%><#000000>█</color></size><br>"
             + $"<#{ColorUtility.ToHtmlStringRGB(color)}>"
             + Line(GetString("StartReveal.Title"), 357, 40.3f)
             + Line(GetString(role.ToString()), 640, 70.5f);
