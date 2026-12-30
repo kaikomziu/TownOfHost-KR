@@ -46,6 +46,7 @@ namespace TownOfHost
             Header(sb, EveryoneColor, "誰でも(その2)");
             Line(sb, EveryoneColor, "/id", "全員の ID・色・名前");
             Line(sb, EveryoneColor, "/title", "称号と戦績(/title ID でほかの人)");
+            Line(sb, EveryoneColor, "/hp", "公式サイト(/homepage)");
             Line(sb, EveryoneColor, "/site", "実績サイトの場所");
             Line(sb, EveryoneColor, "/death", "自分の死因(死んだ後)");
             Line(sb, EveryoneColor, "/color 色", "色を変える(ロビー)");

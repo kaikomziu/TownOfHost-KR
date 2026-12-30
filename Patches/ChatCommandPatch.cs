@@ -46,6 +46,11 @@ namespace TownOfHost
                     canceled = true;
                     Utils.DumpLog();
                     break;
+                case "/hp": // [TOH-KR] 公式サイトを開く(部屋主でなくても使える)
+                case "/homepage":
+                    canceled = true;
+                    HomePage.Open();
+                    break;
                 case "/v":
                 case "/version":
                     canceled = true;
@@ -474,6 +479,11 @@ namespace TownOfHost
 
                 case "/kf": // [TOH-KR] 打った本人の画面だけ描き直す
                     KillFlashCommand.Self(player);
+                    break;
+
+                case "/hp": // [TOH-KR] ほかの人には住所を返す(相手の画面のブラウザは開けない)
+                case "/homepage":
+                    Utils.SendMessage(HomePage.Text, player.PlayerId);
                     break;
 
                 case "/discord": // [TOH-KR]

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>困ったとき — TownOfHost-KR</title>
+<meta name="description" content="TownOfHost-KR の導入や試合で困ったときの対処。">
+<meta name="theme-color" content="#09081a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nav.css">
+<script src="site.js"></script>
+<style>
+  .hero { text-align:center; padding:56px 18px 28px; }
+  .hero h1 { margin:0; font-size:clamp(30px,7vw,54px); }
+  .hero p { color:var(--sub); margin:8px 0 0; }
+  main.narrow { max-width:820px; }
+  code { background:rgba(0,0,0,.45); border-radius:6px; padding:1px 7px; font-size:.92em; }
+  details { padding:0; margin-bottom:10px; }
+  summary { cursor:pointer; list-style:none; padding:16px 20px; font-weight:800; display:flex; justify-content:space-between; gap:12px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"＋"; color:var(--accent); transition:transform .3s var(--ease); }
+  details[open] summary::after { transform:rotate(45deg); }
+  details > :not(summary) { margin:0 20px 16px; font-size:14px; color:#d6d7ee; }
+  details > ul { padding-left:20px; }
+  details[open] > :not(summary) { animation:open .35s var(--ease); }
+  @keyframes open { from { opacity:0; transform:translateY(-6px); } }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="glow a"></div><div class="glow b"></div><div class="glow c"></div><nav class="topnav"><a class="brand" href="index.html">TownOfHost<span>-KR</span></a><div class="links"><a href="index.html">ホーム</a><a href="news.html">お知らせ</a><a href="rooms.html">部屋募集</a><a href="wiki.html">役職 wiki</a><a href="commands.html">コマンド</a><a href="records.html">称号と戦績</a><a href="help.html" aria-current="page">困ったとき</a><a href="https://github.com/kaikomziu/TownOfHost-KR" rel="noopener">GitHub</a></div></nav>
+<header class="hero">
+  <p class="eyebrow">HELP</p>
+  <h1 class="gradient">困ったとき</h1>
+  <p>質問を押すと答えが開きます。</p>
+</header>
+<main class="narrow">
+<h2 class="head" style="font-size:20px;margin:32px 0 12px">起動・導入</h2><details class="card"><summary>MOD が入らない・いつもの画面のまま</summary><p>次を確認してください。</p><ul><li><code>winhttp.dll</code> が <code>Among Us.exe</code> と同じ場所にあるか(zip を展開して、もう 1 段フォルダができていないか)</li><li>起動しているのが、コピーしたほうのフォルダの <code>Among Us.exe</code> か</li><li>Among Us が 2026.9.29(v19・64bit)以降か</li><li><a href="https://github.com/kaikomziu/TownOfHost-KR/releases" rel="noopener">最新の版</a>を使っているか</li></ul></details><details class="card"><summary>最初の起動がとても長い</summary><p>最初の 1 回は、BepInEx が準備をするため数分かかります。ネット接続が必要です。黒いウィンドウが動いている間は、閉じずに待ってください。</p></details><details class="card"><summary>元の Among Us に戻したい</summary><p>コピーしたフォルダを削除するだけです。元のフォルダは変わっていません。</p></details><h2 class="head" style="font-size:20px;margin:32px 0 12px">部屋・参加</h2><details class="card"><summary>公開ルームが作れない</summary><p>公開にできるのは、「MOD限定公開」を ON にしてから作った部屋だけです。設定 → 全般 → MOD の設定ボタンの中にあります。作った後に切り替えても、その部屋は変わりません。</p></details><details class="card"><summary>一緒に遊ぶ人がいない</summary><p><a href="rooms.html">部屋募集</a>に部屋コードを載せて募れます。</p></details><details class="card"><summary>MOD を入れていない人は参加できる?</summary><p>MOD限定公開が OFF の部屋なら、コードで参加できる作りです(ゲーム内の動作は未確認の部分があります)。ON の部屋は、全員に MOD が必要です。</p></details><h2 class="head" style="font-size:20px;margin:32px 0 12px">試合中</h2><details class="card"><summary>画面が暗いまま戻らない</summary><p>チャットで <code>/kf</code> と打ってください。画面が描き直されます。部屋主が打つと全員に効きます。</p></details><details class="card"><summary>能力のコマンドを、ほかの人に見られたくない</summary><p>会議中に自分へ投票すると、能力の操作に切り替わります。コマンドは一瞬見えることがあります。</p></details><details class="card"><summary>チャットに URL を書くと消える</summary><p>Among Us が伏せるためです。<code>/discord</code> の内容は、<code>https://</code> を付けずに書いてください。</p></details><h2 class="head" style="font-size:20px;margin:32px 0 12px">記録・設定</h2><details class="card"><summary>実績ページに自分の記録が出ない</summary><p>記録が載るのは、部屋主が <code>/site on</code> にした部屋の試合だけです。フレンドコードが必要で、廃村の試合は数えません。</p></details><details class="card"><summary>設定やファイルはどこにある?</summary><p>ゲームのフォルダの <code>TOHKR_DATA</code> です。<code>template.txt</code>(定型文)、<code>rule.txt</code>(部屋のルール)、<code>discord.txt</code> があります。</p></details><details class="card"><summary>不具合を見つけた</summary><p>TownOfHost などの本家ではなく、かるわかに伝えてください。<a href="https://github.com/kaikomziu/TownOfHost-KR/issues" rel="noopener">GitHub の Issues</a> に書けます。<code>BepInEx/LogOutput.log</code> があると原因を調べやすいです(パソコンのユーザー名が含まれることがあるので、載せる前に確認してください)。</p></details>
+</main>
+<footer>
+  <p>TownOfHost-KR は TownOfHost の非公式フォークの、公式サイトです。制作: かるわか ・ AI(Claude Code)で作成。TownOfHost の開発者、Among Us、Innersloth LLC とは関係ありません。</p>
+  <p lang="en">This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.</p>
+</footer>
+</body>
+</html>

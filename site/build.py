@@ -1,4 +1,4 @@
-# 公式サイトのトップ(index.html)と役職 wiki(wiki.html)を MOD のソースから作る。使い方: python site/build.py
+# 公式サイトのトップ(index.html)、役職 wiki(wiki.html)、お知らせ(news.html)を MOD のソースから作る。使い方: python site/build.py
 import csv, glob, html, json, os, re
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -60,5 +60,16 @@ pick = added[::max(1, len(added) // 48)]
 home = read('site/home.html').replace('__VERSION__', html.escape(version)).replace('__COUNT__', str(len(data))) \
     .replace('__ADDED__', str(len(added))).replace('__ROLES__', marquee(pick[::2], '') + marquee(pick[1::2], 'rev'))
 write('index.html', home)
+
+# お知らせ: 変更履歴の見出しと箇条書きから作る(未公開の版は載せない)
+def inline(t): return re.sub(r'`([^`]+)`', r'<code>\1</code>', html.escape(t, quote=False))
+entries = []
+for block in re.split(r'^## ', read('CHANGELOG.md'), flags=re.M)[1:]:
+    head, _, body = block.partition('\n')
+    if '未公開' in head: continue
+    when, _, title = head.partition(' — ')
+    items = ''.join(f'<li>{inline(l.strip()[2:])}</li>' for l in body.splitlines() if l.strip().startswith('- '))
+    entries.append(f'<article class="card entry"><time>{html.escape(when.replace(" JST", ""))}</time><h2>{inline(title)}</h2><ul>{items}</ul></article>')
+write('news.html', read('site/news_template.html').replace('__NEWS__', '\n'.join(entries)))
 print(len(data), '役職', {t: sum(d['team'] == t for d in data) for t in dict.fromkeys(d['team'] for d in data)},
       '追加役職', sum(bool(d['source']) for d in data))
