@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お知らせ — TownOfHost-KR</title>
+<meta name="description" content="TownOfHost-KR の更新内容。">
+<meta name="theme-color" content="#09081a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Outfit:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nav.css">
+<script src="site.js"></script>
+<style>
+  .hero { text-align:center; padding:56px 18px 28px; }
+  .hero h1 { margin:0; font-size:clamp(30px,7vw,54px); }
+  .hero p { color:var(--sub); margin:8px 0 0; }
+  main.narrow { max-width:820px; }
+  code { background:rgba(0,0,0,.45); border-radius:6px; padding:1px 7px; font-size:.92em; }
+  .entry { margin-bottom:14px; }
+  .entry time { font-family:"Outfit",sans-serif; color:var(--accent); font-size:13px; letter-spacing:.04em; }
+  .entry h2 { margin:2px 0 8px; font-size:19px; }
+  .entry ul { margin:0; padding-left:20px; font-size:14px; color:#d6d7ee; }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><div class="glow a"></div><div class="glow b"></div><div class="glow c"></div><nav class="topnav"><a class="brand" href="index.html">TownOfHost<span>-KR</span></a><div class="links"><a href="index.html">ホーム</a><a href="news.html" aria-current="page">お知らせ</a><a href="rooms.html">部屋募集</a><a href="wiki.html">役職 wiki</a><a href="commands.html">コマンド</a><a href="records.html">称号と戦績</a><a href="help.html">困ったとき</a><a href="https://github.com/kaikomziu/TownOfHost-KR" rel="noopener">GitHub</a></div></nav>
+<header class="hero">
+  <p class="eyebrow">NEWS</p>
+  <h1 class="gradient">お知らせ</h1>
+  <p>更新した内容を新しい順に載せています。</p>
+</header>
+<main class="narrow">
+<article class="card entry"><time>2026-12-30 23:06</time><h2>サイトにページを追加</h2><ul><li>お知らせ、コマンド一覧、困ったときのページを追加した</li></ul></article>
+<article class="card entry"><time>2026-12-30 23:05</time><h2>v2.7.23(予備版)</h2><ul><li><code>/hp</code>・<code>/homepage</code> で公式サイトを開けるようにした(MOD の無い人には住所を返す)。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-30 23:02</time><h2>配布の追加(MOD は v2.7.22 のまま)</h2><ul><li>v2.7.22 の Release に、BepInEx 6.0.0-be.735 入りの zip を追加した。zip での起動は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-30 22:50</time><h2>サイトの作り直し(MOD は v2.7.22 のまま)</h2><ul><li>公式サイトと役職 wiki の見た目を作り直し、全ページに共通のメニューを付けた</li><li>部屋募集のページを追加(部屋コード・サーバー・名前・ひとことを載せる。2 時間で消える)</li></ul></article>
+<article class="card entry"><time>2026-12-30 22:41</time><h2>公式サイト(MOD は v2.7.22 のまま)</h2><ul><li>サイトのトップを公式サイトにして、役職一覧は「役職 wiki」(wiki.html)に移した</li></ul></article>
+<article class="card entry"><time>2026-12-30 12:14</time><h2>v2.7.22(予備版)</h2><ul><li>入室時のメッセージで、見出しが 2 行になって本文に重なるのを修正。見出しを短くし、非公式フォークのお知らせは本文の先頭に小さく入れた。ゲーム内は未確認</li><li>称号(実績)と戦績を追加。<code>/title</code> で見られる。かるわかの SuperHostRoles+ から移植。ゲーム内は未確認</li><li>実績サイトを追加。部屋主が <code>/site on</code> にすると、試合の後に、フレンドコードのある参加者の名前・フレンドコード・成績を送る(初めは送らない)。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-30 12:07</time><h2>v2.7.21(予備版)</h2><ul><li><code>template.txt</code> の文で、大きさ・色・太字のタグを使えるようにした。ゲーム内は未確認</li><li>長いメッセージは、自動で分けて送るようにした(1 通は 900 バイト・20 行まで。大きさや色は分けた先にも引き継ぐ)。分け方は単体で確認、ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-30 12:02</time><h2>v2.7.20(予備版)</h2><ul><li>チャットコマンドを追加。ゲーム内は未確認</li><li>誰でも: <code>/id</code> <code>/death</code> <code>/color</code> <code>/name</code> <code>/tpin</code> <code>/tpout</code> <code>/dice</code></li><li>部屋主: <code>/end</code> <code>/mt</code> <code>/kick</code> <code>/ban</code> <code>/rule</code></li></ul></article>
+<article class="card entry"><time>2026-12-30 11:56</time><h2>v2.7.19(予備版)</h2><ul><li><code>/kf</code> コマンドを追加。キルフラッシュで画面を描き直して暗転バグを直す。打った本人だけ、部屋主が打つと全員。ゲーム内は未確認</li><li>MOD の無い人の開始直後の役職表示で、一部の文字しか出ないことがあるのを修正(黒い背景と文字を同じ日本語フォントにした)。ゲーム内で直ったことを確認</li></ul></article>
+<article class="card entry"><time>2026-12-30 11:13</time><h2>v2.7.18(予備版)</h2><ul><li>乗っ取り勝利の第三陣営を 5 個追加。ゲーム内は未確認</li><li>寄生者、刻印者、黒幕、忍び、居座り屋</li></ul></article>
+<article class="card entry"><time>2026-12-30 11:08</time><h2>v2.7.17(予備版)</h2><ul><li>定番の役職を 6 個追加。ゲーム内は未確認</li><li>クルー: ニムロッド、看守、シフター</li><li>インポスター: 地雷魔、磁石</li><li>第三陣営: サバイバー</li></ul></article>
+<article class="card entry"><time>2026-12-30 11:03</time><h2>v2.7.16(予備版)</h2><ul><li>オリジナル役職「影ふみ」(インポスター)を追加。相手の近くに合計 10 秒いると影を踏み、そのあとは変身ボタンでどこからでもキルできる。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-30 10:58</time><h2>v2.7.15(予備版)</h2><ul><li>役職の設定画面: 右クリックで追加・外す、Shift + 右クリックで人数を増やせるようにした。「有効だけ見る」「全部ON」「全部OFF」のボタンを追加。ゲーム内は未確認</li><li>プリセットを 6 個にして、6 番目に「全役職」を追加(全役職を入れてランダムに選ぶ遊び向け)。ゲーム内は未確認</li><li>ランダムの役職決めで、インポスターの最大人数が部屋の設定より多くても始められるようにした</li></ul></article>
+<article class="card entry"><time>2026-12-30 10:51</time><h2>v2.7.14(予備版)</h2><ul><li>インポスターの役職を 6 個追加(仕様を参考に作り直し)。ゲーム内は未確認</li><li>Endless Host Roles を参考: フレーマー、トランスポーザー、ヤンヤンガー、ゲートキーパー、デスパクト</li><li>Aeterna-End-K-not を参考: バベル(会議中に「/babel 番号」で話し方の掟を決め、破った人を死なせる)</li></ul></article>
+<article class="card entry"><time>2026-12-30 00:06</time><h2>v2.7.13(予備版)</h2><ul><li>SuperNewRoles の役職を 36 個追加(仕様を参考に、ホストだけで動くように作り直し)。ゲーム内は未確認</li><li>クルー: ムービング、ドアー、トイレファン、プテラノドン、ベントトラッパー、シルバーバレット、サンタ、さつまいも、ベスト冤罪ヤー、データハッカー</li><li>マッドメイト: ブラックサンタ、化け狸、マッドキラー</li><li>インポスター: サイドキラー、ルーラー、シフトアクター、ドッペルゲンガー、イビルシーア、イビルムービング、イビルドアー、マトリョーシカ、マガジナー、オーバーキラー、突き落とし師、ロケット、クノイチ、トリガーハッピー、バンシー、魔術師、ディメンションウォーカー</li><li>第三陣営: ジャッカルフレンズ、サイドキック、パブロフの飼い主、パブロフの犬、爆ぜ師、サウナー</li><li>ジャッカルに「ペットでサイドキックを作れる」設定を追加(初期値は OFF)</li><li>ボタンの無い役職は、ペットを撫でて能力を使う(ペットの自動付与が OFF だと、ペットの無い人は使えない)</li><li>SuperNewRoles の残りを追加。ゲーム内は未確認</li><li>眷属、式神、波動砲サイドキック、ロケットランチャー(眷属・式神・波動砲サイドキックを作る設定は、ヴァンパイア・陰陽師・ジャッカル波動砲にあり、初期値は OFF)</li><li>幽霊役職: カンテラ、亡霊整備士、ミラージュ、レヴェナント(死んだ後に守護天使になり、守護のボタンで能力を使う。ミラージュとレヴェナントになったインポスターは、死後のサボタージュができなくなる)</li><li>モディファイア: 狼憑き、スペランカー、ゲッサー</li></ul></article>
+<article class="card entry"><time>2026-12-29 23:13</time><h2>v2.7.12(予備版)</h2><ul><li>役職名を日本語にした: スクイッド→イカ、テクニシャン→技術者、マッドジェスター→マッドてるてる、トゥルーラバー→純愛者</li><li>TheOtherRoles・TheOtherRoles-GM の役職を 12 個追加(仕様を参考に、ホストだけで動くように作り直し)。ゲーム内は未確認</li><li>クルー: 時の番人、ハッカー、ポータル職人、警備員、修理屋、スパイ、短距離走者</li><li>インポスター: 記憶消し、忍者、ヨーヨー使い</li><li>第三陣営: 盗賊、悪女</li><li>元と違うところ: ボタンはベントか能力ボタンかキルボタン。ポータルは画面に見えない。盗賊は役職を引き継がず、勝ち筋だけ盗む</li><li>修正: クルーやマッドメイトなどが相手の名前に付けるマーク(メディックのシールド、モナークの騎士、弁護士の依頼人、共有者など)が、タスク中に表示されないことがあったのを直した</li></ul></article>
+<article class="card entry"><time>2026-12-29 23:08</time><h2>v2.7.11(予備版)</h2><ul><li>人狼ゲームの定番の役職を 9 個追加。ゲーム内は未確認</li><li>クルー: 占い師、狩人、共有者、長老、呪われし者、狼憑き</li><li>インポスター: 大狼</li><li>マッドメイト: 狂信者、黒猫</li><li>神託者も、大狼はクルー、狼憑きはインポスターと出るようにした</li><li>SuperNewRoles の役職を 21 個追加(仕様を参考に、ホストだけで動くように作り直し)。ゲーム内は未確認</li><li>クルー: スクイッド、テクニシャン、賢者、選挙管理委員、自宅警備員、サイコメトリスト</li><li>インポスター: ダークキラー、自爆魔、スラッガー、テレポーター、自殺願望者、ファインダー</li><li>マッドメイト: 崇拝者、マッドジェスター</li><li>第三陣営: トゥルーラバー、三匹の子豚、スペランカー、冤罪師、陰陽師、金庫破り、フリーター</li><li>元と違うところ: ボタンはベントか能力ボタンかキルボタン。スラッガーは死体が残る。細かい設定は簡単にしている</li></ul></article>
+<article class="card entry"><time>2026-12-29 22:32</time><h2>v2.7.10(予備版)</h2><ul><li>役職を 52 個追加(Endless Host Roles の仕様を参考に作り直し)。ゲーム内は未確認</li><li>クルー: ボディガード、メディック、モナーク、爆破解体者、神託者、エクスプレス、ナイトメア、召喚士、セーフガード、ガーディアン、トランスミッター、オートクラット、エレクトリック、ラビット、インサイト、マーシャル、千里眼、感知者、平和主義者、モグラ、自警団員、クルセイダー、副官</li><li>インポスター: マイナー、エスケーピスト、神風、傭兵、スイフトクロー、ツイスター、誘拐犯、コンソート、グリーディ、アロガンス、ディスパーサー、エコー、フリーザー、インヒビター、サボター、ネメシス、キリングマシン、ヴィンディケーター、ゾンビ、コンシリエーレ</li><li>第三陣営: 弁護士、スペクター、ジャガーノート、追跡者、マーベリック、ブラッドナイト、人狼、毒使い、ベクター</li><li>修正: モイラが役職を入れ替えた会議の後にエラーが出て、ほかの役職の会議後の処理やドア・ベントの後始末が飛んでいたのを直した</li><li>修正: 開始直後の役職表示中に勝敗が決まると、MOD の無い人の画面が役職表示のまま動かなくなるのを直した(表示が終わってから試合を終える)</li><li>修正(コードの見直し)</li><li>神風・コンソート・コンシリエーレが、能力を使い切った後も 1 回押しではキルできなかったのを直した</li><li>加速と停止が重なると、速いまま(止まったまま)戻らないことがあったのを直した(エクスプレス、スイフトクロー、イビルスピードブースター、フリーザー、エレクトリック、ゾンビ)</li><li>モイラで役職が入れ替わった人に、前の役職の 2 回押しの操作が残るのを直した</li><li>人狼はベントの設定を切ると能力が使えなくなるので、設定をなくした</li><li>元と違うところ: 能力はペットではなくファントムのボタン。細かい設定は簡単にしている</li></ul></article>
+<article class="card entry"><time>2026-12-29 20:36</time><h2>v2.7.9(予備版)</h2><ul><li>役職を 8 個追加(TownOfHost-Fun の仕様を参考に作り直し)。ゲーム内は未確認</li><li>クルー: ウォーカー、雪だるま、君臨者、観察者</li><li>インポスター: クイックキラー、リミッター、ノーティファー、バルーナー</li><li>元と違うところ: 値や細かい設定は簡単にしている(君臨者の属性はく奪、観察者の覚醒などは無し)</li></ul></article>
+<article class="card entry"><time>2026-12-29 20:28</time><h2>v2.7.8(予備版)</h2><ul><li>役職を 10 個追加(TownOfHost_L の仕様を参考に作り直し)。ゲーム内は未確認</li><li>クルー: ハンター、おばかシェリフ、見送り人、会長</li><li>インポスター: 呪狼、時限爆弾魔、スカベンジャー</li><li>第三陣営: ワーカホリック、決闘者、トトカルチョ</li><li>元と違うところ: スカベンジャーは死体を消さず通報できなくする/時限爆弾は会議で消える(渡る・持ち越しは無し)/決闘者は投票で宿敵を選ぶ</li></ul></article>
+<article class="card entry"><time>2026-12-29 17:58</time><h2>v2.7.7(予備版)</h2><ul><li>役職を 12 個追加(SuperNewRoles・Nebula on the Ship・TownOfHost_L から)。ゲーム内は未確認</li><li>クルー: 聖職者、スタントマン、警察医、遺言伝達者</li><li>インポスター: イビルスピードブースター、泥棒、クリーナー</li><li>第三陣営: 殺し屋、アベンジャー、モイラ、妖狐、背徳者</li><li>ホストだけで動かすため、元と違うところ: 泥棒はタスクを全部やり直しにする/クリーナーは死体を消さず通報できなくする/アベンジャーは最初から配られる/モイラはボタンを使う役職を入れ替えない/警察医の携帯バイタルと再送は無し</li></ul></article>
+<article class="card entry"><time>2026-12-29 17:02</time><h2>v2.7.6(予備版)</h2><ul><li>タイトル画面を丸ごと作り替えた(独自の背景、左にまとめたメニュー、右にロゴ。プレイやアカウントの画面は横から滑り込む。バニラの飾りは出さない)</li><li>ロビーで「編集」を押すと、MOD の設定画面が直接開くようにした。プリセット、ゲーム設定(マップ・キルクールダウン・タスクなど)、MOD の役職を 1 つの画面で変えられる</li><li>設定の検索を追加した(役職名・設定名。ひらがなカタカナ、英語の役職名でも探せる。名前を押すとその場所へ移る)</li><li>バニラの「ロールの設定」は通らない(左下の「バニラの画面」から戻れる)</li><li>設定画面に分類ごとの色、役職カードの色の帯、有効な役職の数、値の色分け、スクロールバー、動き(イージング)を付けた</li><li>ゲーム内は、タイトル画面が起動直後から出ることと、途中の版で設定画面のメイン設定・インポスター役職を確認。プリセット、ゲーム設定の反映、検索は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 16:24</time><h2>v2.7.5(予備版)</h2><ul><li>開始直後の役職表示で、MOD の無い人の画面も真っ黒にして、役職の文字が隠れないようにした(TownOfHost_L の名前表示の方式を参考。表示中は視界を広げる)。ゲーム内で、MOD の無い人の画面が生きたまま黒くなり役職が出ることを確認</li><li>ペンギンに拉致された人の追従が遅れるのを軽くした(受け取った最新の位置を使う、送る間隔を短くする、部屋主がペンギンのときの遅らせ方を 0.25 秒から 0.1 秒にする)。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 16:04</time><h2>v2.7.4(予備版)</h2><ul><li>開始直後の役職表示で、周りを暗くするのを戻した。ホストと MOD を入れた人の画面は黒い幕で真っ暗にして役職を中央に出す。MOD の無い人は視界を狭くする(0.25)まで。ゲーム内は、ホストの画面で真っ暗に表示されることを確認(MOD の無い人の画面は未確認)</li></ul></article>
+<article class="card entry"><time>2026-12-29 15:12</time><h2>v2.7.3(予備版)</h2><ul><li>開始直後の役職表示で画面を暗くするのをやめた(自分のキャラと役職の文字が隠れて見えなくなっていた)。移動停止と役職の大きな表示はそのまま。ゲーム内は未確認</li><li>アムネジアックの設定の番号が、本家の役職(PlagueDoctor)と重なっていたのを直した。アムネジアックの設定は一度入れ直しが必要</li></ul></article>
+<article class="card entry"><time>2026-12-29 15:07</time><h2>v2.7.2(予備版)</h2><ul><li>SuperNewRoles から 10 役職を移植。ゲーム内は未確認</li><li>ナイス猫又・イビル猫又: 追放されると、生きている人を1人ランダムで道連れにする</li><li>村長: キルボタンで相手をシェリフに任命する(相手がインポスターだと自爆)</li><li>パン屋: 生きていると、会議の始まりにパンが焼けたと知らされる(SNR は追放画面)</li><li>ナイステレポーター: ベントのボタンで、全員を誰か1人の所へ移動する</li><li>イビルギャンブラー: キルのあとのクールが確率で変わる</li><li>ダブルキラー: キルボタンと能力ボタンの2つでキルできる</li><li>神: 全員の役職が見え、生き残ると勝利を横取りする(投票先の表示とサボを直せない設定は未移植)</li><li>マグロ: 立ち止まると死ぬ。生き残れば勝ち</li><li>キューピット: 2人をリア充にする。通常のリア充が ON の時は出ない</li><li>役職「波動砲」(インポスター)と「ジャッカル波動砲」(第三陣営)を追加(SuperNewRoles から移植。TownOfHost-Pko のフォーク版も参考)。能力ボタンでチャージして、向いている側へビームを撃つ。専用の画像と音は無く、名前の文字で描く。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 14:56</time><h2>v2.7.1(予備版)</h2><ul><li>役職「侍」を追加(SuperNewRoles から移植)。インポスター。能力ボタン(必殺技)で周りの人をまとめてキルする。1 ゲームに 1 回。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 14:51</time><h2>v2.7.0(予備版)</h2><ul><li>MOD を入れていない人が打った能力コマンド(/bt、/sh、/sw、/bl など)を、空白の発言を続けて送って押し流すようにした(設定で OFF にできる。初期値 ON)。それまでのチャットも一緒に流れる。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 14:48</time><h2>v2.6.1(予備版)</h2><ul><li>ゲッサーの投票操作で、一覧が長くなりすぎないようにした。相手のあとに陣営を選んでから役職を選び、1 ページは 5 行まで。ゲーム内は未確認</li><li>天秤を「/bl 色かID 色かID」(「/balance」も同じ)でも使えるようにした。1 人ずつの指定もできる</li></ul></article>
+<article class="card entry"><time>2026-12-29 14:44</time><h2>v2.6.0(予備版)</h2><ul><li>ゲッサー(イビル・ナイス)、会議シェリフ、スワッパーを、天秤と同じように自分への投票から操作できるようにした。チャットに打たないので、ほかの人に知られない。これまでの「/bt」「/sh」「/sw」も使える。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 14:41</time><h2>v2.5.0(予備版)</h2><ul><li>役職を 11 個追加した。天秤、ベテラン、霊媒師、忘れ物係、郵便屋、トランスポーター、アムネジアック、賭博師、ペリカン、ボマー、カモフラージャー。ゲーム内は未確認</li><li>天秤は、会議中に自分へ投票してから 2 人に投票して発動する(役職の案は SuperNewRoles)</li></ul></article>
+<article class="card entry"><time>2026-12-29 14:11</time><h2>v2.4.0(予備版)</h2><ul><li>役職「スワッパー」を追加した。会議中に「/sw 色かID 色かID」で 2 人を選ぶと、開票のときに 2 人の票(追加票も含む)が入れ替わる。回数の初期値は 1 回。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 13:41</time><h2>v2.3.0(予備版)</h2><ul><li>第三陣営の役職「ヴァルチャー」(死体の通報ボタンで食べ、決めた数で単独勝利)を追加した。食べた死体は画面に残るが、通報できなくなる。役職の案は SuperNewRoles(元は The Other Roles)から。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 12:14</time><h2>v2.2.0(予備版)</h2><ul><li>役職「会議シェリフ」(会議中に「/sh 色かID」で撃つ)と「リモートシェリフ」(シェイプシフトの画面で選んで撃つ)を追加した。役職の案は SuperNewRoles から。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 12:09</time><h2>v2.1.0(予備版)</h2><ul><li>役職「イビルゲッサー」「ナイスゲッサー」を追加した。会議中に「/bt 色かID 役職名」で当てると相手が死に、外すと自分が死ぬ。回数の初期値は 3 回。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 11:16</time><h2>v2.0.2(予備版)</h2><ul><li>「/discord」コマンドを追加した。表示する内容は <code>TOHKR_DATA/discord.txt</code> で変えられる(<code>https://</code> は消されるので、自動で取り除いて送る)。ゲーム内は未確認</li></ul></article>
+<article class="card entry"><time>2026-12-29 11:14</time><h2>v2.0.1(予備版)</h2><ul><li>開始直後に全員を止めて(視界 0・移動停止)、役職を画面に大きく表示するようにした(設定「開始直後に役職を大きく表示」、初期値 ON・8 秒)。表示中はキルと会議ができない。ゲーム内は未確認</li><li>この機能は TOHL の提案</li></ul></article>
+<article class="card entry"><time>2026-12-29 11:06</time><h2>v2.0.0(予備版。ベース: TownOfHost 5.1.14)</h2><ul><li>Among Us 2026.9.29(v19)に対応</li><li>v19 の新役職 Judge / SpiritGuide は無効化</li><li>名前 TownOfHost-KR、色 #ff8c00、公開ルームは MOD 限定のみ、Discord ボタンなし、自動アップデート無効</li><li>ForkId <code>TownOfHost-KR</code>、GUID <code>com.karuwaka.townofhost-kr</code>、保存先 <code>TOHKR_DATA</code></li><li>バージョン確認で、メジャー番号が 3 未満だと ForkId を読まない不具合を修正</li><li>アサインモード「人数指定」</li><li><code>/cmd</code> コマンド一覧</li><li>入室時とロビーに戻ったときのお知らせ</li><li>役職 21 個</li><li>インポスター: 潜伏者、口止め屋、イビルボタナー、ハイエナ、足止め屋、イビルサイエンティスト、孤狼</li><li>マッドメイト: マッドスター</li><li>クルー: スター、目撃者、カメラマン、ナイスボタナー、灯台守、記録係、救急隊員、ナイスサイエンティスト(試作)、万歩計、逆探知</li><li>第三陣営: ジャッカルスター、ブックメーカー、闇のうどん屋</li><li>役職用の仕組み: ペット操作(設定「自動でペットを付与する」)、会議メッセージ、ファントムボタン</li><li>ロビーの設定画面を作り直し(左に分類、中央に役職のカード、右に役職の説明と詳しい設定)。形は SuperNewRoles を参考にし、画像素材は使っていません</li><li>タイトル画面のロゴを新しくし、後ろに板を敷いてボタンを並べ直し</li><li>MOD の設定に「MOD限定公開」を追加。ON で作った部屋は MOD を入れた人の検索にだけ出て、公開ルームにできます</li><li><code>site/index.html</code> を追加(ソースから <code>site/build.py</code> で作る)</li><li>ブックメーカー・闇のうどん屋の「単独勝利の優先度」は移していない</li><li>ボタナー 2 種の会議は、死体通報と同じ処理を通る</li><li>ジャッカルスターの配役条件はジャッカルのみ</li><li>潜伏者・ハイエナ・孤狼の開始直後のキルクールは、本家の設定に従う</li><li>救急隊員の結果が、会議開始時に消されないようにした</li><li>ナイスサイエンティストをタスクなしにした(タスクができず、タスク勝利が止まる恐れがあるため)</li><li><code>/cm</code> の修正とテストボットは移していない</li></ul></article>
+</main>
+<footer>
+  <p>TownOfHost-KR は TownOfHost の非公式フォークの、公式サイトです。制作: かるわか ・ AI(Claude Code)で作成。TownOfHost の開発者、Among Us、Innersloth LLC とは関係ありません。</p>
+  <p lang="en">This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.</p>
+</footer>
+</body>
+</html>
