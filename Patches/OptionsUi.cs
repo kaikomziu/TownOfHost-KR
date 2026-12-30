@@ -176,6 +176,9 @@ public static partial class OptionsUi
         }
 
         if (page == Page.Search && !closing) ReadKeyboard();
+        if (IsRolePage && !closing) ReadRightClick();
+        // 「もう一度で全OFF」の表示は、時間が過ぎたら戻す
+        if (offArmedAt > 0f && !OffArmed) { offArmedAt = -10f; dirty = true; }
         if (dirty && !closing) Draw();
     }
 
@@ -238,7 +241,7 @@ public static partial class OptionsUi
                 TextAlignmentOptions.Left);
         }
 
-        UiKit.Text(sidebar, $"<color=#8a92ab>{GetString("OptionsUi.Help")}</color>", new Vector3(-4.1f, -1.5f, -0.1f), new Vector2(1.75f, 0.44f), 1.15f, OrderItem);
+        UiKit.Text(sidebar, $"<color=#8a92ab>{GetString(IsRolePage ? "OptionsUi.HelpRoles" : "OptionsUi.Help")}</color>", new Vector3(-4.1f, -1.53f, -0.1f), new Vector2(1.75f, 0.52f), 1.15f, OrderItem);
         // 念のため、元の画面にも戻れるようにしておく(左の「TOH設定」で、ここへ戻れる)
         UiKit.Button(sidebar, "Vanilla", new Vector3(-4.1f, -1.99f, -0.1f), new Vector2(1.7f, 0.36f), Pill, Hover,
             $"<color=#9ea6bf>{GetString("OptionsUi.Vanilla")}</color>", 1.4f, OrderItem, (Action)Close);
@@ -252,6 +255,7 @@ public static partial class OptionsUi
         page = target;
         selected = null;
         listScroll = detailScroll = 0;
+        offArmedAt = -10f;
         animateList = animateDetail = true;
         dirty = true;
         composition = "";
@@ -267,6 +271,7 @@ public static partial class OptionsUi
     {
         dirty = false;
         UiKit.Clear(content);
+        cardAreas.Clear();
 
         if (page == Page.Search) DrawSearch();
         else if (page == Page.Presets) DrawPresets();
@@ -328,12 +333,12 @@ public static partial class OptionsUi
         var cards = new List<OptionItem>();
         // null は「共通設定」(役職に属さない設定をまとめたもの)
         if (all.Any(o => o.Parent == null && o is not IRoleOptionItem && IsShown(o))) cards.Add(null);
-        cards.AddRange(all.Where(o => o is IRoleOptionItem && IsShown(o)));
+        var allRoles = all.Where(o => o is IRoleOptionItem && IsShown(o)).ToList();
+        cards.AddRange(allRoles.Where(o => !onlyEnabled || o.GetBool()));
         if (cards.Count > 0 && !cards.Contains(selected)) selected = cards[0];
 
-        var roles = cards.Where(c => c != null).ToList();
         Header(group, GetString(Tabs.First(t => t.Page == page).Key),
-            string.Format(GetString("OptionsUi.EnabledCount"), roles.Count(r => r.GetBool()), roles.Count), -0.95f, 4.1f);
+            string.Format(GetString("OptionsUi.EnabledCount"), allRoles.Count(r => r.GetBool()), allRoles.Count), -0.95f, 4.1f);
 
         var rowCount = (cards.Count + Columns - 1) / Columns;
         listScroll = Mathf.Clamp(listScroll, 0, Mathf.Max(0, rowCount - CardRows));
@@ -344,10 +349,12 @@ public static partial class OptionsUi
             var option = cards[start + i];
             var position = new Vector3(-2.3f + (i % Columns) * 1.35f, 1.95f - (i / Columns) * 0.57f, -0.1f);
             var card = DrawCard(body, option, position);
+            if (option != null) cardAreas.Add((position, option));
             // タブを切り替えたときは、上の段から順に表れる
             if (animateList) UiTween.PopIn(card, 0.7f, 0.25f, (i / Columns) * 0.025f);
         }
         DrawScrollBar(body, listScroll, rowCount, CardRows, 1.08f, 1.95f, -2.04f);
+        DrawRoleButtons(group);
 
         if (animateList) UiTween.SlideIn(group.gameObject, new Vector3(0f, -0.25f, 0f), 0.2f, 0f, false);
         else if (listSlide != 0f) UiTween.SlideIn(body.gameObject, new Vector3(0f, -listSlide, 0f), 0.18f);

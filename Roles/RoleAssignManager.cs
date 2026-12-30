@@ -103,7 +103,7 @@ namespace TownOfHost.Roles
                 Logger.Warn(msg, "BeginGame");
                 result = false;
             }
-            else if (min > max || min > numImpostors || max > numImpostors)
+            else if (min > max || min > numImpostors) // [TOH-KR] 最大は部屋の人数に合わせて抽選側で切り詰める
             {
                 var msg = GetString("Warning.NotMatchImpostorCount");
                 Logger.SendInGame(msg);

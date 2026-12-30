@@ -99,7 +99,7 @@ public static partial class OptionsUi
 
     private static string PresetName(int index)
     {
-        var entry = index switch { 0 => Main.Preset1, 1 => Main.Preset2, 2 => Main.Preset3, 3 => Main.Preset4, _ => Main.Preset5 };
+        var entry = index switch { 0 => Main.Preset1, 1 => Main.Preset2, 2 => Main.Preset3, 3 => Main.Preset4, 4 => Main.Preset5, _ => Main.Preset6 };
         return entry.Value == (string)entry.DefaultValue ? GetString($"Preset_{index + 1}") : entry.Value;
     }
 
@@ -116,7 +116,7 @@ public static partial class OptionsUi
             var current = OptionItem.CurrentPreset == i;
             var color = current ? Color.Lerp(Item, Accent, 0.45f) : Item;
             var label = $"<b>{PresetName(i)}</b>\n<size=65%><color=#73f299>{(current ? GetString("OptionsUi.InUse") : " ")}</color></size>";
-            var card = UiKit.Button(body, "Preset", new Vector3(-1.95f + i * 1.5f, 0.95f, -0.1f), new Vector2(1.4f, 0.95f), color,
+            var card = UiKit.Button(body, "Preset", new Vector3(-2.05f + i * 1.24f, 0.95f, -0.1f), new Vector2(1.18f, 0.95f), color,
                 Color.Lerp(color, Color.white, 0.18f), label, 1.9f, OrderItem, (Action)(() =>
                 {
                     if (closing) return;
@@ -219,6 +219,7 @@ public static partial class OptionsUi
     private static void JumpTo(Page target, OptionItem option)
     {
         SelectPage(target);
+        onlyEnabled = false;
         var top = TopOf(option);
         if (target == Page.Main)
         {

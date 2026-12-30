@@ -237,7 +237,8 @@ namespace TownOfHost
         }
         public void SetAllValues(int[] values)  // プリセット読み込み専用
         {
-            AllValues = values;
+            // [TOH-KR] プリセットの数が少ない版で保存した設定は、足りない分を初期値のまま残す
+            for (var i = 0; i < Math.Min(values.Length, NumPresets); i++) AllValues[i] = values[i];
         }
 
         // 演算子オーバーロード
@@ -293,7 +294,7 @@ namespace TownOfHost
             }
         }
 
-        public const int NumPresets = 5;
+        public const int NumPresets = 6;
         public const int PresetId = 0;
     }
 

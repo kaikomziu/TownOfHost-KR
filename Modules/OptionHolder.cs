@@ -44,7 +44,7 @@ namespace TownOfHost
         private static readonly string[] presets =
         {
             Main.Preset1.Value, Main.Preset2.Value, Main.Preset3.Value,
-            Main.Preset4.Value, Main.Preset5.Value
+            Main.Preset4.Value, Main.Preset5.Value, Main.Preset6.Value
         };
 
         // ゲームモード
@@ -713,6 +713,7 @@ namespace TownOfHost
 
             DebugModeManager.SetupCustomOption();
 
+            AllRolesPreset.Setup(); // [TOH-KR] 読み込みより先に初期値を入れる
             OptionSaver.Load();
 
             IsLoaded = true;
