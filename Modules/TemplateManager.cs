@@ -89,7 +89,7 @@ namespace TownOfHost
                     HudManager.Instance.Chat.AddChat(PlayerControl.LocalPlayer, string.Format(GetString("Message.TemplateNotFoundHost"), str, tags.Join(delimiter: ", ")));
                 else Utils.SendMessage(string.Format(GetString("Message.TemplateNotFoundClient"), str), playerId);
             }
-            else for (int i = 0; i < sendList.Count; i++) Utils.SendMessage(ApplyReplaceDictionary(sendList[i]), playerId, str == "welcome" ? ForkIntro.Title : "", removeTags: false); // [TOH-KR] 大きさや色のタグを使えるようにする
+            else for (int i = 0; i < sendList.Count; i++) Utils.SendMessage((str == "welcome" && i == 0 ? ForkIntro.Notice : "") + ApplyReplaceDictionary(sendList[i]), playerId, str == "welcome" ? ForkIntro.Title : "", removeTags: false); // [TOH-KR] 大きさや色のタグを使えるようにする
         }
 
         private static string ApplyReplaceDictionary(string text)

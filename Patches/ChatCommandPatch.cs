@@ -81,6 +81,8 @@ namespace TownOfHost
                     case "/name":
                     case "/tpin":
                     case "/tpout":
+                    case "/site":
+                    case "/title":
                     case "/dice":
                         canceled = true;
                         ExtraCommands.Everyone(PlayerControl.LocalPlayer, args);
@@ -464,6 +466,8 @@ namespace TownOfHost
                 case "/name":
                 case "/tpin":
                 case "/tpout":
+                case "/site":
+                case "/title":
                 case "/dice":
                     ExtraCommands.Everyone(player, args);
                     break;

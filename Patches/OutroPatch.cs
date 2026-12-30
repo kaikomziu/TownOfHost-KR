@@ -102,6 +102,13 @@ namespace TownOfHost
                 Main.winnerList.Add(pc.PlayerId);
             }
 
+            // [TOH-KR] 称号と戦績(役職の情報を消す前に記録する)
+            if (AmongUsClient.Instance.AmHost)
+            {
+                try { Titles.RecordResult(); }
+                catch (Exception ex) { Logger.Exception(ex, "Titles"); }
+            }
+
             Main.VisibleTasksCount = false;
             if (AmongUsClient.Instance.AmHost)
             {

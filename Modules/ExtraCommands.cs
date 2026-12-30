@@ -46,6 +46,21 @@ public static class ExtraCommands
                 Reply(player, string.Join("\n", Main.AllPlayerControls.OrderBy(p => p.PlayerId)
                     .Select(p => $"{p.PlayerId}: {ColorName(p.Data.DefaultOutfit.ColorId)} {p.Data.PlayerName}")));
                 return true;
+            case "/site":
+                if (player == PlayerControl.LocalPlayer && args.Length > 1 && args[1] is "on" or "off")
+                {
+                    RecordsSite.SetEnabled(args[1] == "on");
+                    Announce(args[1] == "on"
+                        ? $"この部屋の成績を、実績サイトに載せます(名前とフレンドコードを送ります)\n{RecordsSite.Address}"
+                        : "この部屋の成績は、実績サイトに送りません");
+                }
+                else Reply(player, RecordsSite.Enabled
+                    ? $"実績サイト: {RecordsSite.Address}\nフレンドコードを入れると自分の記録が見られます"
+                    : "この部屋は、実績サイトに成績を送っていません");
+                return true;
+            case "/title":
+                Titles.Command(player, args);
+                return true;
             case "/death":
                 Death(player);
                 return true;
