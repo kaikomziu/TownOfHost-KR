@@ -60,7 +60,7 @@ public static class SnrTools
     }
     /// <summary>メディックや狩人に守られているか(自分で死ぬ時は守れない)</summary>
     private static bool IsProtected(PlayerControl killer, PlayerControl target)
-        => killer.PlayerId != target.PlayerId && (Roles.Crewmate.Medic.IsShielded(target) || Roles.Crewmate.Huntsman.IsGuarded(target));
+        => killer.PlayerId != target.PlayerId && (Roles.Crewmate.Medic.IsShielded(target) || Roles.Crewmate.Huntsman.IsGuarded(target) || Roles.Neutral.Survivor.IsShielded(target));
     /// <summary>見た目だけを着せ替える(名前は変わらない)</summary>
     public static void Disguise(PlayerControl target, NetworkedPlayerInfo.PlayerOutfit outfit)
     {

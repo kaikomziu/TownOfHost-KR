@@ -257,6 +257,9 @@ public static class MeetingHudPatch
     }
     private static PlayerControl PickRevengeTarget(PlayerControl exiledplayer, CustomDeathReason deathReason)//道連れ先選定
     {
+        // [TOH-KR] ニムロッドは、指名しておいた人を道連れにする
+        if (exiledplayer.GetRoleClass() is Roles.Crewmate.Nimrod nimrod)
+            return deathReason == CustomDeathReason.Vote ? nimrod.Designated : null;
         List<PlayerControl> TargetList = new();
         if (exiledplayer.GetRoleClass() is INekomata nekomata)
         {
