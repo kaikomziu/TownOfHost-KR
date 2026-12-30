@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TownOfHost-KR 公式サイト — Among Us の非公式 MOD</title>
+<meta name="description" content="TownOfHost-KR の公式サイト。ダウンロード、導入方法、役職 wiki、称号と戦績。">
+<style>
+  :root { --bg:#121217; --panel:#1d1d26; --line:#2e2e3a; --text:#ececf2; --sub:#a4a4b4; --accent:#ff8c00; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Yu Gothic UI","Hiragino Sans",Meiryo,sans-serif; line-height:1.8; }
+  nav, main, footer, .hero { max-width:960px; margin:0 auto; padding:16px; }
+  nav { display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
+  nav b { margin-right:auto; }
+  nav a { color:var(--text); text-decoration:none; font-size:.9rem; }
+  nav a:hover { color:var(--accent); }
+  a { color:var(--accent); }
+  .hero { text-align:center; padding-top:48px; padding-bottom:32px; }
+  h1 { margin:0; font-size:clamp(2rem, 8vw, 3.4rem); line-height:1.2; }
+  h1 span, nav b span { color:var(--accent); }
+  .hero p { color:var(--sub); margin:8px 0; }
+  .buttons { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:22px; }
+  .btn { display:inline-block; padding:12px 24px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--text); text-decoration:none; font-weight:700; }
+  .btn.main { background:var(--accent); border-color:var(--accent); color:#1a1005; }
+  h2 { margin:36px 0 12px; font-size:1.3rem; border-left:5px solid var(--accent); padding-left:10px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 18px; }
+  .card h3 { margin:0 0 4px; font-size:1.05rem; }
+  .card p { margin:0; font-size:.9rem; color:var(--sub); }
+  code { background:#000a; border-radius:5px; padding:1px 6px; }
+  footer { color:var(--sub); font-size:.8rem; margin-top:40px; }
+</style>
+</head>
+<body>
+<nav>
+  <b>TownOfHost<span>-KR</span></b>
+  <a href="#download">ダウンロード</a>
+  <a href="wiki.html">役職 wiki</a>
+  <a href="records.html">称号と戦績</a>
+  <a href="https://github.com/kaikomziu/TownOfHost-KR" rel="noopener">GitHub</a>
+</nav>
+
+<div class="hero">
+  <h1>TownOfHost<span>-KR</span></h1>
+  <p>ホストが入れるだけで役職が増える、Among Us の非公式 MOD</p>
+  <p>公式サイト ・ 最新版 v__VERSION__(予備版)・ 役職と属性 __COUNT__ 種</p>
+  <div class="buttons">
+    <a class="btn main" href="https://github.com/kaikomziu/TownOfHost-KR/releases" rel="noopener">ダウンロード</a>
+    <a class="btn" href="wiki.html">役職 wiki を見る</a>
+  </div>
+</div>
+
+<main>
+  <h2>できること</h2>
+  <div class="grid">
+    <div class="card"><h3>たくさんの役職</h3><p>TownOfHost の役職に、追加の役職を足しています。効果は <a href="wiki.html">役職 wiki</a> で調べられます。</p></div>
+    <div class="card"><h3>見やすい設定画面</h3><p>役職の検索、右クリックでの追加、プリセット「全役職」が使えます。</p></div>
+    <div class="card"><h3>称号と戦績</h3><p><code>/title</code> で自分の記録を確認。部屋主が <code>/site on</code> にした部屋の成績は <a href="records.html">このサイト</a> にも載ります。</p></div>
+    <div class="card"><h3>便利なコマンド</h3><p><code>/cmd</code> で一覧。暗転は <code>/kf</code> で直せます。定型文やゲッサーのコマンドもあります。</p></div>
+  </div>
+
+  <h2 id="download">ダウンロードと導入</h2>
+  <div class="card">
+    <p>対応: Among Us 2026.9.29(v19・64bit)以降。BepInEx は同梱していません。</p>
+    <ol>
+      <li>Among Us のフォルダをコピーする(遊んでいる本体は残しておく)</li>
+      <li>コピー先に BepInEx 6(Unity IL2CPP・win-x64、確認した版は 6.0.0-be.735)を入れて、一度起動する</li>
+      <li><a href="https://github.com/kaikomziu/TownOfHost-KR/releases" rel="noopener">Releases</a> の <code>TownOfHost.dll</code> を <code>BepInEx/plugins</code> に入れる</li>
+    </ol>
+    <p>予備版です。追加した役職などの多くは、ゲーム内の動作をまだ確認していません。</p>
+  </div>
+
+  <h2>守ってほしいこと</h2>
+  <div class="card">
+    <ul>
+      <li>公開ルームは、「MOD限定公開」で作った部屋だけにする</li>
+      <li>始める前に、参加者へ「TownOfHost の非公式フォークを使っている」と伝える</li>
+      <li><a href="https://www.innersloth.com/among-us-mod-policy/" rel="noopener">Among Us Mod Policy</a> に従う</li>
+      <li>不具合は TownOfHost などの本家ではなく、かるわかに伝える</li>
+    </ul>
+  </div>
+
+  <h2>クレジット</h2>
+  <div class="card">
+    <p>制作: かるわか ・ AI(Claude Code)で作成 ・ GPL-3.0<br>
+    フォーク元: <a href="https://github.com/tukasa0001/TownOfHost" rel="noopener">TownOfHost</a><br>
+    役職やコードの出典は <a href="https://github.com/kaikomziu/TownOfHost-KR#クレジット" rel="noopener">README のクレジット</a>、更新内容は <a href="https://github.com/kaikomziu/TownOfHost-KR/blob/main/CHANGELOG.md" rel="noopener">変更履歴</a> にあります。</p>
+  </div>
+</main>
+
+<footer>
+  <p>TownOfHost-KR は TownOfHost の非公式フォークの、公式サイトです。TownOfHost の開発者、Among Us、Innersloth LLC とは関係ありません。</p>
+  <p lang="en">This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.</p>
+</footer>
+</body>
+</html>

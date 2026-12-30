@@ -1,4 +1,4 @@
-# 役職一覧ページ(index.html)を MOD のソースから作る。使い方: python site/build.py
+# 公式サイトのトップ(index.html)と役職 wiki(wiki.html)を MOD のソースから作る。使い方: python site/build.py
 import csv, glob, html, json, os, re
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,6 +49,8 @@ for name, team, color in roles:
 version = re.search(r'PluginVersion = "([^"]+)"', read('main.cs')).group(1)
 page = read('site/template.html').replace('__VERSION__', html.escape(version)) \
     .replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('<', '\\u003c'))
-open(os.path.join(root, 'site', 'index.html'), 'w', encoding='utf-8', newline='\n').write(page)
+def write(name, s): open(os.path.join(root, 'site', name), 'w', encoding='utf-8', newline='\n').write(s)
+write('wiki.html', page)
+write('index.html', read('site/home.html').replace('__VERSION__', html.escape(version)).replace('__COUNT__', str(len(data))))
 print(len(data), '役職', {t: sum(d['team'] == t for d in data) for t in dict.fromkeys(d['team'] for d in data)},
       '追加役職', sum(bool(d['source']) for d in data))

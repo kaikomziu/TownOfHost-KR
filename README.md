@@ -137,9 +137,9 @@ MOD を入れていない人がチャットに打つと全員に見えるので�
 - 切り替えは部屋を作る前に行います。作った後に切り替えても、その部屋は変わりません
 - Among Us 公式の MOD 登録([AmongUsModdingInformation](https://github.com/Innersloth-LLC/AmongUsModdingInformation))を使っています
 
-## 役職一覧ページ
+## 公式サイトと役職 wiki
 
-`site/index.html` をブラウザで開くと、全役職と効果を検索・陣営ごとに確認できます。Web 版は https://kaikomziu.github.io/TownOfHost-KR/ です。役職や説明を変えたら `python site/build.py` で作り直します。
+公式サイトは https://kaikomziu.github.io/TownOfHost-KR/ です。全役職と効果は、役職 wiki(https://kaikomziu.github.io/TownOfHost-KR/wiki.html 、手元では `site/wiki.html`)で検索・陣営ごとに確認できます。役職や説明、版を変えたら `python site/build.py` で作り直します(トップの元は `site/home.html`、wiki の元は `site/template.html`)。
 
 ## 追加役職
 
