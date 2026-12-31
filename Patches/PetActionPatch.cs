@@ -113,6 +113,9 @@ public static class PetActionManager
 
     public static readonly Dictionary<byte, Action> Handlers = new();
 
+    [TownOfHost.Attributes.GameModuleInitializer]
+    public static void Init() => Handlers.Clear(); // 途中で部屋を抜けた試合の残りを消す
+
     public static void Register(byte playerId, Action action)
     {
         Handlers[playerId] = action;

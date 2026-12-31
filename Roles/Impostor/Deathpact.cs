@@ -45,6 +45,8 @@ public sealed class Deathpact : RoleBase, IImpostor
 
     private const float GatherRange = 1.5f;
     private static readonly HashSet<Deathpact> instances = new();
+    [TownOfHost.Attributes.GameModuleInitializer]
+    public static void InitInstances() => instances.Clear(); // 途中で部屋を抜けた試合の残りを消す
     private readonly List<byte> pact = new();
     private bool active;
     private float deadline, readyAt;

@@ -83,7 +83,7 @@ public sealed class DoubleKiller : RoleBase, IImpostor, IUsePhantomButton
         if (target == null) return;
         // 相手側の守り(キルを防ぐ役職)は有効にする
         var info = new MurderInfo(Player, target, Player, target);
-        if (target.GetRoleClass()?.OnCheckMurderAsTarget(info) == false || !info.CanKill || !info.DoKill) return;
+        if (target.GetRoleClass()?.OnCheckMurderAsTarget(info) == false || !info.CanKill || !info.DoKill || TownOfHost.Modules.SnrTools.IsProtected(Player, target)) return;
 
         used++;
         ResetCooldown = true;

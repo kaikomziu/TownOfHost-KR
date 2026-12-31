@@ -44,6 +44,8 @@ public sealed class Babel : RoleBase, IImpostor
     private const float Grace = 4f; // 掟を知らせてから、効き始めるまで
 
     private static readonly HashSet<Babel> instances = new();
+    [TownOfHost.Attributes.GameModuleInitializer]
+    public static void InitInstances() => instances.Clear(); // 途中で部屋を抜けた試合の残りを消す
     // 掟は会議全体で 1 つ。最後に決めた人のものが有効
     private static Babel setter;
     private static int mode;

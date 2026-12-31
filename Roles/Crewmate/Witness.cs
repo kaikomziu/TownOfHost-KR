@@ -46,6 +46,8 @@ public sealed class Witness : RoleBase
     private static bool TellVictim;
 
     private static readonly HashSet<Witness> instances = new();
+    [TownOfHost.Attributes.GameModuleInitializer]
+    public static void InitInstances() => instances.Clear(); // 途中で部屋を抜けた試合の残りを消す
     /// <summary>次の会議で伝える目撃情報(被害者ID, 明るい色か, 見分けられなかったか)</summary>
     private readonly List<(byte victimId, bool isLight, bool unknown)> sightings = new();
 

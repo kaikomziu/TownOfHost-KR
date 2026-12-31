@@ -95,7 +95,7 @@ public sealed class WaveCannonBeam
 
             // 相手側の守り(キルを防ぐ役職)は有効にする
             var info = new MurderInfo(player, target, player, target);
-            if (target.GetRoleClass()?.OnCheckMurderAsTarget(info) == false || !info.CanKill || !info.DoKill) continue;
+            if (target.GetRoleClass()?.OnCheckMurderAsTarget(info) == false || !info.CanKill || !info.DoKill || SnrTools.IsProtected(player, target)) continue;
             PlayerState.GetByPlayerId(target.PlayerId).DeathReason = CustomDeathReason.Evaporated;
             target.SetRealKiller(player);
             target.RpcMurderPlayer(target);

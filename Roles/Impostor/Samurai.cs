@@ -100,7 +100,7 @@ public sealed class Samurai : RoleBase, IImpostor, IUsePhantomButton
         {
             // 相手側の守り(キルを防ぐ役職)は有効にする
             var info = new MurderInfo(Player, target, Player, target);
-            if (target.GetRoleClass()?.OnCheckMurderAsTarget(info) == false || !info.CanKill || !info.DoKill) continue;
+            if (target.GetRoleClass()?.OnCheckMurderAsTarget(info) == false || !info.CanKill || !info.DoKill || TownOfHost.Modules.SnrTools.IsProtected(Player, target)) continue;
             PlayerState.GetByPlayerId(target.PlayerId).DeathReason = CustomDeathReason.Kill;
             target.SetRealKiller(Player);
             target.RpcMurderPlayer(target);
