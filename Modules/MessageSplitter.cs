@@ -12,7 +12,7 @@ namespace TownOfHost;
 /// </summary>
 public static class MessageSplitter
 {
-    public const int MaxBytes = 900; // 1 回に送る長さ(UTF-8 のバイト数)
+    public const int MaxBytes = 800; // 1 回に送る長さ(UTF-8 のバイト数)
     public const int MaxLines = 20;  // 1 回に送る行数
 
     private static readonly string[] PairTags = { "size", "color", "b", "i", "u", "s", "line-height", "align", "font", "voffset", "mark", "material" };

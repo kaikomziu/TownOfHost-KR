@@ -206,61 +206,46 @@ namespace TownOfHost
                     }
                 }
             }
-            if (!Options.FixSpawnPacketSize.GetBool()) return true;
+            // [TOH-KR] 公式サーバーは大きすぎる送信を Hacking として切断するので、オンラインでは設定に関係なく分割する
+            if (AmongUsClient.Instance.NetworkMode != NetworkModes.OnlineGame && !Options.FixSpawnPacketSize.GetBool()) return true;
+            if (msg.Length <= limitSize) return true;
 
-            //ラージパケットを分割(9人以上部屋で落ちる現象の対策コード)
+            var writer = MessageWriter.Get(msg.SendOption);
+            var reader = MessageReader.Get(msg.ToByteArray(false));
+            var pending = false; // まだ送っていない中身があるか
 
-            //メッセージが大きすぎる場合は分割して送信を試みる
-            if (msg.Length > limitSize)
+            //Tagレベルの処理
+            while (reader.Position < reader.Length)
             {
-                var writer = MessageWriter.Get(msg.SendOption);
-                var reader = MessageReader.Get(msg.ToByteArray(false));
+                var partMsg = reader.ReadMessage();
 
-                //Tagレベルの処理
-                while (reader.Position < reader.Length)
-                {
-                    //Logger.Info($"SendOrDisconnectPatch:reader {reader.Position} / {reader.Length}", "InnerNetClient");
-
-                    var partMsg = reader.ReadMessage();
-                    var tag = partMsg.Tag;
-
-                    //Logger.Info($"SendOrDisconnectPatch:partMsg Tag={tag} Length={partMsg.Length}", "InnerNetClient");
-
-                    //TagがGameData,GameDataToの場合のみ分割処理
-                    //それ以外では多分分割しなくても問題ない
-                    if (tag is 5 or 6 && partMsg.Length > limitSize)
-                    {
-                        //分割を試みる
-                        DivideLargeMessage(__instance, writer, partMsg);
-                    }
-                    else
-                    {
-                        //そのまま追加
-                        WriteMessage(writer, partMsg);
-                    }
-
-                    //送信サイズが制限を超えた場合は送信
-                    if (writer.Length > limitSize)
-                    {
-                        Send(__instance, writer);
-                        writer.Clear(writer.SendOption);
-                    }
-                }
-
-                //残りの送信
-                if (writer.HasBytes(7))
+                // 足すと制限を超えるなら、先にためた分を送る
+                if (pending && writer.Length + partMsg.Length + 3 > limitSize)
                 {
                     Send(__instance, writer);
+                    writer.Clear(writer.SendOption);
+                    pending = false;
                 }
 
-                writer.Recycle();
-                reader.Recycle();
-                return false;
+                //TagがGameData,GameDataToの場合のみ分割処理
+                //それ以外では多分分割しなくても問題ない
+                if (partMsg.Tag is 5 or 6 && partMsg.Length > limitSize)
+                    DivideLargeMessage(__instance, writer, partMsg);
+                else
+                    WriteMessage(writer, partMsg);
+                pending = true;
             }
-            return true;
+
+            //残りの送信
+            if (pending) Send(__instance, writer);
+
+            writer.Recycle();
+            reader.Recycle();
+            return false;
         }
         private static void DivideLargeMessage(InnerNetClient __instance, MessageWriter writer, MessageReader partMsg)
         {
+            const int chunkSize = 900; // [TOH-KR] 分割した 1 回分の大きさ
             var tag = partMsg.Tag;
             var GameId = partMsg.ReadInt32();
             var ClientId = -1;
@@ -275,13 +260,14 @@ namespace TownOfHost
             }
 
             //Flag単位の処理
+            var written = false;
             while (partMsg.Position < partMsg.Length)
             {
                 var subMsg = partMsg.ReadMessage();
                 var subLength = subMsg.Length;
 
-                //加算すると制限を超える場合は先に送信
-                if (writer.Length + subLength > 500)
+                //加算すると制限を超える場合は先に送信(中身が空のうちは送らない)
+                if (written && writer.Length + subLength + 3 > chunkSize)
                 {
                     writer.EndMessage();
                     Send(__instance, writer);
@@ -296,6 +282,7 @@ namespace TownOfHost
                 }
                 //メッセージの出力
                 WriteMessage(writer, subMsg);
+                written = true;
             }
             writer.EndMessage();
         }
