@@ -566,6 +566,7 @@ public enum CustomRoles
     Stuntman, // [TOH-KR]
     PoliceSurgeon, // [TOH-KR]
     DyingMessenger, // [TOH-KR]
+    Coroner, // [TOH-KR]
     Hunter, // [TOH-KR]
     SillySheriff, // [TOH-KR]
     SeeingOff, // [TOH-KR]
