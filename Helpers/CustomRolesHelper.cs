@@ -156,5 +156,7 @@ namespace TownOfHost
         Werewolf, // [TOH-KR]
         Poisoner, // [TOH-KR]
         Pavlov, // [TOH-KR]
+        GrimReaper, // [TOH-KR]
+        Pirate, // [TOH-KR]
     }
 }

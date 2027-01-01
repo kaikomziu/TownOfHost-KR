@@ -32,7 +32,8 @@ namespace TownOfHost
         {
             return seer == target
                 || target.Is(CustomRoles.GM)
-                || (seer.Is(CustomRoleTypes.Impostor) && target.Is(CustomRoleTypes.Impostor))
+                || (seer.Is(CustomRoleTypes.Impostor) && target.Is(CustomRoleTypes.Impostor)
+                    && !seer.Is(CustomRoles.StrayWolf) && !target.Is(CustomRoles.StrayWolf)) // [TOH-KR] はぐれ狼は互いに分からない
                 || (seer.Is(CustomRoleTypes.Impostor) && target.Is(CustomRoles.Spy)) // [TOH-KR] スパイはインポスターに赤く見える
                 || Mare.KnowTargetRoleColor(target, isMeeting)
                 || Roles.Crewmate.Star.KnowTargetRoleColor(target); // スター系は全員視点で黄色

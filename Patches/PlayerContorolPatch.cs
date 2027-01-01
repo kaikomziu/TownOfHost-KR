@@ -392,6 +392,9 @@ namespace TownOfHost
             // [TOH-KR] 神は通報・緊急ボタンを使えない(設定)
             if (Roles.Neutral.God.BlockReport(__instance, target)) return false;
 
+            // [TOH-KR] 死神は死体を通報できない
+            if (target != null && __instance.Is(CustomRoles.GrimReaper)) return false;
+
             // [TOH-KR] ヴァルチャーは通報の代わりに食べる。食べられた死体は通報できない
             if (target != null && Roles.Neutral.Vulture.BlockReport(__instance, target)) return false;
             // [TOH-KR] クリーナーは通報の代わりに掃除する

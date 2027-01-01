@@ -188,6 +188,18 @@ namespace TownOfHost
                             CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
                             CustomWinnerHolder.AdditionalWinnerRoles.Add(CustomRoles.Thief);
                         }
+                    // [TOH-KR] 裏切り者は、ほかの勝者が決まってから判定する
+                    foreach (var pc in Main.AllPlayerControls)
+                        if (pc.GetRoleClass() is Roles.Neutral.Turncoat turncoat && turncoat.IsBetrayalWon())
+                        {
+                            CustomWinnerHolder.WinnerIds.Add(pc.PlayerId);
+                            CustomWinnerHolder.AdditionalWinnerRoles.Add(CustomRoles.Turncoat);
+                        }
+                    // [TOH-KR] 海賊の一味は、海賊と一緒に勝つ
+                    if (CustomWinnerHolder.WinnerTeam == CustomWinner.Pirate)
+                        foreach (var pc in Main.AllPlayerControls)
+                            if (pc.GetRoleClass() is Roles.Neutral.Pirate pirate && pirate.GangId != byte.MaxValue)
+                                CustomWinnerHolder.WinnerIds.Add(pirate.GangId);
                     // [TOH-KR] トトカルチョは、ほかの勝者が決まってから判定する
                     foreach (var pc in Main.AllPlayerControls)
                         if (pc.GetRoleClass() is Roles.Neutral.Totocalcio toto && toto.IsBetWon())
@@ -313,6 +325,8 @@ namespace TownOfHost
                     (CountTypes.Werewolf, CustomWinner.Werewolf, CustomRoles.Werewolf),
                     (CountTypes.Poisoner, CustomWinner.Poisoner, CustomRoles.Poisoner),
                     (CountTypes.Pavlov, CustomWinner.PavlovsDog, CustomRoles.PavlovsDog),
+                    (CountTypes.GrimReaper, CustomWinner.GrimReaper, CustomRoles.GrimReaper),
+                    (CountTypes.Pirate, CustomWinner.Pirate, CustomRoles.Pirate),
                 }.Select(x => (count: Utils.AlivePlayersCount(x.Item1), winner: x.Item2, role: x.Item3)).Where(x => x.count > 0).ToArray();
                 int Solo = solos.Sum(x => x.count);
 
