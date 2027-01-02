@@ -10,6 +10,7 @@ namespace TownOfHost
         private static ClientActionItem ForceJapanese;
         private static ClientActionItem JapaneseRoleName;
         private static ClientActionItem ModOnlyPublic;
+        private static ClientActionItem AutoPlayAgain;
         private static ClientActionItem UnloadMod;
         private static ClientActionItem DumpLog;
         private static ClientActionItem OpenLogFolder;
@@ -32,6 +33,10 @@ namespace TownOfHost
             if (ModOnlyPublic == null || ModOnlyPublic.ToggleButton == null)
             {
                 ModOnlyPublic = ClientOptionItem.Create("ModOnlyPublic", Main.ModOnlyPublic, __instance, ModOnlyRoom.Apply);
+            }
+            if (AutoPlayAgain == null || AutoPlayAgain.ToggleButton == null)
+            {
+                AutoPlayAgain = ClientOptionItem.Create("AutoPlayAgain", Main.AutoPlayAgain, __instance);
             }
             if (UnloadMod == null || UnloadMod.ToggleButton == null)
             {

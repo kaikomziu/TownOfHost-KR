@@ -2097,3 +2097,4 @@
 "AiConnected","AiConnected","接続した AI","","","","",""
 "AiNoFreePort","AiNoFreePort","空いているポートがありません(38730〜38739)","","","","",""
 "AiLobbyOnly","AiLobbyOnly","/ai は部屋主がロビーで使えます","","","","",""
+"AutoPlayAgain","Auto Play Again","もう一度を自動で押す","","","","",""

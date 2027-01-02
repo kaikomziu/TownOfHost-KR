@@ -51,7 +51,7 @@ namespace TownOfHost
         // ==========
         //Sorry for many Japanese comments.
         public const string PluginGuid = "com.karuwaka.townofhost-kr";
-        public const string PluginVersion = "2.7.31";
+        public const string PluginVersion = "2.7.32";
         // 設定・BANリストなどの保存先。本家(TOH_DATA)や旧フォーク(TOHP_DATA)と混ざらないように分ける
         public const string DataDirectory = "./TOHKR_DATA";
         // サポートされている最低のAmongUsバージョン
@@ -95,6 +95,7 @@ namespace TownOfHost
         public static ConfigEntry<bool> ForceJapanese { get; private set; }
         public static ConfigEntry<bool> JapaneseRoleName { get; private set; }
         public static ConfigEntry<bool> ModOnlyPublic { get; private set; }
+        public static ConfigEntry<bool> AutoPlayAgain { get; private set; }
         public static ConfigEntry<int> MessageWait { get; private set; }
         public static ConfigEntry<bool> ShowResults { get; private set; }
 
@@ -158,6 +159,7 @@ namespace TownOfHost
             ForceJapanese = Config.Bind("Client Options", "Force Japanese", false);
             JapaneseRoleName = Config.Bind("Client Options", "Japanese Role Name", true);
             ModOnlyPublic = Config.Bind("Client Options", "Public Room", true);
+            AutoPlayAgain = Config.Bind("Client Options", "Auto Play Again", true);
             DebugKeyInput = Config.Bind("Authentication", "Debug Key", "");
             ShowResults = Config.Bind("Result", "Show Results", true);
 

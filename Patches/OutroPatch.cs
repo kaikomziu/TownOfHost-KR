@@ -130,6 +130,12 @@ namespace TownOfHost
 
         public static void Postfix(EndGameManager __instance)
         {
+            // [TOH-KR] 結果を少し見せてから「もう一度」を押す。手で押したり抜けたりした後は、画面が無いので何もしない
+            new LateTask(() =>
+            {
+                if (Main.AutoPlayAgain.Value && __instance != null) __instance.Navigation.NextGame();
+            }, 5f, "AutoPlayAgain");
+
             if (!Main.playerVersion.ContainsKey(0)) return;
             //#######################################
             //          ==勝利陣営表示==
