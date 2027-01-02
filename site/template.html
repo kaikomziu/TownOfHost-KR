@@ -68,6 +68,7 @@ function draw() {
     const h = el('h2', '', r.name); h.style.color = `color-mix(in srgb, ${r.color} 65%, white)`;
     card.append(head, h, el('p', 'short', r.short), el('p', 'info', r.info));
     if (r.source) card.append(el('p', 'values', '初期値: ' + r.values + ' / 出典: ' + r.source));
+    if (r.origin) card.append(el('p', 'values', '出典: ' + r.origin));
     return card;
   }));
   $('count').textContent = shown.length + ' 件';

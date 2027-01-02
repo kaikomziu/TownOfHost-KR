@@ -18,6 +18,14 @@ for line in read('README.md').splitlines():
     if line.startswith('|') and len(c) == 4 and c[0] not in ('役職', '') and not c[0].startswith('-'):
         extra[c[0].removesuffix('(試作)')] = (c[2], c[3])
 
+# 本家にもある役職の、元の MOD(追加役職には数えない)
+origins = {}
+section = read('README.md').partition('## 本家にもある役職の出典')[2].partition('\n## ')[0]
+for line in section.splitlines():
+    c = [x.strip() for x in line.strip('|').split('|')]
+    if line.startswith('|') and len(c) == 3 and c[0] != '役職' and not c[0].startswith('-'):
+        origins[c[0]] = c[1]
+
 defaults = {'Impostor': '#ff1919', 'Madmate': '#ff1919', 'Crewmate': '#8cffff', 'Neutral': '#ffffff'}
 roles = []
 for path in sorted(glob.glob(os.path.join(root, 'Roles', '**', '*.cs'), recursive=True)):
@@ -44,7 +52,9 @@ for name, team, color in roles:
     info = re.sub(r'^[((][^\n]*[))][::]?\s*\n', '', info)
     values, source = extra.get(title, ('', ''))
     data.append(dict(id=name, name=title, team=team, color=color, short=ja(name + 'Info'),
-                     info=info, values=values, source=source))
+                     info=info, values=values, source=source, origin=origins.pop(title, '')))
+
+assert not origins, f'wiki に無い役職名: {list(origins)}'
 
 version = re.search(r'PluginVersion = "([^"]+)"', read('main.cs')).group(1)
 page = read('site/template.html').replace('__VERSION__', html.escape(version)) \
