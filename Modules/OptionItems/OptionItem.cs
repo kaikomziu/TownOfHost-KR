@@ -15,6 +15,8 @@ namespace TownOfHost
         private static List<OptionItem> _mainOptions = new(512);
         public static IReadOnlyList<OptionItem> ImpostorRoleOptions => _impostorRoleOptions;
         private static List<OptionItem> _impostorRoleOptions = new(512);
+        public static IReadOnlyList<OptionItem> MadmateRoleOptions => _madmateRoleOptions;
+        private static List<OptionItem> _madmateRoleOptions = new(256);
         public static IReadOnlyList<OptionItem> CrewmateRoleOptions => _crewmateRoleOptions;
         private static List<OptionItem> _crewmateRoleOptions = new(512);
         public static IReadOnlyList<OptionItem> NeutralRoleOptions => _neutralRoleOptions;
@@ -122,6 +124,7 @@ namespace TownOfHost
                     case TabGroup.CrewmateRoles: _crewmateRoleOptions.Add(this); break;
                     case TabGroup.NeutralRoles: _neutralRoleOptions.Add(this); break;
                     case TabGroup.Addons: _addOnOptions.Add(this); break;
+                    case TabGroup.MadmateRoles: _madmateRoleOptions.Add(this); break;
                     default: Logger.Warn($"Encountered unknown option category \"{tab}\" (ID: {id}, Name: {name})", nameof(OptionItem)); break;
                 }
             }
@@ -304,7 +307,8 @@ namespace TownOfHost
         ImpostorRoles,
         CrewmateRoles,
         NeutralRoles,
-        Addons
+        Addons,
+        MadmateRoles, // [TOH-KR] 番号がずれないように後ろに足す
     }
     public enum OptionFormat
     {

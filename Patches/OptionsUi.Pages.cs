@@ -190,6 +190,7 @@ public static partial class OptionsUi
             var group = target switch
             {
                 Page.Impostor => TabGroup.ImpostorRoles,
+                Page.Madmate => TabGroup.MadmateRoles,
                 Page.Crewmate => TabGroup.CrewmateRoles,
                 Page.Neutral => TabGroup.NeutralRoles,
                 Page.Addons => TabGroup.Addons,

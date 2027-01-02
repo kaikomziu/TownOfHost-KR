@@ -34,7 +34,7 @@ namespace TownOfHost
             var text = __instance.freeChatField.textArea.text;
             if (ChatHistory.Count == 0 || ChatHistory[^1] != text) ChatHistory.Add(text);
             ChatControllerUpdatePatch.CurrentHistorySelection = ChatHistory.Count;
-            string[] args = text.Split(' ');
+            string[] args = CommandAlias.Normalize(text.Split(' ')); // [TOH-KR] 別名の読み替え
             string subArgs = "";
             var canceled = false;
             var cancelVal = "";
@@ -444,7 +444,7 @@ namespace TownOfHost
             if (!AmongUsClient.Instance.AmHost) return;
             CommandHider.HideIfNeeded(player, text); // [TOH-KR] 能力コマンドは押し流して隠す
             Roles.Impostor.Babel.OnChat(player, text); // [TOH-KR] 言葉の掟
-            string[] args = text.Split(' ', '　');
+            string[] args = CommandAlias.Normalize(text.Split(' ', '　')); // [TOH-KR] 別名の読み替え
             string subArgs = "";
             switch (args[0])
             {

@@ -52,7 +52,7 @@ namespace TownOfHost
             Line(sb, EveryoneColor, "/death", "自分の死因(死んだ後)");
             Line(sb, EveryoneColor, "/color 色", "色を変える(ロビー)");
             Line(sb, EveryoneColor, "/name 名前", "名前を変える(ロビー・許可制)");
-            Line(sb, EveryoneColor, "/tpin /tpout", "船の中と外へ(ロビー)");
+            Line(sb, EveryoneColor, "/tpin /tpout", "船の中と外へ(ロビー。/tp i・/tp o も可)");
             Line(sb, EveryoneColor, "/dice", "サイコロを振る");
             return sb.ToString();
         }

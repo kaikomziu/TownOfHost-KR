@@ -26,7 +26,8 @@ namespace TownOfHost
             if (player == null) return;
             var TaskTextPrefix = "";
             //壁抜け
-            if (Input.GetKeyDown(KeyCode.LeftControl))
+            // [TOH-KR] 右の Ctrl でも抜けられる
+            if (Input.GetKeyDown(KeyCode.LeftControl) || Input.GetKeyDown(KeyCode.RightControl))
             {
                 if ((!AmongUsClient.Instance.IsGameStarted || !GameStates.IsOnlineGame)
                     && player.CanMove)
@@ -37,7 +38,7 @@ namespace TownOfHost
             //壁抜け解除
             if (player.Collider.offset.y == 127f)
             {
-                if (!Input.GetKey(KeyCode.LeftControl) || (AmongUsClient.Instance.IsGameStarted && GameStates.IsOnlineGame))
+                if (!(Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) || (AmongUsClient.Instance.IsGameStarted && GameStates.IsOnlineGame))
                 {
                     player.Collider.offset = new Vector2(0f, -0.3636f);
                 }

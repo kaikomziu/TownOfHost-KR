@@ -25,12 +25,13 @@ public static partial class OptionsUi
     private static readonly List<GameObject> hidden = new();
 
     /// <summary>左の分類。役職などの中身は TabGroup と対応する</summary>
-    private enum Page { Search, Presets, Game, Main, Impostor, Crewmate, Neutral, Addons }
+    private enum Page { Search, Presets, Game, Main, Impostor, Madmate, Crewmate, Neutral, Addons }
 
     private static Page page = Page.Game;
     private static TabGroup tab => page switch
     {
         Page.Impostor => TabGroup.ImpostorRoles,
+        Page.Madmate => TabGroup.MadmateRoles,
         Page.Crewmate => TabGroup.CrewmateRoles,
         Page.Neutral => TabGroup.NeutralRoles,
         Page.Addons => TabGroup.Addons,
@@ -76,13 +77,14 @@ public static partial class OptionsUi
         (Page.Game, "OptionsUi.Game", new(0.82f, 0.85f, 0.95f, 1f)),
         (Page.Main, "TabGroup.MainSettings", new(1f, 0.62f, 0.18f, 1f)),
         (Page.Impostor, "TabGroup.ImpostorRoles", new(1f, 0.33f, 0.36f, 1f)),
+        (Page.Madmate, "TabGroup.MadmateRoles", new(0.88f, 0.48f, 0.82f, 1f)),
         (Page.Crewmate, "TabGroup.CrewmateRoles", new(0.45f, 0.85f, 1f, 1f)),
         (Page.Neutral, "TabGroup.NeutralRoles", new(1f, 0.83f, 0.30f, 1f)),
         (Page.Addons, "TabGroup.Addons", new(0.45f, 0.95f, 0.55f, 1f)),
     };
 
     private static Color Accent => Tabs.First(t => t.Page == page).Color;
-    private static float TabY(int index) => 1.93f - index * 0.43f;
+    private static float TabY(int index) => 1.96f - index * 0.385f;
 
     public static bool IsOpen => root != null;
 
@@ -193,6 +195,7 @@ public static partial class OptionsUi
     private static IReadOnlyList<OptionItem> OptionsOf(TabGroup group) => group switch
     {
         TabGroup.ImpostorRoles => OptionItem.ImpostorRoleOptions,
+        TabGroup.MadmateRoles => OptionItem.MadmateRoleOptions,
         TabGroup.CrewmateRoles => OptionItem.CrewmateRoleOptions,
         TabGroup.NeutralRoles => OptionItem.NeutralRoleOptions,
         TabGroup.Addons => OptionItem.AddOnOptions,
@@ -217,12 +220,12 @@ public static partial class OptionsUi
             var (target, key, color) = Tabs[i];
             var current = target == page;
             var fill = current ? Color.Lerp(Item, color, 0.38f) : Panel;
-            var button = UiKit.Button(sidebar, key, new Vector3(-4.1f, TabY(i), -0.1f), new Vector2(1.72f, 0.39f),
+            var button = UiKit.Button(sidebar, key, new Vector3(-4.1f, TabY(i), -0.1f), new Vector2(1.72f, 0.355f),
                 fill, current ? fill : Item, null, 1f, OrderItem, (Action)(() => SelectPage(target)));
 
             var iconName = target switch
             {
-                Page.Main => "MainSettings", Page.Impostor => "ImpostorRoles", Page.Crewmate => "CrewmateRoles",
+                Page.Main => "MainSettings", Page.Impostor => "ImpostorRoles", Page.Madmate => "ImpostorRoles", Page.Crewmate => "CrewmateRoles",
                 Page.Neutral => "NeutralRoles", Page.Addons => "Addons", _ => null,
             };
             if (iconName == null)
@@ -241,7 +244,7 @@ public static partial class OptionsUi
                 TextAlignmentOptions.Left);
         }
 
-        UiKit.Text(sidebar, $"<color=#8a92ab>{GetString(IsRolePage ? "OptionsUi.HelpRoles" : "OptionsUi.Help")}</color>", new Vector3(-4.1f, -1.53f, -0.1f), new Vector2(1.75f, 0.52f), 1.15f, OrderItem);
+        UiKit.Text(sidebar, $"<color=#8a92ab>{GetString(IsRolePage ? "OptionsUi.HelpRoles" : "OptionsUi.Help")}</color>", new Vector3(-4.1f, -1.56f, -0.1f), new Vector2(1.75f, 0.46f), 1.15f, OrderItem);
         // 念のため、元の画面にも戻れるようにしておく(左の「TOH設定」で、ここへ戻れる)
         UiKit.Button(sidebar, "Vanilla", new Vector3(-4.1f, -1.99f, -0.1f), new Vector2(1.7f, 0.36f), Pill, Hover,
             $"<color=#9ea6bf>{GetString("OptionsUi.Vanilla")}</color>", 1.4f, OrderItem, (Action)Close);

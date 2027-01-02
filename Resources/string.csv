@@ -1685,6 +1685,7 @@
 "TabGroup.CrewmateRoles","Crewmate Roles","クルー役職","船员阵营职业","船員職業","Роли Членов Экипажа","Classes de Tripulante",""
 "TabGroup.NeutralRoles","Neutral Roles","ニュートラル役職","独立阵营职业","中立職業設定","Нейтральные Роли","Classes Neutras",""
 "TabGroup.ImpostorRoles","Impostor Roles","インポスター役職","内鬼阵营职业","偽裝者職業設定","Роли Предателей","Classes de Impostor",""
+"TabGroup.MadmateRoles","Madmate Roles","マッドメイト役職","","","","",""
 "TabGroup.Addons","Add-Ons","属性","附加职业","屬性","Атрибут","Atributos",""
 "ActiveRolesList","Active Roles List","有効な役職一覧","有效职业一览","已開啟職業列表","Список Активных Ролей","Lista de Classes Ativas",""
 "ForExample","Example Use","使用例","使用例子","使用例子","Например","Exemplo de Uso",""
