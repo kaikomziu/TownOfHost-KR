@@ -70,6 +70,11 @@ namespace TownOfHost
                 Main.isChatCommand = true;
                 switch (args[0])
                 {
+                    case "/ai": // [TOH-KR] AI との接続
+                        canceled = true;
+                        Modules.Ai.AiUI.OnCommand(args);
+                        break;
+
                     case "/mod": // [TOH-KR] モデレーターの任命
                         canceled = true;
                         Moderators.HostCommand(args);

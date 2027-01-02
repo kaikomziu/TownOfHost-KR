@@ -67,6 +67,7 @@ namespace TownOfHost
             Line(sb, HostColor, "/ban ID", "BAN する");
             Line(sb, HostColor, "/site on・off", "成績をサイトに送る");
             Line(sb, HostColor, "/mod add・del ID", "モデレーターの任命");
+            Line(sb, HostColor, "/ai on・off・undo", "AI との接続(ロビー)");
             Line(sb, HostColor, "/rule", "部屋のルールを全員に表示");
             Line(sb, HostColor, "/name on・off", "/name を許可する");
             return sb.ToString();

@@ -87,6 +87,8 @@ public static partial class OptionsUi
     private static float TabY(int index) => 1.96f - index * 0.385f;
 
     public static bool IsOpen => root != null;
+    /// <summary>外から設定が変わった時に、描き直す</summary>
+    public static void Refresh() => dirty = true;
 
     public static void Open(GameSettingMenu menu)
     {
